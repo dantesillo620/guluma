@@ -1,0 +1,34 @@
+---
+// Sitio de Guluma con la propuesta Turquesa (basada en la tienda real).
+import '@fontsource-variable/outfit';
+import Base from '../layouts/Base.astro';
+import Landing from '../components/Landing.astro';
+import { tienda, direccionCompleta } from '../data/tienda';
+
+// Datos estructurados para Google (negocio local).
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: tienda.nombre,
+  description: `${tienda.giro}. ${tienda.lema}.`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${tienda.direccion.calle}, ${tienda.plaza}`,
+    addressLocality: tienda.direccion.ciudad,
+    addressRegion: 'Jalisco',
+    postalCode: tienda.direccion.cp,
+    addressCountry: 'MX',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: tienda.geo.lat, longitude: tienda.geo.lng },
+  hasMap: tienda.mapa,
+  openingHours: tienda.horario.map((h) => `${h.schema} ${h.abre}-${h.cierra}`),
+  paymentAccepted: tienda.pago.join(', '),
+};
+---
+<Base
+ title="Guluma · Cosméticos y accesorios de todas las marcas en Plaza Fiesta Arboledas"
+ description={`${tienda.giro} en ${tienda.plaza}, Guadalajara. Maquillaje de todas las marcas, lentes, bisutería y accesorios para el cabello. ${tienda.lema}. ${direccionCompleta}.`}
+>
+ <script type="application/ld+json" slot="head" set:html={JSON.stringify(negocio)} />
+ <Landing />
+</Base>

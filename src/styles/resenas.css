@@ -1,0 +1,17 @@
+/* Reseñas de Google */
+.revs{background:var(--card);border-block:1px solid var(--line)}
+.revs .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.score{display:grid;gap:8px;justify-items:start}
+.score strong{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(64px,8vw,96px);line-height:.9}
+.stars{display:block;width:120px;height:24px;color:var(--accent)}
+.score p{color:var(--muted);font-size:15px;margin-bottom:8px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rev{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;gap:16px;align-content:space-between}
+.rev blockquote{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(20px,2vw,24px);line-height:1.3}
+.rev figcaption{font-size:14px;color:var(--muted)}
+[data-p=noir] .rev blockquote,[data-p=editorial] .rev blockquote{font-style:italic}
+[data-p=pop] .rev{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+[data-p=pop] .stars{color:var(--band)}
+[data-p=turquesa] .stars{color:#c8962e}
+[data-p=turquesa] .rev{background:#fff;border-color:color-mix(in srgb,var(--band) 40%,transparent)}
+[data-p=editorial] .rev{border:1.5px solid var(--ink);background:transparent}

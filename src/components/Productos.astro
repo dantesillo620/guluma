@@ -1,0 +1,18 @@
+---
+import Icono from './Icono.astro';
+import Trazo from './Trazo.astro';
+import { productos } from '../data/catalogo';
+---
+<section class="band" id="productos">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="sw">Lo más buscado en tienda<Trazo /></h2>
+   <p class="note">Productos y precios de ejemplo. En tienda encuentras opciones de varias marcas.</p>
+  </div>
+  <div class="prods" id="prods">
+   {productos.map((p) => (
+    <article class="prod"><div class="ph"><Icono id={p.icono} /></div><h3>{p.nombre}</h3><div class="row"><b>{p.precio}</b><button type="button" data-say={`¿Tienen disponible ${p.nombre.toLowerCase()}?`}>Preguntar disponibilidad</button></div></article>
+   ))}
+  </div>
+ </div>
+</section>

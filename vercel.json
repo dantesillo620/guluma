@@ -1,4 +1,6 @@
 {
-  "cleanUrls": true,
-  "redirects": [{ "source": "/", "destination": "/propuestas", "permanent": false }]
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true
 }

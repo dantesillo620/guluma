@@ -1,0 +1,19 @@
+---
+// Asesora virtual con respuestas predefinidas (src/scripts/bot.ts).
+import Icono from './Icono.astro';
+---
+<p class="teaser" id="teaser">Hola, soy tu asesora de belleza. ¿Te ayudo a encontrar tu tono de base?</p>
+<button class="bot-btn" id="botBtn" aria-label="Abrir asesora de belleza" aria-expanded="false"><Icono id="i-chat" /></button>
+<section class="panel" id="panel" hidden aria-label="Asesora de belleza">
+ <header>
+  <span class="av"><Icono id="i-lip" /></span>
+  <div><strong>Asesora Guluma</strong><small>Respuestas automáticas</small></div>
+  <button id="botClose" aria-label="Cerrar chat"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+ </header>
+ <div class="msgs" id="msgs" aria-live="polite" data-lenis-prevent></div>
+ <form id="chatForm">
+  <input id="chatIn" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta">
+  <button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </form>
+ <p class="demo">Demo con respuestas predefinidas. La versión final puede usar IA.</p>
+</section>

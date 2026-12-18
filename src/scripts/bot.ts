@@ -1,0 +1,181 @@
+// Asesora virtual con respuestas predefinidas. Guluma es una tienda: vende cosméticos y accesorios,
+// no ofrece servicios de maquillaje.
+import gsap from 'gsap';
+import { tienda, horarioFrase } from '../data/tienda';
+import { $, motionOK, irA } from './util';
+
+const MAIN = ['Encontrar mi base', '¿Qué marcas tienen?', 'Ver accesorios', 'Buscar un producto', 'Horario y ubicación'];
+
+const FIN: Record<string, string> = {
+  grasa: 'Para tu piel te va mejor un acabado mate, con primer matificante y polvo traslúcido en la zona T.',
+  seca: 'Para tu piel te va mejor una base hidratante de acabado luminoso; prepárala antes con sérum o crema.',
+  mixta: 'Para tu piel te va mejor un acabado satinado, matificando solo la zona T.',
+  normal: 'Tu piel acepta cualquier acabado; el satinado es el más versátil para diario.',
+};
+const TONE: Record<string, string> = {
+  calido: 'Busca tonos con subtono dorado o amarillo.',
+  frio: 'Busca tonos con subtono rosado.',
+  neutro: 'Busca tonos de subtono neutro, ni muy rosados ni muy amarillos.',
+};
+
+let panel: HTMLElement, msgs: HTMLElement, teaser: HTMLElement, botBtn: HTMLElement, chatIn: HTMLInputElement;
+let step: 'skin' | 'tone' | null = null;
+let skin = 'normal';
+let started = false;
+
+function add(text: string, who: 'b' | 'u') {
+  const d = document.createElement('div');
+  d.className = 'm ' + who;
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function chips(list: string[]) {
+  const d = document.createElement('div');
+  d.className = 'chips';
+  list.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.onclick = () => { d.remove(); say(c); };
+    d.appendChild(b);
+  });
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+export function openBot() {
+  const was = panel.hidden;
+  panel.hidden = false;
+  if (was && motionOK()) gsap.fromTo(panel, { opacity: 0, y: 10, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out', transformOrigin: '100% 100%', clearProps: 'transform,opacity' });
+  teaser.hidden = true;
+  botBtn.setAttribute('aria-expanded', 'true');
+  if (!started) {
+    started = true;
+    add(`¡Hola! Soy la asesora virtual de ${tienda.nombre}, tu tienda de cosméticos y accesorios de todas las marcas. Puedo ayudarte a encontrar tu base ideal, contarte qué marcas y accesorios tenemos o darte la ubicación.`, 'b');
+    chips(MAIN);
+  }
+  chatIn.focus();
+}
+
+function closeBot() {
+  botBtn.setAttribute('aria-expanded', 'false');
+  botBtn.focus();
+  if (motionOK()) gsap.to(panel, { opacity: 0, y: 6, scale: 0.98, duration: 0.15, ease: 'power2.in', transformOrigin: '100% 100%', onComplete: () => { panel.hidden = true; gsap.set(panel, { clearProps: 'transform,opacity' }); } });
+  else panel.hidden = true;
+}
+
+function reply(q: string) {
+  const s = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (step === 'skin') {
+    skin = /gras|brillo/.test(s) ? 'grasa' : /seca|tirante/.test(s) ? 'seca' : /mixta|zona t/.test(s) ? 'mixta' : 'normal';
+    step = 'tone';
+    add('Perfecto. Ahora mira las venas de tu muñeca con luz natural: ¿de qué color se ven?', 'b');
+    chips(['Verdes', 'Azules o moradas', 'De los dos colores']);
+    return;
+  }
+  if (step === 'tone') {
+    const t = /verde/.test(s) ? 'calido' : /azul|morad/.test(s) ? 'frio' : 'neutro';
+    step = null;
+    add(`${FIN[skin]} ${TONE[t]}`, 'b');
+    add('Te recomendamos probarla en tienda con luz natural: tenemos bases de varias marcas y te ayudamos a elegir el tono exacto.', 'b');
+    chips(['Horario y ubicación', '¿Qué marcas tienen?']);
+    return;
+  }
+  if (/base|tono|subtono/.test(s)) {
+    step = 'skin';
+    add('¡Vamos! ¿Cómo sientes tu piel a media tarde?', 'b');
+    chips(['Grasa o con brillo', 'Seca o tirante', 'Mixta (zona T)', 'Normal']);
+    return;
+  }
+  if (/cita|agend|maquillista|maquillaje profesional|maquillar|novia|boda|xv|quince|evento|clase|curso|servicio/.test(s)) {
+    add(`${tienda.nombre} es una tienda: vendemos cosméticos y accesorios, pero no damos servicio de maquillaje ni clases. Con gusto te ayudamos a elegir los productos para tu look.`, 'b');
+    chips(['Encontrar mi base', 'Horario y ubicación']);
+    return;
+  }
+  if (/buscar un producto|formulario|pedido|apart/.test(s)) {
+    add('Escribe qué producto o marca buscas en el formulario y te confirmamos si lo tenemos.', 'b');
+    irA('#pregunta');
+    setTimeout(() => $('f-prod')?.focus({ preventScroll: true }), 500);
+    return;
+  }
+  if (/horario|hora|abren|ubicacion|direccion|donde|llegar/.test(s)) {
+    add(`Estamos en ${tienda.plaza} (${tienda.direccionCorta}). Abrimos ${horarioFrase}; en días festivos el horario puede cambiar. Usa el botón Cómo llegar de la página para abrir el mapa.`, 'b');
+    chips(['Ver accesorios', 'Encontrar mi base']);
+    return;
+  }
+  if (/accesori|lente|arete|collar|pulsera|bisuter|cabello|diadema|cartera|anillo|dona|liga|pinza/.test(s)) {
+    add('Además de maquillaje de todas las marcas, tenemos lentes de sol, aretes, collares, pulseras, accesorios para el cabello como donas, ligas y diademas, y carteras. Los modelos cambian seguido, así que te recomendamos visitarnos para ver lo nuevo.', 'b');
+    chips(['Horario y ubicación', 'Encontrar mi base']);
+    return;
+  }
+  if (/pago|tarjeta|efectivo|debito|credito/.test(s)) {
+    add(`Aceptamos ${tienda.pago.join(', ').toLowerCase()}. Si quieres confirmar otras formas de pago, pregúntanos en tienda.`, 'b');
+    chips(['Horario y ubicación', 'Ver accesorios']);
+    return;
+  }
+  if (/opinion|resena|calificacion|recomiend/.test(s)) {
+    add(`Tenemos ${tienda.google.calificacion} de calificación en Google con ${tienda.google.resenas} reseñas. Nuestras clientas destacan la atención, que la tienda está muy surtida y los precios accesibles.`, 'b');
+    chips(['Horario y ubicación', 'Ver accesorios']);
+    return;
+  }
+  if (/grasa|brillo|acne|poros/.test(s)) {
+    add('Para piel grasa: limpiador en gel, hidratante ligera libre de aceites, primer matificante, base mate y polvo traslúcido en la zona T. ¿Quieres encontrar tu tono de base?', 'b');
+    chips(['Encontrar mi base', 'Horario y ubicación']);
+    return;
+  }
+  if (/precio|cuesta|costo|cuanto/.test(s)) {
+    add('El precio depende del producto y de la marca. Dinos qué buscas y te lo confirmamos.', 'b');
+    chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
+  if (/marca/.test(s)) {
+    add(`${tienda.nombre} es una tienda multimarca: tenemos maquillaje de muchas marcas, desde bases y rubores hasta labiales y esmaltes. Si buscas una marca o un producto en específico, pregúntanos y te confirmamos si lo tenemos.`, 'b');
+    chips(['Buscar un producto', 'Encontrar mi base']);
+    return;
+  }
+  if (/disponib|tienen|hay /.test(s)) {
+    add('Te confirmamos disponibilidad en tienda. En la versión final esta pregunta se envía por WhatsApp con el nombre del producto.', 'b');
+    chips(MAIN);
+    return;
+  }
+  if (/hola|buen/.test(s)) {
+    add('¡Hola! ¿En qué te ayudo hoy?', 'b');
+    chips(MAIN);
+    return;
+  }
+  add('No tengo una respuesta para eso; nuestro equipo te ayuda en tienda. Puedo ayudarte con tu base, marcas, accesorios u horario. Por ejemplo: «¿Tienen lentes de sol?»', 'b');
+  chips(MAIN);
+}
+
+export function say(q: string) {
+  add(q, 'u');
+  setTimeout(() => reply(q), 350);
+}
+
+export function initBot() {
+  const p = $('panel'), m = $('msgs'), t = $('teaser'), b = $('botBtn'), i = $<HTMLInputElement>('chatIn');
+  if (!p || !m || !t || !b || !i) return;
+  panel = p; msgs = m; teaser = t; botBtn = b; chatIn = i;
+
+  botBtn.onclick = () => (panel.hidden ? openBot() : closeBot());
+  teaser.onclick = openBot;
+  $('botClose')!.onclick = closeBot;
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBot(); });
+  $('chatForm')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = chatIn.value.trim();
+    if (!v) return;
+    chatIn.value = '';
+    msgs.querySelectorAll('.chips').forEach((c) => c.remove());
+    say(v);
+  });
+  // Cualquier botón con data-say abre el chat con esa pregunta (vitrina, tonos, productos, cierre).
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-say]');
+    if (!el?.dataset.say) return;
+    openBot();
+    say(el.dataset.say);
+  });
+}

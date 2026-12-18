@@ -1,0 +1,14 @@
+/* Hero con pigmento líquido e ilustración */
+.hero h1 .soft{color:var(--muted)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(48px,6vw,88px)}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);margin:24px 0 32px;max-width:34em}
+.proof{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);max-width:34em}
+.proof b{color:var(--ink);font-weight:600}
+.art{position:relative;border-radius:var(--r)}
+.art svg{display:block;width:100%;height:auto}
+.hero{position:relative;isolation:isolate}
+.pigment{position:absolute;left:0;right:0;bottom:0;top:calc(-1 * var(--navh,88px));width:100%;height:calc(100% + var(--navh,88px));z-index:-1;display:block;pointer-events:none}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .w>span{display:inline-block}
+.art{perspective:900px}
+.art svg{transform-style:preserve-3d}

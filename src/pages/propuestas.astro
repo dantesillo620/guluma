@@ -1,0 +1,28 @@
+---
+// Las cinco propuestas con el selector, para presentarlas a la dueña.
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/bodoni-moda/wght-italic.css';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/nunito-sans';
+import '@fontsource-variable/jost';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/inter';
+import Base from '../layouts/Base.astro';
+import Landing from '../components/Landing.astro';
+import Selector from '../components/Selector.astro';
+import { propuestas, temaPorDefecto } from '../data/propuestas';
+const ids = propuestas.map((p) => p.id);
+---
+<Base title="Guluma · Propuestas de diseño" description="Cinco propuestas de diseño para el sitio de Guluma, tienda de cosméticos y accesorios." indexar={false}>
+ <!-- Aplica la propuesta guardada antes de pintar, para que no parpadee. -->
+ <script is:inline slot="head" define:vars={{ ids, def: temaPorDefecto }}>
+  let h = location.hash.slice(1), s = null;
+  try { s = localStorage.getItem('guluma-p'); } catch (e) {}
+  document.documentElement.dataset.p = ids.includes(h) ? h : ids.includes(s) ? s : def;
+ </script>
+ <Selector slot="top" />
+ <Landing />
+</Base>

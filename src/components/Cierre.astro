@@ -1,0 +1,12 @@
+---
+// Cierre: la «o» de «tono» es un anillo con los tonos de base (src/scripts/motion.ts lo anima).
+import Flecha from './Flecha.astro';
+import { tienda, horarioFrase } from '../data/tienda';
+---
+<section class="fin" aria-labelledby="fin-t">
+ <div class="wrap">
+  <h2 id="fin-t" aria-label="Tu tono te espera"><span aria-hidden="true">Tu <span class="nw"><span class="fl">t</span><span class="ring"><i></i></span><span class="fr">no</span></span> te espera</span></h2>
+  <p>{tienda.plaza}. Abrimos {horarioFrase}.</p>
+  <div class="ctas"><a class="btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar<Flecha /></a><button type="button" class="btn alt" data-say="Encontrar mi base">Encuentra tu base</button></div>
+ </div>
+</section>

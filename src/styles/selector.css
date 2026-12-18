@@ -1,0 +1,10 @@
+/* Barra para cambiar de propuesta (solo en /propuestas) */
+.switch{position:sticky;top:0;z-index:30;background:#161616;color:#f2f2f2;font-family:'Inter Variable','Inter',system-ui,sans-serif;border-bottom:1px solid #2c2c2c}
+.switch .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:8px}
+.switch b{font-size:14px;font-weight:600;color:#bdbdbd}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:1px solid #3a3a3a;border-radius:999px;background:transparent;color:#e6e6e6;font:500 15px 'Inter Variable','Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button i{width:14px;height:14px;border-radius:50%;display:block}
+.tabs button[aria-pressed=true]{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+.tabs button:focus-visible,.switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.switch p{flex:1 1 280px;font-size:14px;color:#c9c9c9}

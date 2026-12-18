@@ -1,0 +1,12 @@
+/* Navegación fija con píldora deslizante */
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}
+.logo{font-family:var(--hf);font-size:30px;font-weight:var(--hw);text-decoration:none;letter-spacing:.01em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav ul{position:relative;gap:2px;padding:5px;border:1px solid var(--line);border-radius:calc(var(--br) * 2)}
+.nav ul a{position:relative;z-index:1;display:block;padding:8px 14px;border-radius:var(--br)}
+.nav .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10px);width:0;border-radius:var(--br);background:var(--card);opacity:0;pointer-events:none;transition:transform 280ms var(--ease),width 280ms var(--ease),opacity 200ms ease}
+[data-p=turquesa] .nav .pill{background:#e3f4f0}
+.nav{position:sticky;top:var(--swh,0px);z-index:20;transition:transform 320ms var(--ease),background-color 300ms ease,box-shadow 300ms ease}
+.nav.solid{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.nav.hide{transform:translateY(-110%)}

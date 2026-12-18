@@ -1,0 +1,5 @@
+---
+import type { Icono } from '../data/catalogo';
+const { id } = Astro.props as { id: Icono | 'i-chat' };
+---
+<svg aria-hidden="true"><use href={`#${id}`} /></svg>

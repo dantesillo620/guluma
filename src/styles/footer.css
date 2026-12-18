@@ -1,0 +1,4 @@
+/* Pie de página */
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:32px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}

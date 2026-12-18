@@ -1,0 +1,20 @@
+---
+// Banda de la tienda con brillo de iluminador (src/scripts/shimmer.ts).
+import Trazo from './Trazo.astro';
+import Flecha from './Flecha.astro';
+import { tienda } from '../data/tienda';
+import { valores } from '../data/catalogo';
+---
+<section class="band pro" id="nosotras">
+ <canvas class="shimmer" id="shimmer" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="intro">
+   <h2 class="sw">{tienda.anios} años brindando belleza y seguridad a todas las mujeres<Trazo /></h2>
+   <p>Somos una tienda de cosméticos y accesorios en Plaza Fiesta Arboledas. Reunimos las marcas que ya conoces para que encuentres todo en una sola visita.</p>
+   <a class="btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar<Flecha /></a>
+  </div>
+  <ul class="svc">
+   {valores.map((v) => <li><h3>{v.titulo}</h3><p>{v.texto}</p></li>)}
+  </ul>
+ </div>
+</section>

@@ -1,0 +1,12 @@
+/* Listón de tonos de base */
+.shades{overflow:hidden;padding-block:clamp(48px,6vw,80px) clamp(40px,5vw,64px)}
+.sh-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sh-head p{color:var(--muted);max-width:30em;margin-top:12px}
+.ribbon{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content}
+.track ul{display:flex;gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0 clamp(8px,1vw,14px)}
+.shade{display:grid;justify-items:center;gap:10px;width:clamp(112px,11vw,150px)}
+.shade svg{width:100%;height:auto;overflow:visible}
+.shade span{font-size:14px;font-weight:500}
+.shade small{font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.ribbon{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.track ul[aria-hidden]{display:none}}

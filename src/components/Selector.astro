@@ -1,0 +1,15 @@
+---
+// Barra para cambiar entre las cinco propuestas. Solo aparece en /propuestas.
+import { propuestas } from '../data/propuestas';
+---
+<div class="switch" role="region" aria-label="Selector de propuestas">
+ <div class="wrap">
+  <b>Propuesta</b>
+  <div class="tabs" role="group" aria-label="Propuestas de diseño" id="tabs">
+   {propuestas.map((p) => (
+    <button type="button" aria-pressed="false" id={`t-${p.id}`} data-id={p.id}><i style={`background:${p.color}`}></i>{p.nombre}</button>
+   ))}
+  </div>
+  <p id="desc"></p>
+ </div>
+</div>

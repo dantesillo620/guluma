@@ -1,0 +1,11 @@
+---
+import { tienda } from '../data/tienda';
+const anio = new Date().getFullYear();
+---
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#inicio">{tienda.nombre}</a>
+  <nav aria-label="Enlaces"><a href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a><a href="#pregunta">Pregunta por un producto</a><a href="#resenas">Reseñas</a></nav>
+  <p class="note">© {anio} {tienda.nombre} · {tienda.giro} · Plaza Fiesta Arboledas, Guadalajara</p>
+ </div>
+</footer>

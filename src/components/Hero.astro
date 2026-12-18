@@ -1,0 +1,27 @@
+---
+// El título se parte en palabras para la animación de entrada; los lectores de pantalla leen el aria-label.
+import HeroArte from './HeroArte.astro';
+import Flecha from './Flecha.astro';
+import { tienda } from '../data/tienda';
+const fuerte = 'Maquillaje de todas las marcas,';
+const suave = 'en un solo lugar';
+const palabras = [
+  ...fuerte.split(' ').map((w) => ({ w, soft: false })),
+  ...suave.split(' ').map((w) => ({ w, soft: true })),
+];
+---
+<section class="hero" id="inicio">
+ <canvas class="pigment" id="pigment" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <h1 aria-label={`${fuerte} ${suave}`}>{palabras.map(({ w, soft }) => <><span class:list={['w', { soft }]} aria-hidden="true"><span>{w}</span></span>{' '}</>)}</h1>
+   <p class="lead">Bases, rubores, labiales y esmaltes de las marcas que ya conoces, más donas, ligas, lentes y bisutería. {tienda.lema}.</p>
+   <div class="ctas">
+    <a class="btn" href="#visitanos">Visítanos en tienda<Flecha /></a>
+    <a class="btn alt" href="#categorias">Ver productos</a>
+   </div>
+   <p class="proof"><b>{tienda.anios} años</b> en Plaza Fiesta Arboledas, Guadalajara · <b>{tienda.google.calificacion} en Google</b> con {tienda.google.resenas} reseñas</p>
+  </div>
+  <HeroArte />
+ </div>
+</section>

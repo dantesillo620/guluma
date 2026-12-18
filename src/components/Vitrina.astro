@@ -1,0 +1,31 @@
+---
+// Paneles de categorías: uno abierto a la vez; en escritorio avanzan solos (src/scripts/vitrina.ts).
+import Icono from './Icono.astro';
+import Flecha from './Flecha.astro';
+import Trazo from './Trazo.astro';
+import { categorias } from '../data/catalogo';
+---
+<section class="band" id="categorias">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="sw">Todo lo que buscas, de todas las marcas<Trazo /></h2>
+   <p>Reunimos maquillaje de muchas marcas y los accesorios que completan tu look, para que encuentres todo en una sola visita y con alguien que te ayuda a elegir.</p>
+  </div>
+  <div class="vitrina off" id="cats">
+   {categorias.map((c, i) => (
+    <div class:list={['vp', { on: i === 0 }]} data-i={i}>
+     <h3 class="vp-h"><button type="button" id={`vp-b${i}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`vp-c${i}`}><Icono id={c.icono} /><span>{c.nombre}</span></button></h3>
+     <div class="vp-c" id={`vp-c${i}`} role="region" aria-labelledby={`vp-b${i}`}>
+      <div class="vp-in">
+       <p class="vp-t" aria-hidden="true">{c.nombre}</p>
+       <p class="vp-d">{c.texto}</p>
+       <button type="button" class="vp-ask" data-say={c.pregunta}>Preguntar en el chat<Flecha /></button>
+       <div class="vp-art" aria-hidden="true"><Icono id={c.icono} /></div>
+      </div>
+     </div>
+     <span class="vp-bar" aria-hidden="true"><i></i></span>
+    </div>
+   ))}
+  </div>
+ </div>
+</section>

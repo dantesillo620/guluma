@@ -1,0 +1,55 @@
+---
+// Estructura común: <head>, estilos globales, sprite de iconos y el script principal.
+import '../styles/temas.css';
+import '../styles/base.css';
+import '../styles/selector.css';
+import '../styles/nav.css';
+import '../styles/hero.css';
+import '../styles/vitrina.css';
+import '../styles/tonos.css';
+import '../styles/nosotras.css';
+import '../styles/productos.css';
+import '../styles/resenas.css';
+import '../styles/visita.css';
+import '../styles/cierre.css';
+import '../styles/footer.css';
+import '../styles/chatbot.css';
+import '../styles/variaciones.css';
+import '../styles/responsive.css';
+import Icons from '../components/Icons.astro';
+import { tienda } from '../data/tienda';
+import { temaPorDefecto, type PropuestaId } from '../data/propuestas';
+
+interface Props {
+  title: string;
+  description: string;
+  tema?: PropuestaId;
+  indexar?: boolean;
+}
+const { title, description, tema = temaPorDefecto, indexar = tienda.publicar } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es" data-p={tema}>
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>{title}</title>
+ <meta name="description" content={description}>
+ {!indexar && <meta name="robots" content="noindex">}
+ <meta name="theme-color" content="#0b7c6d">
+ <meta property="og:title" content={title}>
+ <meta property="og:description" content={description}>
+ <meta property="og:locale" content="es_MX">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <slot name="head" />
+</head>
+<body>
+ <a class="skip" href="#contenido">Saltar al contenido</a>
+ <slot name="top" />
+ <Icons />
+ <slot />
+ <script>
+  import '../scripts/main';
+ </script>
+</body>
+</html>

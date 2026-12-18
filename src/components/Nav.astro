@@ -1,0 +1,19 @@
+---
+import { tienda } from '../data/tienda';
+const enlaces = [
+  ['#categorias', 'Productos'],
+  ['#tonos', 'Tonos'],
+  ['#nosotras', 'Nosotras'],
+  ['#resenas', 'Reseñas'],
+  ['#visitanos', 'Visítanos'],
+];
+---
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#inicio">{tienda.nombre}</a>
+  <ul>
+   {enlaces.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}
+  </ul>
+  <a class="btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+ </div>
+</header>

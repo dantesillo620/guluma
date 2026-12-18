@@ -1,0 +1,12 @@
+---
+import Estrellas from './Estrellas.astro';
+import { tienda, resenas } from '../data/tienda';
+---
+<section class="band revs" id="resenas">
+ <div class="wrap">
+  <div class="score"><strong>{tienda.google.calificacion}</strong><Estrellas calificacion={tienda.google.calificacion} /><p>Calificación en Google con {tienda.google.resenas} reseñas</p><a class="btn alt" href={tienda.mapa} target="_blank" rel="noopener">Ver reseñas en Google</a></div>
+  <div class="quotes">
+   {resenas.map((r) => <figure class="rev"><blockquote>“{r.texto}”</blockquote><figcaption>Reseña en Google · {r.estrellas} estrellas</figcaption></figure>)}
+  </div>
+ </div>
+</section>

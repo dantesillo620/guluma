@@ -1,0 +1,14 @@
+/* Banda «Nosotras» con brillo de iluminador */
+.pro{background:var(--band);color:var(--bandink)}
+.pro .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px)}
+.pro .intro p{margin:20px 0 28px;color:var(--bandmuted);font-size:17px}
+.pro .btn{background:var(--bandink);color:var(--band);border-color:var(--bandink)}
+.pro .btn .arr{background:var(--band);color:var(--bandink)}
+.svc{list-style:none;margin:0;padding:0;display:grid}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.svc li:last-child{border-bottom:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.svc h3{font-size:24px}
+.svc p{grid-column:1;color:var(--bandmuted);font-size:15px}
+.svc span{grid-row:1/3;grid-column:2;align-self:center;font-size:14px;font-weight:600}
+.pro{position:relative;isolation:isolate}
+.shimmer{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--bandink)}
