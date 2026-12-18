@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es" data-p="turquesa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guluma propuestas de landing</title>
+<meta name="claude:search" content="Cinco propuestas de diseño animadas para la landing page de una tienda de maquillaje, bisutería y accesorios, con fondo de pigmento líquido, listón de tonos de base y brillo de iluminador, intercambiables con pestañas en la parte superior. Cada propuesta cambia colores, tipografía y forma de la página: turquesa y bronce como la tienda, lujo negro y nude, rosa pop, piel natural y editorial lila. Incluye categorías, servicios de maquillista, reseñas de clientes, ubicación, formulario de citas y un chatbot asesor de belleza de demostración.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Montserrat:wght@400;500;600&family=Unbounded:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Jost:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+[data-p=turquesa]{color-scheme:light;--bg:#fff;--ink:#08332e;--muted:#3f5f5a;--band:#0b7c6d;--bandink:#fff;--bandmuted:#d4f1eb;--accent:#95591f;--accink:#fff;--card:#eef8f6;--line:#cfe5e0;--hf:'Outfit',system-ui,sans-serif;--bf:'Outfit',system-ui,sans-serif;--hw:600;--r:10px;--br:8px;--blob:#1fb59c;--lip:#d23a64;--metal:#b98244;--glass:#effcf9;--powder:#f2c6ac;--bristle:#3a2a1e;--handle:#08332e;--spark:#f4d27a}
+[data-p=noir]{color-scheme:dark;--bg:#121011;--ink:#f6ece8;--muted:#c4b3ad;--band:#e9c2b4;--bandink:#1b1213;--bandmuted:#5a4440;--accent:#d7263d;--accink:#fff;--card:#1d191a;--line:#3a3132;--hf:'Bodoni Moda',Georgia,serif;--bf:'Montserrat',system-ui,sans-serif;--hw:500;--r:2px;--br:0;--blob:#2a2224;--lip:#d7263d;--metal:#d9b8a8;--glass:#f3d9cf;--powder:#e7b9a6;--bristle:#4a3839;--handle:#0c0a0a;--spark:#e9c2b4}
+[data-p=pop]{color-scheme:light;--bg:#fff5f9;--ink:#2b0a1e;--muted:#6d4b5e;--band:#e0115f;--bandink:#fff;--bandmuted:#ffe3ee;--accent:#ffd23f;--accink:#2b0a1e;--card:#fff;--line:#2b0a1e;--hf:'Unbounded',system-ui,sans-serif;--bf:'Nunito Sans',system-ui,sans-serif;--hw:700;--r:24px;--br:999px;--blob:#ffd23f;--lip:#e0115f;--metal:#2b0a1e;--glass:#9be7ff;--powder:#ffb3cf;--bristle:#ff8fb8;--handle:#6a1fb0;--spark:#e0115f}
+[data-p=natural]{color-scheme:light;--bg:#fff;--ink:#3b2a24;--muted:#76605a;--band:#f2d6c4;--bandink:#3b2a24;--bandmuted:#6b5148;--accent:#c8432d;--accink:#fff;--card:#fbf1ea;--line:#ecdcd2;--hf:'Jost',system-ui,sans-serif;--bf:'Jost',system-ui,sans-serif;--hw:300;--r:20px;--br:14px;--blob:#f2d6c4;--lip:#c8644f;--metal:#d8c2b4;--glass:#fff4ec;--powder:#e9b9a0;--bristle:#b88a74;--handle:#3b2a24;--spark:#c8432d}
+[data-p=editorial]{color-scheme:light;--bg:#cdbdff;--ink:#1e0b2b;--muted:#47335c;--band:#1e0b2b;--bandink:#e7deff;--bandmuted:#bfb0e6;--accent:#d4ff3a;--accink:#1e0b2b;--card:#ddd2ff;--line:#1e0b2b;--hf:'Instrument Serif',Georgia,serif;--bf:'Inter',system-ui,sans-serif;--hw:400;--r:0;--br:0;--blob:#d4ff3a;--lip:#b3125a;--metal:#1e0b2b;--glass:#f3efff;--powder:#f2a7c3;--bristle:#1e0b2b;--handle:#1e0b2b;--spark:#1e0b2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;--ease:cubic-bezier(.23,1,.32,1)}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip;transition:background .3s,color .3s}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.note{font-size:13px;color:var(--muted)}
+
+/* barra de propuestas */
+.switch{position:sticky;top:0;z-index:30;background:#161616;color:#f2f2f2;font-family:'Inter',system-ui,sans-serif;border-bottom:1px solid #2c2c2c}
+.switch .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:8px}
+.switch b{font-size:14px;font-weight:600;color:#bdbdbd}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:1px solid #3a3a3a;border-radius:999px;background:transparent;color:#e6e6e6;font:500 15px 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button i{width:14px;height:14px;border-radius:50%;display:block}
+.tabs button[aria-selected=true]{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+.tabs button:focus-visible,.switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.switch p{flex:1 1 280px;font-size:14px;color:#c9c9c9}
+
+/* navegación del sitio */
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}
+.logo{font-family:var(--hf);font-size:30px;font-weight:var(--hw);text-decoration:none;letter-spacing:.01em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav ul a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--br);background:var(--accent);color:var(--accink);border:2px solid var(--accent);font:600 16px var(--bf);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease),background-color 200ms ease,color 200ms ease}
+.btn:active,.prod button:active,.chips button:active,.tabs button:active,.bot-btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.cat:hover{transform:translateY(-4px)}}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,.nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(48px,6vw,88px)}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);margin:24px 0 32px;max-width:34em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:16px 24px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{display:grid}
+.facts strong{font-family:var(--hf);font-weight:var(--hw);font-size:22px;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.art{position:relative;border-radius:var(--r)}
+.art svg{display:block;width:100%;height:auto}
+
+/* categorías */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head p{max-width:30em;color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:10px;text-decoration:none;transition:transform 220ms var(--ease)}
+.cat svg{width:72px;height:72px}
+.cat p{color:var(--muted);font-size:15px}
+
+/* maquillista */
+.pro{background:var(--band);color:var(--bandink)}
+.pro .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px)}
+.pro .intro p{margin:20px 0 28px;color:var(--bandmuted);font-size:17px}
+.pro .btn{background:var(--bandink);color:var(--band);border-color:var(--bandink)}
+.svc{list-style:none;margin:0;padding:0;display:grid}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.svc li:last-child{border-bottom:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.svc h3{font-size:24px}
+.svc p{grid-column:1;color:var(--bandmuted);font-size:15px}
+.svc span{grid-row:1/3;grid-column:2;align-self:center;font-size:14px;font-weight:600}
+
+/* productos */
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prod{display:grid;gap:8px}
+.prod .ph{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center}
+.prod .ph svg{width:46%;height:46%}
+.prod h3{font-family:var(--bf);font-weight:600;font-size:17px;margin-top:8px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prod b{font-size:18px}
+.prod button{min-height:44px;padding:0 14px;border-radius:var(--br);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--bf);cursor:pointer}
+.prod button:hover{background:var(--ink);color:var(--bg)}
+
+/* por qué */
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);align-items:center}
+.big{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(88px,13vw,168px);line-height:.9;color:var(--accent)}
+[data-p=pop] .big,[data-p=editorial] .big{color:var(--ink)}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.why li{display:grid;gap:8px;padding-top:16px;border-top:2px solid var(--ink)}
+.why li p{color:var(--muted);font-size:15px}
+
+/* reseñas */
+.revs{background:var(--card);border-block:1px solid var(--line)}
+.revs .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.score{display:grid;gap:8px;justify-items:start}
+.score strong{font-family:var(--hf);font-weight:var(--hw);font-size:clamp(64px,8vw,96px);line-height:.9}
+.stars{color:var(--accent);font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,currentColor 84%,color-mix(in srgb,currentColor 25%,transparent) 84%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.score p{color:var(--muted);font-size:15px;margin-bottom:8px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rev{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;gap:16px;align-content:space-between}
+.rev blockquote{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:clamp(20px,2vw,24px);line-height:1.3}
+.rev figcaption{font-size:14px;color:var(--muted)}
+[data-p=noir] .rev blockquote,[data-p=editorial] .rev blockquote{font-style:italic}
+[data-p=pop] .rev{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+[data-p=pop] .stars{color:var(--band)}
+[data-p=turquesa] .stars{color:#c8962e}
+[data-p=turquesa] .rev{border-left:4px solid var(--band)}
+[data-p=editorial] .rev{border:1.5px solid var(--ink);background:transparent}
+
+/* visita y cita */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px)}
+.info{display:grid;gap:24px;align-content:start}
+.info dl{margin:0;display:grid;gap:18px}
+.info dt{font-size:14px;color:var(--muted)}
+.info dd{margin:0;font-size:18px;font-weight:500}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form h3{grid-column:1/-1;font-size:28px;margin-bottom:4px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px var(--bf);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:min(var(--r),12px);padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start}
+.ok{grid-column:1/-1;font-size:15px;padding:12px 14px;border-radius:min(var(--r),12px);background:var(--band);color:var(--bandink)}
+.ok[hidden]{display:none}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:32px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* chatbot */
+.bot-btn{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:40;width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:var(--accink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.bot-btn{transition:transform 160ms var(--ease)}
+.bot-btn svg{width:30px;height:30px}
+.bot-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.teaser{position:fixed;right:max(16px,2vw);bottom:calc(max(16px,2vw) + 76px);z-index:40;max-width:260px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:min(var(--r),18px);padding:14px 16px;font-size:15px;box-shadow:0 8px 24px rgb(0 0 0/.18);cursor:pointer}
+.teaser[hidden],.panel[hidden]{display:none}
+.panel{position:fixed;right:max(16px,2vw);bottom:calc(max(16px,2vw) + 76px);z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 200px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:min(var(--r),20px);box-shadow:0 18px 48px rgb(0 0 0/.3);overflow:hidden}
+.panel header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--band);color:var(--bandink)}
+.panel header .av{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.panel header .av svg{width:26px;height:26px}
+.panel header div{flex:1}
+.panel header strong{display:block;font-family:var(--hf);font-weight:var(--hw);font-size:19px;line-height:1.1}
+.panel header small{font-size:13px;color:var(--bandmuted)}
+.panel header button{width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;font-size:24px;border-radius:50%}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m,.chips{transition:opacity 220ms ease,transform 220ms var(--ease)}
+@starting-style{.m,.chips{opacity:0;transform:translateY(6px)}}
+.m{max-width:85%;padding:10px 14px;border-radius:min(var(--r),16px);font-size:15px;line-height:1.45}
+.m.b{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.m.u{background:var(--accent);color:var(--accink);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 14px var(--bf);cursor:pointer}
+.chips button:hover{background:var(--ink);color:var(--bg)}
+.panel form{all:unset;display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.panel input{flex:1;min-height:44px}
+.panel form button{width:48px;min-height:44px;border:0;border-radius:min(var(--br),12px);background:var(--accent);color:var(--accink);cursor:pointer;display:grid;place-items:center}
+.panel .demo{font-size:13px;color:var(--muted);text-align:center;padding:0 12px 10px}
+
+/* variaciones por propuesta */
+[data-p=turquesa] .art{background:var(--band);border:8px solid var(--metal);padding:4% 3% 0;box-shadow:inset 0 0 0 2px #e9c48f}
+[data-p=turquesa] .nav{border-bottom:4px solid var(--band)}
+[data-p=turquesa] .cat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--band)}
+[data-p=turquesa] .cat svg{background:var(--card);border-radius:50%;padding:8px}
+[data-p=turquesa] .prod .ph{border:2px solid var(--metal)}
+[data-p=turquesa] .why li{border-top-color:var(--band)}
+[data-p=turquesa] .big{color:var(--band)}
+[data-p=turquesa] .visit{background:var(--card)}
+[data-p=noir] .hero h1{font-style:italic}
+[data-p=noir] .cat,[data-p=noir] .prod .ph{border-color:var(--line)}
+[data-p=pop] .hero .art{order:-1}
+[data-p=pop] .cat,[data-p=pop] .prod .ph,[data-p=pop] form{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+[data-p=pop] .btn{border-color:var(--ink)}
+[data-p=pop] .btn.alt{background:var(--bg)}
+[data-p=pop] .cat:nth-child(2){background:#ffe3ee}[data-p=pop] .cat:nth-child(3){background:#fff3c4}[data-p=pop] .cat:nth-child(4){background:#dff7ff}[data-p=pop] .cat:nth-child(5){background:#efe3ff}[data-p=pop] .cat:nth-child(6){background:#e2fbe8}
+[data-p=pop] h1{letter-spacing:-.02em}
+[data-p=natural] .art{background:var(--band);border-radius:999px 999px var(--r) var(--r);padding:8% 4% 0}
+[data-p=natural] .cat,[data-p=natural] .prod .ph{border-color:transparent}
+[data-p=natural] .prod .ph{border-radius:999px 999px var(--r) var(--r)}
+[data-p=natural] h2,[data-p=natural] h1{letter-spacing:-.01em}
+[data-p=editorial] h1{font-size:clamp(48px,7vw,88px);line-height:.95}
+[data-p=editorial] h2{font-style:italic;font-size:clamp(36px,4.4vw,58px)}
+[data-p=editorial] .art{border:1.5px solid var(--ink);background:var(--card)}
+[data-p=editorial] .cats{gap:1.5px;background:var(--ink);border:1.5px solid var(--ink)}
+[data-p=editorial] .cat{border:0;border-radius:0;background:var(--bg)}
+[data-p=editorial] .cat h3{font-size:30px;font-weight:400}
+[data-p=editorial] .prod .ph{border:1.5px solid var(--ink)}
+[data-p=editorial] form,[data-p=editorial] input,[data-p=editorial] select,[data-p=editorial] textarea{border:1.5px solid var(--ink)}
+[data-p=editorial] .nav{border-bottom:1.5px solid var(--ink)}
+
+/* navegación fija que se oculta al bajar */
+.nav{position:sticky;top:var(--swh,64px);z-index:20;transition:transform 320ms var(--ease),background-color 300ms ease,box-shadow 300ms ease}
+.nav.solid{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.nav.hide{transform:translateY(-110%)}
+
+/* pigmento líquido del hero */
+.hero{position:relative;isolation:isolate}
+.pigment{position:absolute;left:0;right:0;bottom:0;top:calc(-1 * var(--navh,88px));width:100%;height:calc(100% + var(--navh,88px));z-index:-1;display:block;pointer-events:none}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .w>span{display:inline-block}
+.art{perspective:900px}
+.art svg{transform-style:preserve-3d}
+
+/* trazos de swatch detrás de los títulos */
+h2.sw{position:relative;width:fit-content;isolation:isolate}
+h2.sw svg{position:absolute;left:-.12em;right:-.12em;bottom:-.02em;width:calc(100% + .24em);height:.5em;z-index:-1;overflow:visible;pointer-events:none}
+h2.sw path{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+h2.sw path+path{opacity:.55}
+[data-p=noir] h2.sw svg{opacity:.55}
+[data-p=turquesa] h2.sw svg,[data-p=natural] h2.sw svg{opacity:.32}
+[data-p=pop] h2.sw svg{opacity:.9}
+[data-p=editorial] h2.sw svg{opacity:.95}
+.pro h2.sw path{stroke:var(--bandink)}.pro h2.sw svg{opacity:.22}
+
+/* listón de tonos */
+.shades{overflow:hidden;padding-block:clamp(48px,6vw,80px) clamp(40px,5vw,64px)}
+.sh-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sh-head p{color:var(--muted);max-width:30em;margin-top:12px}
+.ribbon{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content}
+.track ul{display:flex;gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0 clamp(8px,1vw,14px)}
+.shade{display:grid;justify-items:center;gap:10px;width:clamp(112px,11vw,150px)}
+.shade svg{width:100%;height:auto;overflow:visible}
+.shade span{font-size:14px;font-weight:500}
+.shade small{font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.ribbon{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.track ul[aria-hidden]{display:none}}
+
+/* brillo de iluminador en la banda de maquillista */
+.pro{position:relative;isolation:isolate}
+.shimmer{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--bandink)}
+
+/* destello tipo gloss en tarjetas */
+.cat,.prod .ph{position:relative;overflow:hidden;isolation:isolate}
+.cat::after,.prod .ph::after{content:'';position:absolute;top:-30%;bottom:-30%;left:-50%;width:35%;background:linear-gradient(100deg,transparent,var(--sheen,rgb(255 255 255/.55)),transparent);transform:skewX(-14deg);opacity:0;pointer-events:none}
+[data-p=noir]{--sheen:rgb(255 225 215/.16)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .cat:hover::after,.prod:hover .ph::after{opacity:1;transform:translateX(480%) skewX(-14deg);transition:transform 900ms var(--ease),opacity 150ms ease}
+ .cat svg,.prod .ph svg{transition:transform 400ms var(--ease)}
+ .cat:hover svg{transform:rotate(-6deg) scale(1.06)}
+ .prod:hover .ph svg{transform:scale(1.08)}
+}
+
+@media(max-width:900px){
+ .hero .wrap,.pro .wrap,.why .wrap,.visit .wrap,.revs .wrap{grid-template-columns:minmax(0,1fr)}
+ [data-p=pop] .hero .art{order:0}
+ .cats,.prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why ul{grid-template-columns:minmax(0,1fr)}
+ .nav ul{display:none}
+}
+@media(max-width:520px){
+ .cats,.prods{grid-template-columns:minmax(0,1fr)}
+ form,.quotes{grid-template-columns:minmax(0,1fr)}
+ .teaser{display:none}
+ .switch p{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="switch" role="region" aria-label="Selector de propuestas">
+ <div class="wrap">
+  <b>Propuesta</b>
+  <div class="tabs" role="tablist" aria-label="Propuestas de diseño" id="tabs"></div>
+  <p id="desc"></p>
+ </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" style="stop-color:var(--metal)"/><stop offset=".55" style="stop-color:var(--metal)"/><stop offset="1" style="stop-color:var(--handle)"/></linearGradient>
+  <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" style="stop-color:var(--glass)"/><stop offset="1" style="stop-color:var(--powder)"/></linearGradient>
+  <symbol id="i-lip" viewBox="0 0 64 64"><rect x="21" y="36" width="22" height="24" rx="3" fill="url(#gMetal)"/><rect x="19" y="31" width="26" height="7" rx="2" fill="var(--handle)"/><path d="M24 32V15q0-6 7-10l9-3v30z" fill="var(--lip)"/><path d="M27 32V14q0-3 3-5v23z" fill="#fff" opacity=".25"/></symbol>
+  <symbol id="i-pal" viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="38" rx="7" fill="var(--handle)"/><circle cx="17" cy="26" r="6.5" fill="var(--lip)"/><circle cx="32" cy="26" r="6.5" fill="var(--powder)"/><circle cx="47" cy="26" r="6.5" fill="var(--glass)"/><circle cx="17" cy="41" r="6.5" fill="var(--bristle)" stroke="var(--glass)" stroke-width="1"/><circle cx="32" cy="41" r="6.5" fill="var(--metal)"/><circle cx="47" cy="41" r="6.5" fill="var(--spark)"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 64 64"><g transform="rotate(-45 32 32)"><rect x="29" y="30" width="6" height="32" rx="3" fill="var(--handle)"/><rect x="27.5" y="22" width="9" height="10" rx="1.5" fill="url(#gMetal)"/><path d="M32 2c8 6 9 14 5 20h-10c-4-6-3-14 5-20z" fill="var(--bristle)"/><path d="M32 2c8 6 9 14 5 20h-5z" fill="var(--handle)" opacity=".2"/></g></symbol>
+  <symbol id="i-serum" viewBox="0 0 64 64"><rect x="17" y="27" width="30" height="33" rx="7" fill="url(#gGlass)" stroke="var(--handle)" stroke-width="1.5"/><rect x="21" y="42" width="22" height="14" rx="3" fill="var(--lip)" opacity=".35"/><rect x="24" y="19" width="16" height="9" rx="2" fill="url(#gMetal)"/><ellipse cx="32" cy="11" rx="7" ry="9" fill="var(--handle)"/><rect x="21" y="31" width="4" height="22" rx="2" fill="#fff" opacity=".5"/></symbol>
+  <symbol id="i-pol" viewBox="0 0 64 64"><rect x="14" y="30" width="36" height="30" rx="9" fill="var(--lip)"/><rect x="19" y="34" width="5" height="20" rx="2.5" fill="#fff" opacity=".3"/><rect x="25" y="8" width="14" height="24" rx="3" fill="var(--handle)"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 64 64"><path d="M4 26h56" stroke="var(--metal)" stroke-width="3" stroke-linecap="round"/><path d="M6 26h22q0 16-11 16T6 26z" fill="var(--handle)"/><path d="M36 26h22q0 16-11 16T36 26z" fill="var(--handle)"/><path d="M10 29h7q-2 6-5 7z" fill="#fff" opacity=".35"/><path d="M40 29h7q-2 6-5 7z" fill="#fff" opacity=".35"/><path d="M28 27q4-3 8 0" fill="none" stroke="var(--metal)" stroke-width="3"/></symbol>
+  <symbol id="i-jew" viewBox="0 0 64 64"><path d="M10 8q22 40 44 0" fill="none" stroke="var(--metal)" stroke-width="3"/><g fill="var(--spark)" stroke="var(--metal)" stroke-width="1"><circle cx="16" cy="19" r="2.6"/><circle cx="22" cy="26" r="2.6"/><circle cx="42" cy="26" r="2.6"/><circle cx="48" cy="19" r="2.6"/></g><path d="M32 33l7 9-7 14-7-14z" fill="var(--lip)"/><path d="M32 33l-7 9 7 14z" fill="#fff" opacity=".3"/><circle cx="32" cy="31" r="3" fill="var(--metal)"/></symbol>
+  <symbol id="i-hair" viewBox="0 0 64 64"><path d="M30 32L8 16q-4 16 0 32z" fill="var(--lip)"/><path d="M34 32l22-16q4 16 0 32z" fill="var(--lip)"/><path d="M30 32L8 48q-2-8-1-16z" fill="var(--handle)" opacity=".2"/><path d="M34 32l22 16q2-8 1-16z" fill="var(--handle)" opacity=".2"/><rect x="27" y="24" width="10" height="16" rx="4" fill="var(--handle)"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="34" rx="6" fill="var(--powder)"/><path d="M6 24q0-6 6-6h40q6 0 6 6v4L32 40 6 28z" fill="var(--handle)"/><circle cx="32" cy="37" r="4" fill="var(--spark)" stroke="var(--metal)" stroke-width="1.5"/><rect x="10" y="44" width="44" height="3" rx="1.5" fill="#fff" opacity=".35"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 32 32"><path d="M6 7h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15.5h.01M16 15.5h.01M21 15.5h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#inicio">Guluma</a>
+  <ul>
+   <li><a href="#categorias">Productos</a></li>
+   <li><a href="#maquillista">Maquillista</a></li>
+   <li><a href="#resenas">Reseñas</a></li>
+   <li><a href="#nosotras">Nosotras</a></li>
+   <li><a href="#visitanos">Visítanos</a></li>
+  </ul>
+  <a class="btn" href="#cita">Agenda tu cita</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <canvas class="pigment" id="pigment" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <h1>Tu belleza, en manos expertas</h1>
+   <p class="lead">Maquillaje, uñas, bisutería, lentes y accesorios, con la asesoría de nuestra maquillista profesional. Desde hace 15 años ayudamos a cada mujer a verse y sentirse segura. Visítanos en Plaza Fiesta Arboledas, Guadalajara.</p>
+   <div class="ctas">
+    <a class="btn" href="#cita">Agenda tu maquillaje</a>
+    <a class="btn alt" href="#categorias">Ver productos</a>
+   </div>
+   <div class="facts">
+    <div><strong>15 años</strong><span>embelleciendo a nuestra comunidad</span></div>
+    <div><strong>Maquillista</strong><span>profesional en tienda</span></div>
+    <div><strong>4.2 en Google</strong><span>20 reseñas de clientes</span></div>
+   </div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 30 600 570" role="img" aria-label="Ilustración de perfume, labial, polvo compacto, esmalte y brocha">
+    <circle class="blob" cx="310" cy="270" r="230" fill="var(--blob)"/>
+    <g fill="var(--spark)"><path class="spk" d="M520 110q3 14 17 17q-14 3-17 17q-3-14-17-17q14-3 17-17z"/><path class="spk" d="M110 150q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12z"/><path class="spk" d="M555 250q2 9 11 11q-9 2-11 11q-2-9-11-11q9-2 11-11z"/></g>
+    <ellipse cx="300" cy="492" rx="260" ry="24" fill="var(--handle)" opacity=".18"/>
+    <g class="pc" data-d=".6"><!-- perfume -->
+    <rect x="200" y="180" width="170" height="232" rx="28" fill="url(#gGlass)" stroke="var(--metal)" stroke-width="3"/>
+    <rect x="214" y="256" width="142" height="142" rx="18" fill="var(--powder)" opacity=".55"/>
+    <rect x="224" y="198" width="15" height="190" rx="7.5" fill="#fff" opacity=".5"/>
+    <rect x="262" y="148" width="46" height="36" rx="6" fill="url(#gMetal)"/>
+    <rect x="243" y="84" width="84" height="70" rx="14" fill="var(--handle)"/>
+    <rect x="253" y="93" width="10" height="50" rx="5" fill="#fff" opacity=".18"/>
+    <rect x="236" y="296" width="98" height="46" rx="4" fill="var(--bg)" opacity=".9"/>
+    <text x="285" y="326" text-anchor="middle" style="font:500 18px var(--hf);fill:var(--ink)">Guluma</text>
+    </g>
+    <g class="pc" data-d="1"><!-- labial -->
+    <ellipse cx="458" cy="482" rx="58" ry="10" fill="var(--handle)" opacity=".22"/>
+    <path d="M432 252V190q0-20 23-40l23-10v112z" fill="var(--lip)"/>
+    <path d="M440 252v-60q1-10 8-16v76z" fill="#fff" opacity=".28"/>
+    <path d="M466 252V145l12-5v112z" fill="var(--handle)" opacity=".18"/>
+    <rect x="426" y="248" width="58" height="76" rx="4" fill="url(#gMetal)"/>
+    <rect x="414" y="320" width="82" height="20" rx="4" fill="var(--handle)"/>
+    <rect x="418" y="338" width="74" height="142" rx="8" fill="url(#gMetal)"/>
+    <rect x="428" y="346" width="9" height="124" rx="4.5" fill="#fff" opacity=".35"/>
+    </g>
+    <g class="pc" data-d=".8"><!-- esmalte -->
+    <ellipse cx="368" cy="486" rx="44" ry="8" fill="var(--handle)" opacity=".22"/>
+    <rect x="352" y="366" width="34" height="54" rx="5" fill="var(--handle)"/>
+    <rect x="334" y="414" width="70" height="72" rx="16" fill="var(--lip)"/>
+    <rect x="344" y="424" width="10" height="50" rx="5" fill="#fff" opacity=".3"/>
+    <rect x="384" y="420" width="12" height="60" rx="6" fill="var(--handle)" opacity=".15"/>
+    </g>
+    <g class="pc" data-d=".4"><!-- compacto -->
+    <ellipse cx="168" cy="488" rx="120" ry="18" fill="var(--handle)" opacity=".22"/>
+    <ellipse cx="168" cy="452" rx="118" ry="40" fill="var(--handle)"/>
+    <ellipse cx="168" cy="440" rx="118" ry="40" fill="url(#gMetal)"/>
+    <ellipse cx="168" cy="440" rx="94" ry="30" fill="var(--powder)"/>
+    <ellipse cx="140" cy="432" rx="42" ry="10" fill="#fff" opacity=".28"/>
+    <path d="M110 446q58 22 118-2" fill="none" stroke="var(--handle)" stroke-width="2" opacity=".15"/>
+    </g>
+    <g class="pc" data-d="1.2"><!-- brocha -->
+    <g transform="rotate(-10 300 520)">
+     <rect x="250" y="510" width="230" height="16" rx="8" fill="var(--handle)"/>
+     <rect x="258" y="513" width="200" height="4" rx="2" fill="#fff" opacity=".2"/>
+     <rect x="200" y="506" width="56" height="24" rx="4" fill="url(#gMetal)"/>
+     <path d="M202 518c-20-30-82-28-98 0c16 28 78 30 98 0z" fill="var(--bristle)"/>
+     <path d="M202 518c-20 30-82 28-98 0z" fill="var(--handle)" opacity=".22"/>
+    </g></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="categorias">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2>Maquillaje y accesorios en un solo lugar</h2>
+   <p>Desde tu base y tus uñas hasta lentes, aretes y accesorios para el cabello, con alguien que te ayuda a elegir.</p>
+  </div>
+  <div class="cats" id="cats"></div>
+ </div>
+</section>
+
+<section class="shades" id="tonos" aria-labelledby="sh-t">
+ <div class="wrap sh-head">
+  <div><h2 id="sh-t">Encuentra tu tono</h2><p>Cada piel tiene su subtono. Nuestra asesora te ayuda a elegir el tuyo en tienda, con luz natural.</p></div>
+  <button class="btn" type="button" id="toneBtn">Descubre tu tono</button>
+ </div>
+ <div class="ribbon"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band pro" id="maquillista">
+ <canvas class="shimmer" id="shimmer" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="intro">
+   <h2>Maquillaje profesional para tus momentos importantes</h2>
+   <p>Nuestra maquillista profesional te prepara para el día que quieres recordar, y también te enseña a lograr tu look en casa.</p>
+   <a class="btn" href="#cita">Agenda una cita</a>
+  </div>
+  <ul class="svc" id="svc"></ul>
+ </div>
+</section>
+
+<section class="band" id="productos">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2>Favoritos de la tienda</h2>
+   <p class="note">Productos y precios de ejemplo, se reemplazan por el catálogo real.</p>
+  </div>
+  <div class="prods" id="prods"></div>
+ </div>
+</section>
+
+<section class="band revs" id="resenas">
+ <div class="wrap">
+  <div class="score"><strong>4.2</strong><span class="stars" aria-hidden="true">★★★★★</span><p>Calificación en Google con 20 reseñas</p><a class="btn alt" href="https://maps.app.goo.gl/k6CTt7J1tnt51akh9" target="_blank" rel="noopener">Ver reseñas en Google</a></div>
+  <div class="quotes">
+   <figure class="rev"><blockquote>“Excelente servicio, muy buena atención, todo muy surtido y con precios accesibles”</blockquote><figcaption>Reseña en Google · 5 estrellas</figcaption></figure>
+   <figure class="rev"><blockquote>“Excelente servicio, la señora Lupita te atiende con una actitud insuperable y sabe demasiado, pocas tienda como estas.”</blockquote><figcaption>Reseña en Google · 5 estrellas</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band why" id="nosotras">
+ <div class="wrap">
+  <div><div class="big">15</div><h2>años de belleza y confianza</h2></div>
+  <ul>
+   <li><h3>Asesoría real</h3><p>Te ayudamos a encontrar tu tono y tu tipo de piel antes de comprar.</p></li>
+   <li><h3>Maquillista en tienda</h3><p>Servicio profesional para eventos, novias y clases de automaquillaje.</p></li>
+   <li><h3>Maquillaje y accesorios</h3><p>Maquillaje, uñas, bisutería, lentes, cabello y carteras en un solo lugar.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band visit" id="visitanos">
+ <div class="wrap">
+  <div class="info">
+   <h2>Visítanos o agenda tu cita</h2>
+   <dl>
+    <div><dt>Dónde estamos</dt><dd>Plaza Fiesta Arboledas, local D 6A<br><span class="note">Av. Paseo de la Arboleda 2500, int. 6 zona D, Bosques de La Victoria, 44530 Guadalajara, Jal.</span></dd></div>
+    <div><dt>Horario</dt><dd>Lunes a sábado 11:00 a 20:00<br>Domingo 12:00 a 19:00</dd></div>
+    <div><dt>Formas de pago</dt><dd>Tarjeta de débito</dd></div>
+    <div><dt>WhatsApp</dt><dd>Por confirmar</dd></div>
+   </dl>
+   <div class="ctas"><a class="btn" href="https://maps.app.goo.gl/k6CTt7J1tnt51akh9" target="_blank" rel="noopener">Cómo llegar</a></div>
+   <p class="note">Datos de Google Maps. En días festivos el horario puede cambiar. Falta el número de WhatsApp.</p>
+  </div>
+  <form id="cita" novalidate>
+   <h3>Agenda tu cita</h3>
+   <label>Nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+   <label>Teléfono<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
+   <label>Servicio<select id="f-servicio" name="servicio"><option>Maquillaje de novia</option><option>Maquillaje XV años</option><option>Maquillaje social</option><option>Clase de automaquillaje</option><option>Asesoría de productos</option></select></label>
+   <label>Fecha deseada<input id="f-fecha" name="fecha" type="date"></label>
+   <label class="full">Comentarios<textarea id="f-msg" name="msg" placeholder="Cuéntanos de tu evento o lo que buscas"></textarea></label>
+   <button class="btn" type="submit">Solicitar cita</button>
+   <p class="ok" id="ok" hidden></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#inicio">Guluma</a>
+  <nav aria-label="Redes sociales"><a href="#inicio">Instagram</a><a href="#inicio">Facebook</a><a href="#inicio">TikTok</a></nav>
+  <p class="note">© 2026 Guluma · Plaza Fiesta Arboledas, Guadalajara</p>
+ </div>
+</footer>
+
+<p class="teaser" id="teaser">Hola, soy tu asesora de belleza. ¿Te ayudo a encontrar tu tono de base?</p>
+<button class="bot-btn" id="botBtn" aria-label="Abrir asesora de belleza" aria-expanded="false"><svg aria-hidden="true"><use href="#i-chat"/></svg></button>
+<section class="panel" id="panel" hidden aria-label="Asesora de belleza">
+ <header>
+  <span class="av"><svg aria-hidden="true"><use href="#i-lip"/></svg></span>
+  <div><strong>Asesora Guluma</strong><small>Responde al momento</small></div>
+  <button id="botClose" aria-label="Cerrar chat">×</button>
+ </header>
+ <div class="msgs" id="msgs" aria-live="polite" data-lenis-prevent></div>
+ <form id="chatForm">
+  <input id="chatIn" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta">
+  <button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </form>
+ <p class="demo">Demo con respuestas predefinidas. La versión final puede usar IA.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+{
+let lenis=null,onSwitch=null,pg=null,shim=null;
+const P=[
+ {id:'turquesa',name:'Turquesa Guluma',dot:'#0b7c6d',d:'Basada en la tienda real: el turquesa de sus muros, el bronce de sus vitrinas y toques dorados. La más fiel a la identidad actual.'},
+ {id:'noir',name:'Noir rosé',dot:'#d7263d',d:'Lujo y sofisticación: negro profundo, nude rosado y rojo labial, con tipografía Bodoni al estilo de una maison de belleza.'},
+ {id:'pop',name:'Rosa pop',dot:'#e0115f',d:'Joven y divertida: rosa intenso con amarillo, formas redondas, sombras marcadas y tipografía gruesa. Pensada para redes sociales.'},
+ {id:'natural',name:'Piel natural',dot:'#f2d6c4',d:'Fresca y cercana: blanco, durazno nude y coral, con arcos suaves y tipografía ligera, al estilo de una marca de skincare.'},
+ {id:'editorial',name:'Editorial lila',dot:'#cdbdff',d:'Como revista de moda: fondo lila, tinta ciruela y lima, títulos serif grandes en cursiva y líneas finas.'}
+];
+const cats=[['i-pal','Maquillaje','Bases, sombras, labiales, brochas y cuidado de la piel.'],['i-pol','Uñas','Esmaltes de colores, tratamientos y accesorios de manicure.'],['i-sun','Lentes de sol','Modelos de temporada para todos los estilos.'],['i-jew','Bisutería','Aretes, collares, pulseras y anillos.'],['i-hair','Cabello','Diademas, pinzas, moños y ligas.'],['i-bag','Carteras','Carteras y accesorios para complementar tu look.']];
+const svc=[['Novias','Prueba previa y maquillaje el día de tu boda.'],['XV años','Un look que dure toda la fiesta y luzca en fotos.'],['Social y graduaciones','Maquillaje para bodas, cenas, graduaciones y eventos.'],['Clases de automaquillaje','Aprende técnicas para tu rostro con tus propios productos.']];
+const prods=[['i-lip','Labial mate larga duración','$189'],['i-sun','Lentes de sol','$249'],['i-jew','Collar con dije','$159'],['i-brush','Set de brochas 10 piezas','$459']];
+const $=id=>document.getElementById(id);
+const ico=s=>`<svg aria-hidden="true"><use href="#${s}"/></svg>`;
+
+$('cats').innerHTML=cats.map(c=>`<a class="cat" href="#productos">${ico(c[0])}<h3>${c[1]}</h3><p>${c[2]}</p></a>`).join('');
+$('svc').innerHTML=svc.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><span>Precio a consultar</span></li>`).join('');
+$('prods').innerHTML=prods.map(p=>`<article class="prod"><div class="ph">${ico(p[0])}</div><h3>${p[1]}</h3><div class="row"><b>${p[2]}</b><button type="button" data-ask="${p[1]}">Preguntar</button></div></article>`).join('');
+
+/* selector de propuestas */
+const tabs=$('tabs');
+tabs.innerHTML=P.map(p=>`<button role="tab" id="t-${p.id}" data-id="${p.id}"><i style="background:${p.dot}"></i>${p.name}</button>`).join('');
+function setP(id,push){
+ const p=P.find(x=>x.id===id)||P[0];
+ document.documentElement.dataset.p=p.id;
+ $('desc').textContent=p.d;
+ tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.id===p.id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ try{localStorage.setItem('guluma-p',p.id)}catch(e){}
+ if(push&&location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
+ if(onSwitch)onSwitch();
+ if(pg)pg.recolor();
+ if(shim)shim.recolor();
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(b.dataset.id,true)});
+tabs.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ const i=P.findIndex(p=>p.id===document.documentElement.dataset.p),n=P[(i+(e.key==='ArrowRight'?1:P.length-1))%P.length];
+ setP(n.id,true);$('t-'+n.id).focus();
+});
+const fromHash=()=>{const h=location.hash.slice(1);return P.some(p=>p.id===h)?h:null};
+let saved=null;try{saved=localStorage.getItem('guluma-p')}catch(e){}
+setP(fromHash()||saved||'turquesa',false);
+addEventListener('hashchange',()=>{const h=fromHash();if(h)setP(h,false)});
+
+/* formulario de cita */
+$('cita').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('f-nombre').value.trim(),t=$('f-tel').value.trim(),ok=$('ok');
+ ok.hidden=false;
+ if(!n||!t){ok.textContent='Escribe tu nombre y teléfono para solicitar la cita.';return}
+ ok.textContent=`Gracias, ${n}. Así se verá la confirmación de tu solicitud de ${$('f-servicio').value.toLowerCase()}. En esta propuesta no se envía nada.`;
+ e.target.reset();
+});
+
+/* chatbot */
+const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const panel=$('panel'),msgs=$('msgs'),teaser=$('teaser'),botBtn=$('botBtn');
+let step=null,skin=null,started=false;
+function add(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function chips(list){const d=document.createElement('div');d.className='chips';list.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{d.remove();say(c)};d.appendChild(b)});msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+const MAIN=['Encontrar mi base','Agendar maquillaje','Horario y ubicación','Ver accesorios'];
+function openBot(){const was=panel.hidden;panel.hidden=false;if(was&&window.gsap&&motionOK())gsap.fromTo(panel,{opacity:0,y:10,scale:.96},{opacity:1,y:0,scale:1,duration:.24,ease:'power3.out',transformOrigin:'100% 100%',clearProps:'transform,opacity'});teaser.hidden=true;botBtn.setAttribute('aria-expanded','true');if(!started){started=true;add('¡Hola! Soy la asesora virtual de Guluma. Puedo ayudarte a encontrar tu base ideal, agendar con nuestra maquillista, contarte qué accesorios tenemos o darte la ubicación.','b');chips(MAIN)}$('chatIn').focus()}
+function closeBot(){botBtn.setAttribute('aria-expanded','false');botBtn.focus();if(window.gsap&&motionOK())gsap.to(panel,{opacity:0,y:6,scale:.98,duration:.15,ease:'power2.in',transformOrigin:'100% 100%',onComplete:()=>{panel.hidden=true;gsap.set(panel,{clearProps:'transform,opacity'})}});else panel.hidden=true}
+botBtn.onclick=()=>panel.hidden?openBot():closeBot();
+teaser.onclick=openBot;
+$('botClose').onclick=closeBot;
+panel.addEventListener('keydown',e=>{if(e.key==='Escape')closeBot()});
+const FIN={grasa:'Para tu piel te va mejor un acabado mate, con primer matificante y polvo traslúcido en la zona T.',seca:'Para tu piel te va mejor una base hidratante de acabado luminoso; prepárala antes con sérum o crema.',mixta:'Para tu piel te va mejor un acabado satinado, matificando solo la zona T.',normal:'Tu piel acepta cualquier acabado; el satinado es el más versátil para diario.'};
+const TONE={calido:'Busca tonos con subtono dorado o amarillo.',frio:'Busca tonos con subtono rosado.',neutro:'Busca tonos de subtono neutro, ni muy rosados ni muy amarillos.'};
+function reply(q){
+ const s=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(step==='skin'){
+  skin=/gras|brillo/.test(s)?'grasa':/seca|tirante/.test(s)?'seca':/mixta|zona t/.test(s)?'mixta':'normal';
+  step='tone';add('Perfecto. Ahora mira las venas de tu muñeca con luz natural: ¿de qué color se ven?','b');chips(['Verdes','Azules o moradas','De los dos colores']);return;
+ }
+ if(step==='tone'){
+  const t=/verde/.test(s)?'calido':/azul|morad/.test(s)?'frio':'neutro';step=null;
+  add(`${FIN[skin]} ${TONE[t]}`,'b');
+  add('Te recomendamos probarla en tienda con luz natural: nuestra maquillista te ayuda a elegir el tono exacto.','b');chips(['Agendar maquillaje','Horario y ubicación']);return;
+ }
+ if(/base|tono|subtono/.test(s)){step='skin';add('¡Vamos! ¿Cómo sientes tu piel a media tarde?','b');chips(['Grasa o con brillo','Seca o tirante','Mixta (zona T)','Normal']);return}
+ if(/cita|agend|maquillista|novia|xv|quince|evento|clase/.test(s)){add('¡Con gusto! Nuestra maquillista atiende novias, XV años, eventos sociales y clases de automaquillaje. Llena el formulario y te contactamos para confirmar.','b');chips(['Ir al formulario','Precios']);return}
+ if(/formulario/.test(s)){add('Te llevo al formulario de citas.','b');if(lenis)lenis.scrollTo('#cita',{offset:-anchorOff()});else $('cita').scrollIntoView({behavior:motionOK()?'smooth':'auto'});setTimeout(()=>$('f-nombre').focus({preventScroll:true}),500);return}
+ if(/horario|hora|abren|ubicacion|direccion|donde|llegar/.test(s)){add('Estamos en Plaza Fiesta Arboledas, local D 6A (Av. Paseo de la Arboleda 2500, Bosques de La Victoria, Guadalajara). Abrimos de lunes a sábado de 11:00 a 20:00 y domingo de 12:00 a 19:00; en días festivos el horario puede cambiar. Usa el botón Cómo llegar de la página para abrir el mapa.','b');chips(['Agendar maquillaje','Ver accesorios']);return}
+ if(/accesori|lente|arete|collar|pulsera|bisuter|cabello|diadema|cartera|anillo/.test(s)){add('Además de maquillaje tenemos lentes de sol, aretes, collares, pulseras, accesorios para el cabello y carteras. Los modelos cambian seguido, así que te recomendamos visitarnos para ver lo nuevo.','b');chips(['Horario y ubicación','Encontrar mi base']);return}
+ if(/pago|tarjeta|efectivo|debito|credito/.test(s)){add('Aceptamos tarjeta de débito. Si quieres confirmar otras formas de pago, pregúntanos en tienda.','b');chips(['Horario y ubicación','Ver accesorios']);return}
+ if(/opinion|resena|calificacion|recomiend/.test(s)){add('Tenemos 4.2 de calificación en Google con 20 reseñas. Nuestras clientas destacan la atención, que la tienda está muy surtida y los precios accesibles.','b');chips(['Horario y ubicación','Agendar maquillaje']);return}
+ if(/grasa|brillo|acne|poros/.test(s)){add('Para piel grasa: limpiador en gel, hidratante ligera libre de aceites, primer matificante, base mate y polvo traslúcido en la zona T. ¿Quieres encontrar tu tono de base?','b');chips(['Encontrar mi base','Agendar maquillaje']);return}
+ if(/precio|cuesta|costo|cuanto/.test(s)){add('Los servicios de maquillaje se cotizan según el evento y el número de personas. Agenda una cita o escríbenos por WhatsApp y te damos el precio.','b');chips(['Ir al formulario','Horario y ubicación']);return}
+ if(/disponib|tienen|hay /.test(s)){add('Te confirmamos disponibilidad en tienda. En la versión final esta pregunta se envía por WhatsApp con el nombre del producto.','b');chips(MAIN);return}
+ if(/hola|buen/.test(s)){add('¡Hola! ¿En qué te ayudo hoy?','b');chips(MAIN);return}
+ add('Esa pregunta la responde mejor nuestro equipo en tienda. Por ahora puedo ayudarte con tu base, citas de maquillaje u horario.','b');chips(MAIN);
+}
+function say(q){add(q,'u');setTimeout(()=>reply(q),350)}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';msgs.querySelectorAll('.chips').forEach(c=>c.remove());say(v)});
+$('prods').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;openBot();say(`¿Tienen disponible ${b.dataset.ask.toLowerCase()}?`)});
+
+/* medidas de barras fijas */
+const root=document.documentElement,sw=document.querySelector('.switch'),nav=document.querySelector('.nav');
+const anchorOff=()=>(sw?sw.offsetHeight:0)+16;
+const measure=new ResizeObserver(()=>{root.style.setProperty('--swh',sw.offsetHeight+'px');root.style.setProperty('--navh',nav.offsetHeight+'px')});
+measure.observe(sw);measure.observe(nav);
+
+/* navegación: sólida al bajar, se oculta al bajar y vuelve al subir */
+{let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);if(motionOK())nav.classList.toggle('hide',y>last&&y>420&&!nav.contains(document.activeElement));if(y<last)nav.classList.remove('hide');last=y},{passive:true})}
+
+/* título del hero palabra por palabra */
+{const h=document.querySelector('.hero h1');h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ')}
+
+/* trazos de swatch en títulos de sección */
+document.querySelectorAll('.sec-head h2, .pro h2, .why h2, .info h2, .sh-head h2').forEach(h=>{
+ h.classList.add('sw');
+ h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-width="22" d="M8 26C70 16 150 30 230 22S350 14 392 20"/><path pathLength="1" stroke-width="9" d="M20 33C110 27 210 36 300 30S370 27 386 30"/></svg>');
+});
+
+/* listón de tonos de base */
+const SH=[['Porcelana','#f6dccb','Frío'],['Marfil','#efcfb3','Neutro'],['Vainilla','#e8c2a0','Cálido'],['Arena','#ddb08a','Neutro'],['Beige','#d2a079','Cálido'],['Miel','#c48d61','Cálido'],['Canela','#b5794e','Neutro'],['Caramelo','#a3673f','Cálido'],['Avellana','#8d5534','Neutro'],['Cacao','#72422a','Frío'],['Café','#5b3321','Neutro'],['Ébano','#432518','Frío']];
+const shadeLi=x=>`<li class="shade"><svg viewBox="0 0 150 70" aria-hidden="true"><path d="M14 44C10 26 30 12 62 14S128 6 138 26 118 60 84 58 20 64 14 44z" fill="${x[1]}"/><path d="M30 26C52 18 96 14 120 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/><path d="M14 44C24 56 60 62 84 58S132 46 138 30C130 52 100 64 70 62S20 58 14 44z" fill="#000" opacity=".08"/></svg><span>${x[0]}</span><small>Subtono ${x[2].toLowerCase()}</small></li>`;
+$('track').innerHTML=`<ul>${SH.map(shadeLi).join('')}</ul><ul aria-hidden="true">${SH.map(shadeLi).join('')}</ul>`;
+$('toneBtn').addEventListener('click',()=>{openBot();say('Encontrar mi base')});
+
+/* pigmento líquido (WebGL) */
+function hex(v){v=v.trim().replace('#','');if(v.length===3)v=[...v].map(c=>c+c).join('');const n=parseInt(v,16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+function pigment(cv){
+ const gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return null;
+ const FS=`precision highp float;uniform vec2 r;uniform float t,n;uniform vec2 m;uniform vec3 c0,c1,c2,c3,c4;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+ float fb(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*no(p);p=R*p*2.02;a*=.5;}return v;}
+ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 asp=vec2(r.x/r.y,1.);vec2 p=uv*asp*1.7;
+  vec2 d=(m-uv)*asp;float md=exp(-dot(d,d)*7.);
+  vec2 q=vec2(fb(p+vec2(0.,t*.045)),fb(p+vec2(5.2,1.3)-t*.04))+md*.45;
+  vec2 o=vec2(t*.02,-t*.015);float f=fb(p+2.4*q+o);float f2=fb(p+vec2(.008)+2.4*q+o);
+  vec3 col=mix(c1,c2,smoothstep(.3,.72,f));col=mix(col,c3,smoothstep(.48,.86,q.x)*.8);
+  col=mix(col,c4,smoothstep(.6,.82,f*q.y*1.7)*.6);
+  col+=pow(clamp((f2-f)*55.+.5,0.,1.),5.)*.3;
+  float w=n>.5?1.-smoothstep(.2,.42,uv.y):smoothstep(.34,.8,uv.x)*(1.-smoothstep(.84,1.,uv.y));
+  w*=smoothstep(0.,.16,uv.y);col=mix(c0,col,w);col+=(h(gl_FragCoord.xy+fract(t))-.5)*.03;
+  gl_FragColor=vec4(col,1.);}`;
+ const mk=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+ const vs=mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=mk(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return null;
+ const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ const U={};['r','t','n','m','c0','c1','c2','c3','c4'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ const read=()=>{const cs=getComputedStyle(root);return['--bg','--blob','--powder','--band','--lip'].map(v=>hex(cs.getPropertyValue(v)))};
+ let cur=read(),from=cur,to=cur,k=1,last=0,tt=Math.random()*40,run=false,vis=true,on=false;
+ const ms={x:.72,y:.55,tx:.72,ty:.55};
+ const size=()=>{const s=Math.min(devicePixelRatio||1,1.5)*.5;cv.width=Math.max(1,cv.clientWidth*s|0);cv.height=Math.max(1,cv.clientHeight*s|0);gl.viewport(0,0,cv.width,cv.height);draw()};
+ function draw(){gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,tt);gl.uniform1f(U.n,cv.clientWidth<900?1:0);gl.uniform2f(U.m,ms.x,ms.y);cur.forEach((c,i)=>gl.uniform3fv(U['c'+i],c));gl.drawArrays(gl.TRIANGLES,0,3)}
+ function step(now){
+  const dt=Math.min(50,now-(last||now));last=now;
+  if(k<1){k=Math.min(1,k+dt/650);const e=1-Math.pow(1-k,3);cur=from.map((c,i)=>c.map((v,j)=>v+(to[i][j]-v)*e))}
+  if(motionOK()){tt+=dt/1000;ms.x+=(ms.tx-ms.x)*.05;ms.y+=(ms.ty-ms.y)*.05}
+  draw();
+  if(run&&vis&&!document.hidden&&(motionOK()||k<1))requestAnimationFrame(step);else{last=0;on=false}
+ }
+ const go=()=>{if(!on&&vis&&!document.hidden){on=true;last=0;requestAnimationFrame(step)}};
+ new ResizeObserver(size).observe(cv);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(cv);
+ document.addEventListener('visibilitychange',go);
+ cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();ms.tx=(e.clientX-b.left)/b.width;ms.ty=1-(e.clientY-b.top)/b.height},{passive:true});
+ run=true;go();
+ return{recolor(){from=cur.map(c=>c.slice());to=read();k=0;go()}};
+}
+pg=pigment($('pigment'));
+if(!pg)$('pigment').remove();
+
+/* brillo de iluminador (canvas 2D) */
+function shimmer(cv){
+ const ctx=cv.getContext('2d');if(!ctx)return null;
+ let W=0,H=0,ps=[],col='#fff',run=false,vis=false,last=0;const pt={x:-999,y:-999};
+ const seed=()=>{const n=Math.round(W*H/7000);ps=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*2.2,ph:Math.random()*6.28,sp:.6+Math.random()*1.6,vy:-(4+Math.random()*10),star:Math.random()<.22}))};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);seed();paint(0)};
+ function paint(t){
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=col;
+  for(const p of ps){
+   const dx=p.x-pt.x,dy=p.y-pt.y,near=Math.max(0,1-Math.hypot(dx,dy)/160);
+   let a=.12+.5*Math.pow(Math.max(0,Math.sin(t*p.sp+p.ph)),3)+near*.6;a=Math.min(a,.9);
+   ctx.globalAlpha=a;const s=p.s*(1+near*1.2);
+   if(p.star){const L=s*3.2;ctx.beginPath();ctx.moveTo(p.x,p.y-L);ctx.quadraticCurveTo(p.x,p.y,p.x+L,p.y);ctx.quadraticCurveTo(p.x,p.y,p.x,p.y+L);ctx.quadraticCurveTo(p.x,p.y,p.x-L,p.y);ctx.quadraticCurveTo(p.x,p.y,p.x,p.y-L);ctx.fill()}
+   else{ctx.beginPath();ctx.arc(p.x,p.y,s*.7,0,6.283);ctx.fill()}
+  }
+  ctx.globalAlpha=1;
+ }
+ function step(now){
+  const dt=Math.min(50,now-(last||now))/1000;last=now;
+  for(const p of ps){p.y+=p.vy*dt;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+   const dx=p.x-pt.x,dy=p.y-pt.y,dd=Math.hypot(dx,dy);if(dd<120&&dd>0){p.x+=dx/dd*24*dt;p.y+=dy/dd*24*dt}}
+  paint(now/1000);
+  if(vis&&!document.hidden)requestAnimationFrame(step);else{last=0;run=false}
+ }
+ const go=()=>{if(!run&&vis&&!document.hidden&&motionOK()){run=true;last=0;requestAnimationFrame(step)}};
+ const recolor=()=>{col=getComputedStyle(cv).color;paint(performance.now()/1000)};
+ new ResizeObserver(size).observe(cv);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(cv);
+ document.addEventListener('visibilitychange',go);
+ const host=cv.parentElement;
+ host.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();pt.x=e.clientX-b.left;pt.y=e.clientY-b.top;if(!motionOK())paint(performance.now()/1000)},{passive:true});
+ host.addEventListener('pointerleave',()=>{pt.x=pt.y=-999});
+ recolor();
+ return{recolor};
+}
+shim=shimmer($('shimmer'));
+
+/* movimiento: GSAP + ScrollTrigger + Lenis (todo apagado con reducir movimiento) */
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  if(window.Lenis){
+   lenis=new Lenis({lerp:.11,anchors:{offset:-anchorOff()},autoRaf:false});
+   lenis.on('scroll',ScrollTrigger.update);
+   const raf=t=>lenis.raf(t*1000);
+   gsap.ticker.add(raf);gsap.ticker.lagSmoothing(0);
+  }
+  const E='power3.out';
+  // entrada del hero
+  const intro=()=>{
+   const tl=gsap.timeline({defaults:{ease:E}});
+   tl.from('.hero h1 .w > span',{yPercent:110,duration:.9,stagger:.06,ease:'power4.out'})
+     .from('.hero .lead, .hero .ctas > *, .hero .facts > div',{y:18,opacity:0,duration:.6,stagger:.06},'-=.55')
+     .from('.hero .art',{scale:.96,opacity:0,duration:.8},0.1)
+     .from('.hero .pc',{y:36,opacity:0,duration:.7,stagger:.08},0.35)
+     .from('.hero .spk',{scale:.4,opacity:0,transformOrigin:'50% 50%',duration:.5,stagger:.08},0.8);
+   return tl;
+  };
+  intro();
+  // destellos
+  gsap.to('.hero .spk',{scale:.65,opacity:.55,transformOrigin:'50% 50%',duration:1.6,yoyo:true,repeat:-1,stagger:.55,ease:'sine.inOut',delay:1.4});
+  // parallax de los productos al bajar
+  gsap.to('.hero .pc',{yPercent:(i,el)=>-14*el.dataset.d,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
+  gsap.to('.hero .blob',{scale:1.08,transformOrigin:'50% 50%',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
+  // aparición de secciones en orden de la página
+  const groups=['.sec-head','.cat','.pro .intro','.svc li','.prod','.score','.rev','.why .wrap > div','.why li','.info','#cita'];
+  groups.forEach(sel=>{
+   gsap.set(sel,{y:28,opacity:0});
+   ScrollTrigger.batch(sel,{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:.7,ease:E,stagger:.07,overwrite:true,clearProps:'transform,opacity'})});
+  });
+  // contador de 15 años
+  const big=document.querySelector('.big'),c={v:0};
+  big.textContent='0';
+  gsap.to(c,{v:15,duration:1.4,ease:'power2.out',snap:{v:1},onUpdate:()=>big.textContent=c.v,scrollTrigger:{trigger:big,start:'top 85%',once:true}});
+  // trazos de swatch: se pintan al entrar
+  document.querySelectorAll('h2.sw').forEach(h=>{
+   const ps=h.querySelectorAll('path');gsap.set(ps,{strokeDashoffset:1});
+   gsap.to(ps,{strokeDashoffset:0,duration:.9,ease:'power2.inOut',stagger:.15,scrollTrigger:{trigger:h,start:'top 85%',once:true}});
+  });
+  // banda de maquillista se abre como un estuche
+  gsap.fromTo('.pro',{clipPath:'inset(5% 4% round 40px)'},{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.pro',start:'top 95%',end:'top 30%',scrub:.5}});
+  // listón de tonos: avanza solo y acelera con el scroll
+  const loop=gsap.to('#track',{xPercent:-50,duration:38,ease:'none',repeat:-1});loop.totalTime(38*200);
+  const rib=document.querySelector('.ribbon');
+  rib.addEventListener('pointerenter',()=>gsap.to(loop,{timeScale:.15,duration:.5}));
+  rib.addEventListener('pointerleave',()=>gsap.to(loop,{timeScale:1,duration:.5}));
+  let back=null;
+  ScrollTrigger.create({trigger:'.shades',start:'top bottom',end:'bottom top',onUpdate:self=>{
+   const v=self.getVelocity(),ts=gsap.utils.clamp(-6,6,v/220)||1;
+   gsap.to(loop,{timeScale:Math.abs(ts)<1?Math.sign(ts||1):ts,duration:.25,overwrite:true});
+   clearTimeout(back);back=setTimeout(()=>gsap.to(loop,{timeScale:1,duration:.8,overwrite:true}),160);
+  }});
+  // ilustración del hero inclinada hacia el cursor
+  const art=document.querySelector('.hero .art svg');
+  if(matchMedia('(pointer:fine)').matches){
+   const rx=gsap.quickTo(art,'rotationX',{duration:.8,ease:'power3.out'}),ry=gsap.quickTo(art,'rotationY',{duration:.8,ease:'power3.out'});
+   document.querySelector('.hero').addEventListener('pointermove',e=>{const b=art.getBoundingClientRect();ry(((e.clientX-b.left)/b.width-.5)*10);rx(-((e.clientY-b.top)/b.height-.5)*8)});
+   document.querySelector('.hero').addEventListener('pointerleave',()=>{rx(0);ry(0)});
+   // botones magnéticos
+   document.querySelectorAll('.hero .ctas .btn, .bot-btn').forEach(b=>{
+    const qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3.out'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3.out'});
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35)});
+    b.addEventListener('pointerleave',()=>{qx(0);qy(0)});
+   });
+  }
+  // aviso del chat
+  gsap.from('#teaser',{y:12,opacity:0,duration:.5,ease:E,delay:1.8});
+  // al cambiar de propuesta
+  onSwitch=()=>{
+   gsap.fromTo('.nav, main, footer',{opacity:0},{opacity:1,duration:.35,ease:'power1.out'});
+   gsap.fromTo('.hero .pc',{y:24},{y:0,duration:.55,ease:E,stagger:.05});
+   document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  };
+  document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  return ()=>{if(lenis){lenis.destroy();lenis=null}onSwitch=null;nav.classList.remove('hide');const b=document.querySelector('.big');if(b)b.textContent='15'};
+ });
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cita input,#cita textarea,#cita select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
