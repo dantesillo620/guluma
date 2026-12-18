@@ -2,21 +2,44 @@
 
 export type Icono = 'i-pal' | 'i-pol' | 'i-sun' | 'i-jew' | 'i-hair' | 'i-bag' | 'i-lip' | 'i-brush';
 
-export const categorias: { icono: Icono; nombre: string; texto: string; pregunta: string }[] = [
-  { icono: 'i-pal', nombre: 'Maquillaje', texto: 'Bases, rubores, labiales, sombras, rímel y más, de todas las marcas.', pregunta: '¿Qué marcas tienen?' },
-  { icono: 'i-pol', nombre: 'Uñas', texto: 'Esmaltes de muchas marcas y colores, tratamientos y accesorios de manicure.', pregunta: '¿Qué marcas de esmaltes tienen?' },
-  { icono: 'i-sun', nombre: 'Lentes de sol', texto: 'Modelos de temporada para todos los estilos.', pregunta: '¿Tienen lentes de sol?' },
-  { icono: 'i-jew', nombre: 'Bisutería', texto: 'Aretes, collares, pulseras y anillos.', pregunta: '¿Tienen bisutería?' },
-  { icono: 'i-hair', nombre: 'Cabello', texto: 'Donas, ligas, diademas, pinzas y moños.', pregunta: '¿Tienen donas y ligas?' },
-  { icono: 'i-bag', nombre: 'Carteras', texto: 'Carteras y accesorios para complementar tu look.', pregunta: '¿Tienen carteras?' },
+export const categorias: { icono: Icono; nombre: string; texto: string; pregunta: string; foto: string }[] = [
+  { icono: 'i-pal', nombre: 'Maquillaje', texto: 'Bases, rubores, labiales, sombras, rímel y más, de todas las marcas.', pregunta: '¿Qué marcas tienen?', foto: 'vit-maquillaje.jpg' },
+  { icono: 'i-pol', nombre: 'Uñas', texto: 'Esmaltes de muchas marcas y colores, tratamientos y accesorios de manicure.', pregunta: '¿Qué marcas de esmaltes tienen?', foto: 'esmaltes-tonos.webp' },
+  { icono: 'i-sun', nombre: 'Lentes de sol', texto: 'Modelos de temporada para todos los estilos.', pregunta: '¿Tienen lentes de sol?', foto: 'vit-lentes.jpg' },
+  { icono: 'i-jew', nombre: 'Bisutería', texto: 'Aretes, collares, pulseras y anillos.', pregunta: '¿Tienen bisutería?', foto: 'vit-bisuteria.jpg' },
+  { icono: 'i-hair', nombre: 'Cabello', texto: 'Donas, ligas, diademas, pinzas y moños.', pregunta: '¿Tienen donas y ligas?', foto: 'vit-cabello.jpg' },
+  { icono: 'i-bag', nombre: 'Carteras', texto: 'Carteras y accesorios para complementar tu look.', pregunta: '¿Tienen carteras?', foto: 'vit-carteras.jpg' },
 ];
 
-// Productos y precios de EJEMPLO: la página lo indica. Reemplazar con datos de la tienda.
-export const productos: { icono: Icono; nombre: string; precio: string }[] = [
-  { icono: 'i-lip', nombre: 'Labial mate larga duración', precio: '$189' },
-  { icono: 'i-sun', nombre: 'Lentes de sol', precio: '$249' },
-  { icono: 'i-jew', nombre: 'Collar con dije', precio: '$159' },
-  { icono: 'i-brush', nombre: 'Set de brochas 10 piezas', precio: '$459' },
+// Catálogo ilustrativo: tipos de producto que vende la tienda, sin marcas ni precios inventados.
+// Las fotos son de bancos libres (src/data/fotos.ts); cambiarlas por fotos de la tienda cuando lleguen.
+export type Grupo = 'Maquillaje' | 'Uñas' | 'Accesorios';
+export const grupos: Grupo[] = ['Maquillaje', 'Uñas', 'Accesorios'];
+
+export const productos: { nombre: string; grupo: Grupo; foto: string; enfoque?: string }[] = [
+  { nombre: 'Base en barra', grupo: 'Maquillaje', foto: 'base-barra.webp' },
+  { nombre: 'Paleta de sombras nude', grupo: 'Maquillaje', foto: 'sombras-nude.webp' },
+  { nombre: 'Esmaltes en tonos clásicos', grupo: 'Uñas', foto: 'esmaltes-tonos.webp' },
+  { nombre: 'Lentes de sol de colores', grupo: 'Accesorios', foto: 'vit-lentes.jpg' },
+  { nombre: 'Rubor compacto', grupo: 'Maquillaje', foto: 'rubor.jpg', enfoque: '60% 60%' },
+  { nombre: 'Aretes colgantes', grupo: 'Accesorios', foto: 'vit-bisuteria.jpg' },
+  { nombre: 'Brochas para rostro', grupo: 'Maquillaje', foto: 'brochas-vaso.jpg' },
+  { nombre: 'Esmaltes con glitter', grupo: 'Uñas', foto: 'esmaltes-glitter.webp' },
+  { nombre: 'Polvo suelto', grupo: 'Maquillaje', foto: 'polvo-suelto.webp' },
+  { nombre: 'Polvo compacto', grupo: 'Maquillaje', foto: 'polvo-compacto.jpg' },
+  { nombre: 'Paleta de rubores', grupo: 'Maquillaje', foto: 'rubores-paleta.webp' },
+  { nombre: 'Paleta de sombras cálidas', grupo: 'Maquillaje', foto: 'sombras-calidas.webp' },
+  { nombre: 'Paleta de sombras de colores', grupo: 'Maquillaje', foto: 'sombras-colores.webp' },
+  { nombre: 'Labiales', grupo: 'Maquillaje', foto: 'lentes-labial-esmalte.webp', enfoque: '72% 50%' },
+  { nombre: 'Brocha ovalada para base', grupo: 'Maquillaje', foto: 'brocha-ovalada.jpg', enfoque: '70% 50%' },
+  { nombre: 'Esmaltes de colores', grupo: 'Uñas', foto: 'esmaltes-colores.webp' },
+  { nombre: 'Lentes de sol transparentes', grupo: 'Accesorios', foto: 'lentes-blancos.jpg' },
+  { nombre: 'Aretes de aro', grupo: 'Accesorios', foto: 'aretes-dulce.jpg' },
+  { nombre: 'Aretes de piedra', grupo: 'Accesorios', foto: 'aretes-perla.jpg' },
+  { nombre: 'Collar de cuentas', grupo: 'Accesorios', foto: 'collar.jpg' },
+  { nombre: 'Pinzas y broches para cabello', grupo: 'Accesorios', foto: 'vit-cabello.jpg' },
+  { nombre: 'Bolsa de mano', grupo: 'Accesorios', foto: 'bolsa.jpg' },
+  { nombre: 'Bolsas de colores', grupo: 'Accesorios', foto: 'vit-carteras.jpg' },
 ];
 
 // Tonos de referencia (no corresponden a ninguna marca).

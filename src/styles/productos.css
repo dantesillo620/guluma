@@ -1,17 +1,26 @@
-/* Lo más buscado */
-.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.prod{display:grid;gap:8px}
-.prod .ph{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center}
-.prod .ph svg{width:46%;height:46%}
-.prod h3{font-family:var(--bf);font-weight:600;font-size:17px;margin-top:8px}
-.prod .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.prod b{font-size:18px}
-.prod button{min-height:44px;padding:0 14px;border-radius:var(--br);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--bf);cursor:pointer}
-.prod button:hover{background:var(--ink);color:var(--bg)}
-.prod .ph{position:relative;overflow:hidden;isolation:isolate}
+/* Catálogo con fotos y filtros por grupo */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 32px}
+.filtros button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px var(--bf);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease)}
+.filtros button small{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filtros button:active{transform:scale(.97)}
+.filtros button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.prod{display:grid;gap:4px;align-content:start}
+.prod.fuera{display:none}
+.prod .ph{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 700ms var(--ease)}
 .prod .ph::after{content:'';position:absolute;top:-30%;bottom:-30%;left:-50%;width:35%;background:linear-gradient(100deg,transparent,var(--sheen,rgb(255 255 255/.55)),transparent);transform:skewX(-14deg);opacity:0;pointer-events:none}
+.prod small{margin-top:10px;font-size:13px;color:var(--muted)}
+.prod h3{font-family:var(--bf);font-weight:600;font-size:17px;line-height:1.3}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.prod .row span{font-size:14px;color:var(--muted)}
+.prod button{min-height:44px;padding:0 14px;border-radius:var(--br);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--bf);cursor:pointer;transition:background-color 200ms ease,color 200ms ease}
+.prod button:hover{background:var(--ink);color:var(--bg)}
+.prod button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mas{display:flex;justify-content:center;margin-top:40px}
+.mas[hidden]{display:none}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .prod:hover .ph::after{opacity:1;transform:translateX(480%) skewX(-14deg);transition:transform 900ms var(--ease),opacity 150ms ease}
- .prod .ph svg{transition:transform 400ms var(--ease)}
- .prod:hover .ph svg{transform:scale(1.08)}
+ .prod:hover .ph img{transform:scale(1.06)}
 }

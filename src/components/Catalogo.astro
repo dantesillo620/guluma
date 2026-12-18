@@ -1,0 +1,31 @@
+---
+// Catálogo ilustrativo con filtros (src/scripts/catalogo.ts). Muestra 8 productos y el resto con «Ver todo».
+import { Image } from 'astro:assets';
+import Trazo from './Trazo.astro';
+import { productos, grupos } from '../data/catalogo';
+import { foto } from '../data/fotos';
+const VISIBLES = 8;
+const filtros = [{ id: 'todo', nombre: 'Todo', n: productos.length }, ...grupos.map((g) => ({ id: g, nombre: g, n: productos.filter((p) => p.grupo === g).length }))];
+---
+<section class="band" id="productos">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="sw">Lo que encuentras en tienda<Trazo /></h2>
+   <p class="note">Imágenes ilustrativas. Los modelos y las marcas cambian seguido: pregúntanos por el producto que buscas.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar catálogo" id="filtros">
+   {filtros.map((f, i) => <button type="button" data-g={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.nombre}<small>{f.n}</small></button>)}
+  </div>
+  <div class="prods" id="prods" aria-live="polite">
+   {productos.map((p, i) => (
+    <article class:list={['prod', { fuera: i >= VISIBLES }]} data-g={p.grupo}>
+     <div class="ph"><Image src={foto(p.foto)} alt={p.nombre} widths={[240, 360, 480, 720]} sizes="(max-width: 900px) 46vw, 280px" style={p.enfoque ? `object-position:${p.enfoque}` : undefined} /></div>
+     <small>{p.grupo}</small>
+     <h3>{p.nombre}</h3>
+     <div class="row"><span>Precio en tienda</span><button type="button" data-say={`¿Tienen ${p.nombre.toLowerCase()} en tienda?`} aria-label={`Preguntar si tienen ${p.nombre.toLowerCase()}`}>Preguntar</button></div>
+    </article>
+   ))}
+  </div>
+  <div class="mas" id="mas"><button type="button" class="btn alt">Ver todo el catálogo ({productos.length})</button></div>
+ </div>
+</section>

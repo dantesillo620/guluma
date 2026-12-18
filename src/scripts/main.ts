@@ -2,6 +2,7 @@
 import { initSwitcher } from './switcher';
 import { initNav } from './nav';
 import { initVitrina } from './vitrina';
+import { initCatalogo } from './catalogo';
 import { initBot } from './bot';
 import { initForm } from './form';
 import { initPigment } from './pigment';
@@ -11,6 +12,7 @@ import { initMotion } from './motion';
 initSwitcher();
 initNav();
 initVitrina();
+initCatalogo();
 initBot();
 initForm();
 initPigment();

@@ -1,9 +1,11 @@
 ---
 // Paneles de categorías: uno abierto a la vez; en escritorio avanzan solos (src/scripts/vitrina.ts).
+import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
 import Flecha from './Flecha.astro';
 import Trazo from './Trazo.astro';
 import { categorias } from '../data/catalogo';
+import { foto } from '../data/fotos';
 ---
 <section class="band" id="categorias">
  <div class="wrap">
@@ -20,7 +22,7 @@ import { categorias } from '../data/catalogo';
        <p class="vp-t" aria-hidden="true">{c.nombre}</p>
        <p class="vp-d">{c.texto}</p>
        <button type="button" class="vp-ask" data-say={c.pregunta}>Preguntar en el chat<Flecha /></button>
-       <div class="vp-art" aria-hidden="true"><Icono id={c.icono} /></div>
+       <div class="vp-art" aria-hidden="true"><Image src={foto(c.foto)} alt="" widths={[200, 320, 480, 640]} sizes="(max-width: 760px) 96px, 280px" loading={i === 0 ? 'eager' : 'lazy'} /></div>
       </div>
      </div>
      <span class="vp-bar" aria-hidden="true"><i></i></span>

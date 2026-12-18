@@ -22,6 +22,8 @@ let panel: HTMLElement, msgs: HTMLElement, teaser: HTMLElement, botBtn: HTMLElem
 let step: 'skin' | 'tone' | null = null;
 let skin = 'normal';
 let started = false;
+/** Último producto del catálogo por el que preguntaron: se copia al formulario. */
+let producto = '';
 
 function add(text: string, who: 'b' | 'u') {
   const d = document.createElement('div');
@@ -83,6 +85,14 @@ function reply(q: string) {
     chips(['Horario y ubicación', '¿Qué marcas tienen?']);
     return;
   }
+  // Botones «Preguntar» del catálogo: «¿Tienen <producto> en tienda?»
+  const p = q.match(/^¿?tienen (.+?) en tienda\??$/i);
+  if (p) {
+    producto = p[1];
+    add(`Sí manejamos ${producto}, de distintas marcas, y el surtido cambia seguido. Dinos qué marca, color o tono buscas y te confirmamos si lo tenemos.`, 'b');
+    chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
   if (/base|tono|subtono/.test(s)) {
     step = 'skin';
     add('¡Vamos! ¿Cómo sientes tu piel a media tarde?', 'b');
@@ -97,7 +107,11 @@ function reply(q: string) {
   if (/buscar un producto|formulario|pedido|apart/.test(s)) {
     add('Escribe qué producto o marca buscas en el formulario y te confirmamos si lo tenemos.', 'b');
     irA('#pregunta');
-    setTimeout(() => $('f-prod')?.focus({ preventScroll: true }), 500);
+    setTimeout(() => {
+      const f = $<HTMLInputElement>('f-prod');
+      if (f && producto && !f.value) f.value = producto.charAt(0).toUpperCase() + producto.slice(1);
+      f?.focus({ preventScroll: true });
+    }, 500);
     return;
   }
   if (/horario|hora|abren|ubicacion|direccion|donde|llegar/.test(s)) {

@@ -17,11 +17,12 @@
  .vp-in{position:static;width:auto;padding:0 16px 20px;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto auto;grid-template-areas:"d art" "a a"}
  .vp-t{display:none}
  .vp-d{margin:0 0 16px}
- .vp-art{width:96px;align-self:start}
+ .vp-art{width:96px;align-self:start;box-shadow:none}
  .vp-bar{display:none}
 }
 @media(max-width:520px){
- .prods{grid-template-columns:minmax(0,1fr)}
+ .prods{gap:24px 14px}
+ .prod .row{display:grid;justify-items:start}
  form,.quotes{grid-template-columns:minmax(0,1fr)}
  .teaser{display:none}
  .switch p{display:none}
