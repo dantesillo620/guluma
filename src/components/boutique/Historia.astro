@@ -3,7 +3,7 @@
 import { tienda, resenas } from '../../data/tienda';
 ---
 <section class="bq-sec bq-hist" aria-labelledby="hist-t">
- <h2 id="hist-t" class="bq-big">{tienda.anios} años brindando belleza y seguridad a todas las mujeres</h2>
+ <h2 id="hist-t" class="bq-big" aria-label={`${tienda.anios} años brindando belleza y seguridad a todas las mujeres`}><span aria-hidden="true"><span class="w cuenta" data-cuenta={tienda.anios}>{tienda.anios}</span> {'años brindando belleza y seguridad a todas las mujeres'.split(' ').map((w) => <><span class="w">{w}</span> </>)}</span></h2>
  <div class="bq-hist-grid">
   <p class="bq-hist-txt">Somos una tienda, no una marca: reunimos maquillaje de muchas marcas y los accesorios que lo acompañan, y te ayudamos a elegir con calma.</p>
   {resenas.map((r) => (

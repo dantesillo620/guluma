@@ -1,0 +1,29 @@
+---
+// Gulu, la asesora de Guluma Cosmetics: un frasco de esmalte con cara.
+// El degradado del frasco vive en el sprite (Icons.astro). Las animaciones están en chatbot.css.
+interface Props { class?: string; titulo?: string }
+const { class: cls, titulo } = Astro.props;
+---
+<svg class:list={['gulu', cls]} viewBox="0 0 120 160" role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'}>
+ <ellipse class="g-sombra" cx="60" cy="152" rx="32" ry="5" />
+ <g class="g-cuerpo">
+  <path class="g-brazo-i" d="M30 102q-13 5-15 18" />
+  <path class="g-brazo-d" d="M90 102q13-5 17-20" />
+  <rect x="42" y="6" width="36" height="50" rx="8" fill="#1d1b1b" />
+  <rect x="47" y="11" width="6" height="40" rx="3" fill="#fff" opacity=".2" />
+  <rect x="39" y="50" width="42" height="10" rx="4" fill="#9a6633" />
+  <path d="M28 70q0-10 10-10h44q10 0 10 10v58q0 20-20 20H48q-20 0-20-20z" fill="url(#gulu-esmalte)" />
+  <path d="M37 74v48" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35" />
+  <g class="g-mira">
+   <g class="g-ojos">
+    <ellipse cx="50" cy="97" rx="5" ry="6.5" fill="#2a161c" />
+    <ellipse cx="72" cy="97" rx="5" ry="6.5" fill="#2a161c" />
+    <circle cx="52" cy="94.5" r="1.8" fill="#fff" />
+    <circle cx="74" cy="94.5" r="1.8" fill="#fff" />
+   </g>
+  </g>
+  <ellipse cx="42" cy="109" rx="6" ry="3.4" fill="#ffd0da" opacity=".75" />
+  <ellipse cx="80" cy="109" rx="6" ry="3.4" fill="#ffd0da" opacity=".75" />
+  <path class="g-boca" d="M54 109q7 7 14 0" />
+ </g>
+</svg>

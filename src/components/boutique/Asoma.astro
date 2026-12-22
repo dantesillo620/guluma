@@ -1,0 +1,11 @@
+---
+// Recordatorio: Gulu se asoma una vez, pasada la mitad de la página, si aún no han abierto el chat.
+import Mascota from '../Mascota.astro';
+---
+<aside class="gulu-asoma" id="asoma" hidden aria-label="Recordatorio de Gulu">
+ <Mascota />
+ <div class="asoma-txt">
+  <p><strong>¿Te quedó alguna duda?</strong> Puedo darte el horario, las formas de pago o buscar un producto contigo.</p>
+  <div class="asoma-acc"><button type="button" class="bq-btn chico" id="asoma-abrir">Preguntarle a Gulu</button><button type="button" class="asoma-x" aria-label="Cerrar recordatorio">Ahora no</button></div>
+ </div>
+</aside>

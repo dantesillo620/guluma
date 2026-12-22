@@ -1,13 +1,28 @@
 ---
-// Cambio de escala: la mesa de esmaltes a todo lo ancho.
-import { esmaltes } from '../../data/esmaltes';
+// Cambio de escala: la mesa de esmaltes a todo lo ancho. Tocar un frasco lo «prueba» en la uña (src/scripts/boutique.ts).
+import { esmaltes, familias } from '../../data/esmaltes';
+const inicial = esmaltes.find((e) => e.f === 'Rojos')!;
 ---
 <section class="bq-esmaltes" id="esmaltes" aria-labelledby="esm-t">
  <div class="bq-esm-txt">
   <h2 id="esm-t" class="bq-h2">Cientos de tonos de esmalte</h2>
-  <p>Nuestra mesa de esmaltes es lo primero que ven las clientas al entrar: clásicos, de temporada, con brillo y mate. Si buscas un color en especial, pregúntanos.</p>
-  <button type="button" class="bq-btn claro" data-say="¿Qué marcas de esmaltes tienen?">Preguntar por un color</button>
+  <p>Nuestra mesa de esmaltes es lo primero que ven las clientas al entrar: clásicos, de temporada, con brillo y mate. Toca un frasco para probar el color.</p>
  </div>
- <div class="mesa" aria-hidden="true">{esmaltes.map((c) => <i style={`--c:${c}`}></i>)}</div>
+ <div class="mesa" id="mesa">{esmaltes.map((e) => <i style={`--c:${e.c}`} data-f={e.f}></i>)}</div>
+ <div class="probador">
+  <svg class="dedo" viewBox="0 0 120 200" aria-hidden="true">
+   <path d="M18 200V70q0-52 42-52t42 52v130z" fill="#c48d61" />
+   <path d="M30 78q0-38 30-38t30 38v34q0 12-12 12H42q-12 0-12-12z" fill="#e8c4a4" />
+   <path id="una" d="M33 80q0-34 27-34t27 34v28q0 10-10 10H43q-10 0-10-10z" style={`fill:${inicial.c}`} />
+   <path d="M42 62q4-10 12-12" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45" />
+  </svg>
+  <div class="probador-txt">
+   <p class="probador-nom" id="probador-nom" aria-live="polite">{inicial.f}</p>
+   <div class="familias" role="group" aria-label="Elige una familia de color">
+    {familias.map((f) => <button type="button" data-f={f.nombre} aria-pressed={f.nombre === inicial.f ? 'true' : 'false'} style={`--c:hsl(${f.h} ${f.s}% ${f.luces[Math.floor(f.luces.length / 2)]}%)`}><span class="sr">{f.nombre}</span></button>)}
+   </div>
+   <button type="button" class="bq-btn claro" id="probador-preg" data-say={`¿Tienen esmaltes ${inicial.f.toLowerCase()}?`}>Preguntar por este color</button>
+  </div>
+ </div>
  <p class="bq-esm-nota">Representación de la mesa; los colores cambian según el surtido.</p>
 </section>

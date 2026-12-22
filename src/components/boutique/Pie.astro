@@ -1,6 +1,6 @@
 ---
 import Logo from '../Logo.astro';
-import { tienda, horarioFrase, telefonoLink } from '../../data/tienda';
+import { tienda, horarioCorto, telefonoLink } from '../../data/tienda';
 import { creditos } from '../../data/fotos';
 const anio = new Date().getFullYear();
 const conAutor = creditos.filter((c) => c.licencia.startsWith('CC BY'));
@@ -11,7 +11,7 @@ const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
   <Logo completo class="bq-pie-logo" />
   <div class="bq-pie-cols">
    <p>{tienda.plaza}<br />{tienda.direccionCorta}</p>
-   <p>{horarioFrase.charAt(0).toUpperCase() + horarioFrase.slice(1)}<br /><a href={telefonoLink}>{tienda.telefono}</a></p>
+   <p>{horarioCorto.split(' · ').map((h) => <>{h}<br /></>)}<a href={telefonoLink}>{tienda.telefono}</a></p>
    <p><a href="#catalogo">Catálogo</a><br /><a href="#tono">Encuentra tu tono</a><br /><a href="#visita">Horario y contacto</a></p>
   </div>
  </div>

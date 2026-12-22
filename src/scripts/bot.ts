@@ -1,4 +1,4 @@
-// Asesora virtual con respuestas predefinidas. Guluma es una tienda: vende cosméticos y accesorios,
+// Gulu, la asesora virtual, con respuestas predefinidas. Guluma es una tienda: vende cosméticos y accesorios,
 // no ofrece servicios de maquillaje.
 import gsap from 'gsap';
 import { tienda, horarioFrase, pagoFrase } from '../data/tienda';
@@ -33,6 +33,26 @@ function add(text: string, who: 'b' | 'u') {
   msgs.scrollTop = msgs.scrollHeight;
 }
 
+/** Gulu reacciona: «habla» al responder, «saluda» al abrir el chat. */
+export function gulu(accion: 'habla' | 'saluda' | 'brinca', donde = '.panel .gulu, .bot-btn .gulu') {
+  document.querySelectorAll<SVGElement>(donde).forEach((g) => {
+    g.classList.remove(accion);
+    void g.getBoundingClientRect();
+    g.classList.add(accion);
+    setTimeout(() => g.classList.remove(accion), 1700);
+  });
+}
+
+function escribiendo() {
+  const d = document.createElement('div');
+  d.className = 'm b escribe';
+  d.setAttribute('aria-label', 'Gulu está escribiendo');
+  d.innerHTML = '<i></i><i></i><i></i>';
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
 function chips(list: string[]) {
   const d = document.createElement('div');
   d.className = 'chips';
@@ -55,7 +75,8 @@ export function openBot() {
   botBtn.setAttribute('aria-expanded', 'true');
   if (!started) {
     started = true;
-    add(`¡Hola! Soy la asesora virtual de ${tienda.nombre}, tu tienda de cosméticos y accesorios de todas las marcas. Puedo ayudarte a encontrar tu base ideal, contarte qué marcas y accesorios tenemos o darte la ubicación.`, 'b');
+    add(`¡Hola! Soy Gulu, la asesora virtual de ${tienda.nombre}. Te ayudo a encontrar tu base ideal, te cuento qué marcas y accesorios tenemos y te doy el horario y la ubicación.`, 'b');
+    gulu('saluda', '.panel .gulu');
     chips(MAIN);
   }
   chatIn.focus();
@@ -175,7 +196,8 @@ function reply(q: string) {
 
 export function say(q: string) {
   add(q, 'u');
-  setTimeout(() => reply(q), 350);
+  const t = escribiendo();
+  setTimeout(() => { t.remove(); reply(q); gulu('habla'); }, motionOK() ? 750 : 0);
 }
 
 export function initBot() {

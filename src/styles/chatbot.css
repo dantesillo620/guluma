@@ -26,3 +26,37 @@
 .panel input{flex:1;min-height:44px}
 .panel form button{width:48px;min-height:44px;border:0;border-radius:min(var(--br),12px);background:var(--accent);color:var(--accink);cursor:pointer;display:grid;place-items:center}
 .panel .demo{font-size:13px;color:var(--muted);text-align:center;padding:0 12px 10px}
+
+/* Gulu: la mascota del chat */
+.gulu{display:block;overflow:visible}
+.gulu .g-sombra{fill:rgb(0 0 0/.14)}
+.gulu :is(.g-brazo-i,.g-brazo-d){fill:none;stroke:#cf3f64;stroke-width:6;stroke-linecap:round}
+.gulu .g-boca{fill:none;stroke:#2a161c;stroke-width:3;stroke-linecap:round}
+.gulu :is(.g-cuerpo,.g-ojos,.g-brazo-d,.g-brazo-i,.g-boca,.g-mira){transform-box:view-box}
+.gulu .g-cuerpo{transform-origin:60px 150px}
+.gulu .g-ojos{transform-origin:60px 97px}
+.gulu .g-brazo-d{transform-origin:90px 102px}
+.gulu .g-brazo-i{transform-origin:30px 102px}
+.gulu .g-boca{transform-origin:61px 110px}
+@media(prefers-reduced-motion:no-preference){
+ .gulu .g-cuerpo{animation:gulu-flota 3.4s ease-in-out infinite}
+ .gulu .g-ojos{animation:gulu-parpadea 5.5s infinite}
+ .gulu.saluda .g-brazo-d{animation:gulu-saluda .8s ease-in-out 2}
+ .gulu.habla .g-boca{animation:gulu-habla .18s ease-in-out 6 alternate}
+ .gulu.brinca .g-cuerpo{animation:gulu-brinca .6s cubic-bezier(.3,1.6,.5,1)}
+}
+@keyframes gulu-flota{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+@keyframes gulu-parpadea{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes gulu-saluda{0%,100%{transform:rotate(0)}30%{transform:rotate(-26deg)}70%{transform:rotate(12deg)}}
+@keyframes gulu-habla{to{transform:scaleY(1.9) scaleX(.85)}}
+@keyframes gulu-brinca{0%{transform:none}40%{transform:translateY(-16px) scaleY(1.04)}70%{transform:translateY(0) scaleY(.94)}100%{transform:none}}
+.bot-btn.gulu-btn{width:72px;height:72px;background:var(--bg);border:2px solid var(--accent);overflow:visible}
+.bot-btn.gulu-btn .gulu{width:54px;height:auto;margin-top:-18px}
+.panel header .av{overflow:visible}
+.panel header .av .gulu{width:34px;height:auto;margin-top:-6px}
+.teaser{bottom:calc(max(16px,2vw) + 86px)}
+.panel{bottom:calc(max(16px,2vw) + 86px)}
+.m.b.escribe{display:flex;gap:5px;align-items:center;min-height:40px}
+.m.b.escribe i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+@media(prefers-reduced-motion:no-preference){.m.b.escribe i{animation:gulu-punto 1s ease-in-out infinite}.m.b.escribe i:nth-child(2){animation-delay:.15s}.m.b.escribe i:nth-child(3){animation-delay:.3s}}
+@keyframes gulu-punto{50%{opacity:1;transform:translateY(-3px)}}

@@ -1,0 +1,17 @@
+---
+// A mitad de página: Gulu se presenta y recuerda todo lo que puedes preguntarle.
+import Mascota from '../Mascota.astro';
+const preguntas = ['Encontrar mi base', '¿Qué marcas tienen?', '¿Tienen diademas y moños?', '¿Aceptan tarjeta?', '¿A qué hora abren?', 'Buscar un producto'];
+---
+<section class="bq-sec bq-gulu" aria-labelledby="gulu-t">
+ <div class="bq-gulu-escena">
+  <span class="aura" aria-hidden="true"></span>
+  <button type="button" class="gulu-grande" aria-label="Saludar a Gulu"><Mascota /></button>
+  <p class="burbuja" aria-hidden="true"><span id="gulu-dice">¡Hola! Soy Gulu.</span></p>
+ </div>
+ <div class="bq-gulu-txt">
+  <h2 id="gulu-t" class="bq-h2">Pregúntale a Gulu</h2>
+  <p>Gulu es nuestra asesora virtual. Te ayuda a encontrar tu tono de base, te dice si tenemos lo que buscas y te da el horario y las formas de pago, a cualquier hora.</p>
+  <div class="bq-gulu-preg">{preguntas.map((q) => <button type="button" data-say={q}>{q}</button>)}</div>
+ </div>
+</section>

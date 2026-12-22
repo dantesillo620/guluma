@@ -18,9 +18,10 @@ export const tienda = {
   },
   geo: { lat: 20.647582, lng: -103.385984 },
   mapa: 'https://maps.app.goo.gl/k6CTt7J1tnt51akh9',
-  // Según la página de la plaza. Google Maps dice otro horario (L-S 11-20, D 12-19): confirmar con la dueña.
+  // Horario confirmado (Google Maps). En días festivos, como Nochebuena y Navidad, podría cambiar.
   horario: [
-    { dias: 'Lunes a domingo', abre: '11:00', cierra: '20:30', schema: 'Mo-Su' },
+    { dias: 'Lunes a sábado', abre: '11:00', cierra: '20:00', schema: 'Mo-Sa' },
+    { dias: 'Domingo', abre: '12:00', cierra: '19:00', schema: 'Su' },
   ],
   pago: ['Efectivo', 'Tarjeta de débito', 'Tarjeta de crédito'],
   pagoNota: 'excepto American Express',
@@ -32,6 +33,11 @@ export const tienda = {
   // Cuando la dueña apruebe el sitio, cambia a true para que Google lo indexe.
   publicar: false,
 };
+
+/** «Lun a sáb 11:00–20:00 · Dom 12:00–19:00» */
+export const horarioCorto = tienda.horario
+  .map((h) => `${h.dias.replace('Lunes a sábado', 'Lun a sáb').replace('Domingo', 'Dom')} ${h.abre}–${h.cierra}`)
+  .join(' · ');
 
 /** «efectivo, tarjeta de débito y tarjeta de crédito (excepto American Express)» */
 export const pagoFrase = `${tienda.pago.map((p) => p.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1')} (${tienda.pagoNota})`;
