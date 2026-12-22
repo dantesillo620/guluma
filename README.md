@@ -21,7 +21,7 @@ Cada push a `main` se publica solo en Vercel (https://guluma.vercel.app).
 
 ## Dónde está cada cosa
 
-- Página principal (`/`): diseño «Boutique» — `src/pages/index.astro`, `src/layouts/Boutique.astro`, `src/components/boutique/`, `src/styles/boutique.css` y `src/scripts/boutique.ts`. Tipografías: Marcellus (títulos, como el logo) y Familjen Grotesk. El probador 3D de esmalte está en `src/scripts/una3d.ts` (Three.js, con la geometría de tip de Nails_Ivonne) y se descarga solo al llegar a esa sección; la asesoría rápida toma sus datos de `src/data/asesoria.ts`.
+- Página principal (`/`): diseño «Boutique» — `src/pages/index.astro`, `src/layouts/Boutique.astro`, `src/components/boutique/`, `src/styles/boutique.css` y `src/scripts/boutique.ts`. Tipografías: Marcellus (títulos, como el logo) y Familjen Grotesk. La asesoría rápida toma sus datos de `src/data/asesoria.ts`.
 - `/propuestas`: las cinco propuestas anteriores, con su selector (`src/components/Landing.astro` y el resto de `src/components/`).
 
 - `src/data/` — datos de la tienda (dirección, horario, pago, reseñas), catálogo y propuestas. **Para cambiar un dato, edita aquí**: la página, el chatbot y los datos para Google se actualizan solos.

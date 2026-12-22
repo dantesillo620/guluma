@@ -21,7 +21,6 @@ initCabecera();
 initTono();
 initMas();
 initEstado();
-initProbador();
 initAsesoria();
 initRepisa();
 initGulu();
@@ -37,64 +36,6 @@ function ocultarAviso() {
     if (t.hidden) return;
     t.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(8px)' }], { duration: 300, easing: 'ease-out' }).onfinish = () => { t.hidden = true; };
   }, 9000);
-}
-
-/** Probador de esmalte: tocar un frasco o una familia pinta las uñas 3D (o la uña dibujada si no hay WebGL). */
-function initProbador() {
-  const mesa = document.getElementById('mesa');
-  const caja = document.getElementById('probador');
-  const una = document.getElementById('una');
-  const nom = document.getElementById('probador-nom');
-  const preg = document.getElementById('probador-preg');
-  const canvas = document.getElementById('una3d') as HTMLCanvasElement | null;
-  const fams = document.querySelectorAll<HTMLButtonElement>('.familias button');
-  if (!mesa || !caja || !una || !nom || !preg || !canvas) return;
-  const frascos = [...mesa.querySelectorAll<HTMLElement>('i')];
-  const estado = { color: una.style.fill || '#d11a29', forma: 'almendra', acabado: 'brillante' };
-  let vista: import('./una3d').Una3D | null = null;
-
-  const pinta = (color: string, familia: string, sel?: HTMLElement) => {
-    estado.color = color;
-    una.style.fill = color;
-    vista?.color(color);
-    nom.textContent = familia;
-    preg.dataset.say = `¿Tienen esmaltes ${familia.toLowerCase()}?`;
-    fams.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === familia)));
-    frascos.forEach((f) => f.classList.toggle('sel', f === sel));
-  };
-  mesa.addEventListener('click', (e) => {
-    const f = (e.target as HTMLElement).closest<HTMLElement>('i');
-    if (!f) return;
-    frascos.forEach((x) => x.classList.remove('apagado'));
-    pinta(f.dataset.c!, f.dataset.f!, f);
-    if (!quieto()) gsap.fromTo(f, { y: 0 }, { y: -14, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 });
-    // En celular la mesa queda arriba del probador: lleva la vista a las uñas.
-    if (innerWidth < 861) caja.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'center' });
-  });
-  fams.forEach((b) => b.addEventListener('click', () => {
-    mesa.classList.add('filtrando');
-    frascos.forEach((x) => x.classList.toggle('apagado', x.dataset.f !== b.dataset.f));
-    pinta(b.dataset.c!, b.dataset.f!);
-  }));
-  caja.querySelectorAll<HTMLElement>('.probador-chips').forEach((g) => g.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-v]');
-    if (!b) return;
-    g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const v = b.dataset.v!;
-    if (g.dataset.opcion === 'forma') { estado.forma = v; vista?.forma(v as never); } else { estado.acabado = v; vista?.acabado(v as never); }
-  }));
-
-  // Three.js se descarga solo cuando el probador se acerca a la pantalla.
-  const soporta = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-  if (!soporta) return;
-  new IntersectionObserver(([e], o) => {
-    if (!e.isIntersecting) return;
-    o.disconnect();
-    import('./una3d').then(({ montar }) => {
-      vista = montar(canvas, estado as never, !quieto());
-      caja.classList.add('listo');
-    }).catch(() => { /* se queda la uña dibujada */ });
-  }, { rootMargin: '400px 0px' }).observe(caja);
 }
 
 /** Asesoría rápida: pestañas (con flechas del teclado) y sus cuatro herramientas. */
@@ -341,7 +282,7 @@ function initMovimiento() {
       gsap.fromTo(p, { strokeDasharray: largo, strokeDashoffset: largo }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: p.closest('section'), start: 'top 80%', end: 'bottom 40%', scrub: true } });
     });
     // Manchas de color y arcos: se desplazan con el scroll (parallax suave).
-    gsap.utils.toArray<HTMLElement>('.gotas, .polvo, .arcos').forEach((f) => {
+    gsap.utils.toArray<HTMLElement>('.polvo, .arcos').forEach((f) => {
       gsap.fromTo(f, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: f.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
@@ -350,9 +291,6 @@ function initMovimiento() {
       gsap.from(h, { y: 32, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
     });
 
-    // Mesa de esmaltes: los frascos se acomodan en ola desde el centro.
-    // Sin opacidad: si el disparador llega tarde, los frascos igual se ven.
-    gsap.from('.mesa i', { y: 36, scaleY: 0.85, duration: 0.8, ease: E, stagger: { amount: 0.9, from: 'center' }, scrollTrigger: { trigger: '.mesa', start: 'top 90%', once: true } });
 
     // Letrero: el título entra desde un lado y el letrero se enciende.
     gsap.from('.bq-llegada [data-entra]', { x: -60, opacity: 0, duration: 1.1, ease: E, scrollTrigger: { trigger: '.bq-llegada', start: 'top 75%', once: true } });
@@ -392,11 +330,7 @@ function initMovimiento() {
     gsap.to('.bq-gulu .aura', { scale: 1.08, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.from('.bq-gulu-preg button', { y: 18, opacity: 0, duration: 0.6, ease: E, stagger: 0.06, scrollTrigger: { trigger: '.bq-gulu-preg', start: 'top 90%', once: true } });
 
-    // Probador: sube con un leve giro.
-    gsap.from('.probador', { y: 60, rotateX: 8, transformPerspective: 1200, duration: 1.1, ease: E, scrollTrigger: { trigger: '.probador', start: 'top 90%', once: true } });
 
-    // Esmaltes: la mesa se desliza un poco a lo ancho al bajar.
-    gsap.fromTo('.mesa', { x: 30 }, { x: -30, ease: 'none', scrollTrigger: { trigger: '.mesa', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     // Fotos del catálogo: se revelan desde abajo.
     ScrollTrigger.batch('.prod .ph', {
