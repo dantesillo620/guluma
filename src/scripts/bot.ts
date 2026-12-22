@@ -119,8 +119,13 @@ function reply(q: string) {
     chips(['Ver accesorios', 'Encontrar mi base']);
     return;
   }
-  if (/accesori|lente|arete|collar|pulsera|bisuter|cabello|diadema|cartera|anillo|dona|liga|pinza/.test(s)) {
-    add('Además de maquillaje de todas las marcas, tenemos lentes de sol, aretes, collares, pulseras, accesorios para el cabello como donas, ligas y diademas, y carteras. Los modelos cambian seguido, así que te recomendamos visitarnos para ver lo nuevo.', 'b');
+  if (/pestana|brocha|esponja|delineador|rizador/.test(s)) {
+    add('Sí, además del maquillaje tenemos pestañas postizas, brochas, esponjas y delineadores de varias marcas. Dinos qué buscas y te confirmamos si lo tenemos.', 'b');
+    chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
+  if (/accesori|lente|arete|collar|pulsera|bisuter|cabello|diadema|cartera|cosmetiquera|pasador|mono|anillo|dona|liga|pinza/.test(s)) {
+    add('Además de maquillaje de todas las marcas, tenemos lentes de sol, aretes, collares, pulseras, accesorios para el cabello como donas, ligas, diademas, pasadores y moños, y carteras y cosmetiqueras. Los modelos cambian seguido, así que te recomendamos visitarnos para ver lo nuevo.', 'b');
     chips(['Horario y ubicación', 'Encontrar mi base']);
     return;
   }

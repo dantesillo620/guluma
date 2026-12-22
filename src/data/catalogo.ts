@@ -3,12 +3,12 @@
 export type Icono = 'i-pal' | 'i-pol' | 'i-sun' | 'i-jew' | 'i-hair' | 'i-bag' | 'i-lip' | 'i-brush';
 
 export const categorias: { icono: Icono; nombre: string; texto: string; pregunta: string; foto: string }[] = [
-  { icono: 'i-pal', nombre: 'Maquillaje', texto: 'Bases, rubores, labiales, sombras, rímel y más, de todas las marcas.', pregunta: '¿Qué marcas tienen?', foto: 'vit-maquillaje.jpg' },
-  { icono: 'i-pol', nombre: 'Uñas', texto: 'Esmaltes de muchas marcas y colores, tratamientos y accesorios de manicure.', pregunta: '¿Qué marcas de esmaltes tienen?', foto: 'esmaltes-tonos.webp' },
+  { icono: 'i-pal', nombre: 'Maquillaje', texto: 'Labiales, delineadores, polvos, rubores, sombras y bases de muchas marcas, además de pestañas postizas, brochas y esponjas.', pregunta: '¿Qué marcas tienen?', foto: 'vit-maquillaje.jpg' },
+  { icono: 'i-pol', nombre: 'Uñas', texto: 'Cientos de tonos de esmalte para elegir, además de tratamientos y accesorios de manicure.', pregunta: '¿Qué marcas de esmaltes tienen?', foto: 'esmaltes-tonos.webp' },
   { icono: 'i-sun', nombre: 'Lentes de sol', texto: 'Modelos de temporada para todos los estilos.', pregunta: '¿Tienen lentes de sol?', foto: 'vit-lentes.jpg' },
   { icono: 'i-jew', nombre: 'Bisutería', texto: 'Aretes, collares, pulseras y anillos.', pregunta: '¿Tienen bisutería?', foto: 'vit-bisuteria.jpg' },
-  { icono: 'i-hair', nombre: 'Cabello', texto: 'Donas, ligas, diademas, pinzas y moños.', pregunta: '¿Tienen donas y ligas?', foto: 'vit-cabello.jpg' },
-  { icono: 'i-bag', nombre: 'Carteras', texto: 'Carteras y accesorios para complementar tu look.', pregunta: '¿Tienen carteras?', foto: 'vit-carteras.jpg' },
+  { icono: 'i-hair', nombre: 'Cabello', texto: 'Donas, ligas, diademas, pinzas, pasadores y moños de muchos colores.', pregunta: '¿Tienen donas y ligas?', foto: 'vit-cabello.jpg' },
+  { icono: 'i-bag', nombre: 'Carteras', texto: 'Carteras y cosmetiqueras para llevar tu maquillaje a todas partes.', pregunta: '¿Tienen carteras y cosmetiqueras?', foto: 'vit-carteras.jpg' },
 ];
 
 // Catálogo ilustrativo: tipos de producto que vende la tienda, sin marcas ni precios inventados.
