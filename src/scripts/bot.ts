@@ -3,6 +3,7 @@
 import gsap from 'gsap';
 import { tienda, horarioFrase, pagoFrase } from '../data/tienda';
 import { kits } from '../data/asesoria';
+import { marcas, categoriaDe, marcaDe } from '../data/marcas';
 import { $, motionOK, irA } from './util';
 
 const MAIN = ['Encontrar mi base', '¿Qué marcas tienen?', 'Ver accesorios', 'Buscar un producto', 'Horario y ubicación'];
@@ -113,6 +114,24 @@ function reply(q: string) {
     producto = p[1];
     add(`Sí manejamos ${producto}, de distintas marcas, y el surtido cambia seguido. Dinos qué marca, color o tono buscas y te confirmamos si lo tenemos.`, 'b');
     chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
+  // Marcas: «¿Tienen productos de X?» y «¿Qué marcas de rubores tienen?» (lista de src/data/marcas.ts).
+  const mm = marcaDe(q);
+  if (mm) {
+    add(`Sí, manejamos ${mm.marca.nombre} en ${mm.categoria.categoria.toLowerCase()}. Los tonos y modelos cambian seguido; dinos cuál buscas y te confirmamos si lo tenemos.`, 'b');
+    chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
+  if (/marca/.test(s)) {
+    const c = categoriaDe(q);
+    if (c) {
+      add(`En ${c.categoria.toLowerCase()} manejamos ${c.marcas.map((m) => m.nombre).join(', ')}, entre otras. Si buscas una marca que no esté en la lista, pregúntanos.`, 'b');
+      chips(['Buscar un producto', 'Horario y ubicación']);
+    } else {
+      add(`${tienda.nombre} es una tienda multimarca. ¿De qué categoría te interesa saber las marcas?`, 'b');
+      chips(marcas.slice(0, 6).map((x) => `Marcas de ${x.categoria.toLowerCase()}`));
+    }
     return;
   }
   // «Quiero armar un kit fiesta» (desde la asesoría rápida).

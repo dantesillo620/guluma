@@ -268,11 +268,11 @@
 .bq .bq-lead{margin:clamp(24px,2.6vw,36px) auto 0;max-width:46ch;font-size:clamp(17px,1.35vw,20px);color:var(--muted)}
 .bq-open .bq-actions{justify-content:center;margin-top:28px}
 .repisa{list-style:none;margin:clamp(48px,6vw,80px) auto 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:end;max-width:1240px}
-.repisa li:nth-child(1),.repisa li:nth-child(5){--h:.72}
-.repisa li:nth-child(2),.repisa li:nth-child(4){--h:.86}
-.repisa li:nth-child(3){--h:1}
+.repisa li:nth-child(1),.repisa li:nth-child(5){--ar:3/3.2}
+.repisa li:nth-child(2),.repisa li:nth-child(4){--ar:3/3.8}
+.repisa li:nth-child(3){--ar:3/4.4}
 .repisa a{display:grid;gap:12px;justify-items:center;text-decoration:none;color:var(--ink)}
-.repisa-arco{display:block;width:100%;aspect-ratio:3/calc(4.4 * var(--h));border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--sand);box-shadow:0 26px 40px -30px rgb(60 30 20/.7);transform-origin:50% 100%}
+.repisa-arco{display:block;width:100%;aspect-ratio:var(--ar,3/4);border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--sand);box-shadow:0 26px 40px -30px rgb(60 30 20/.7);transform-origin:50% 100%}
 .repisa-arco img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease)}
 .repisa-t{font:400 clamp(17px,1.4vw,22px)/1.2 var(--serif)}
 @media(hover:hover) and (pointer:fine){.repisa a:hover .repisa-arco img{transform:scale(1.07)}.repisa a:hover .repisa-t{color:var(--teal)}}
@@ -348,8 +348,8 @@
 .kit-res .bq-btn{margin-top:4px}
 
 @media(max-width:860px){
-  .repisa{grid-template-columns:repeat(5,minmax(132px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:none}
-  .repisa li{scroll-snap-align:center}
+  .repisa{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .repisa li:nth-child(1),.repisa li:nth-child(5){display:none}
   .bq-facts{grid-template-columns:minmax(0,1fr);justify-content:stretch}
   .bq-resultado{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
   .bq-resultado .res-txt{margin-inline:auto}
@@ -361,3 +361,36 @@
   .bq-tabs{width:auto;max-width:none;margin-inline:calc(var(--pad) * -1);border-radius:0;border-inline:0}
   .pastilla{width:1.4em}
 }
+
+/* ——— Marcas ——— */
+.bq-marcas{background:var(--ivory)}
+.bq-marcas-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:var(--gap);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.bq-marcas-head p{color:var(--muted);max-width:46ch}
+.bq-marcas-cuerpo{display:grid;grid-template-columns:minmax(220px,.42fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.bq-marcas-cats{display:grid;border-top:1px solid var(--sand)}
+.bq-marcas-cats button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:56px;padding:14px 4px;border:0;border-bottom:1px solid var(--sand);background:none;color:var(--muted);text-align:left;font:400 clamp(19px,1.6vw,24px)/1.2 var(--serif);cursor:pointer;transition:color 250ms ease,padding 450ms var(--ease)}
+.bq-marcas-cats small{font:500 13px var(--sans);color:var(--muted)}
+.bq-marcas-cats button[aria-selected=true]{color:var(--teal);padding-left:14px}
+@media(hover:hover) and (pointer:fine){.bq-marcas-cats button:hover{color:var(--ink)}}
+.bq-marcas-vista{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.bq-marcas-foto{position:relative;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--sand);box-shadow:0 30px 50px -36px rgb(60 30 20/.8)}
+.bq-marcas-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 500ms ease,transform 900ms var(--ease)}
+.bq-marcas-foto img.on{opacity:1;transform:none}
+.bq-marcas-panel[hidden]{display:none}
+.bq-marcas-panel{display:grid;gap:24px}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.logos li{position:relative;display:grid;place-items:center;gap:10px;aspect-ratio:4/3;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--sand);transition:transform 300ms var(--ease),box-shadow 300ms ease}
+.logos li button{position:absolute;inset:auto 0 12px;margin:auto;width:max-content;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--ivory);color:var(--teal);font:500 13px var(--sans);cursor:pointer;opacity:0;transition:opacity 200ms ease}
+.logos li:focus-within button{opacity:1}
+@media(hover:hover) and (pointer:fine){.logos li:hover{transform:translateY(-4px);box-shadow:0 20px 30px -24px rgb(60 30 20/.6)}.logos li:hover button{opacity:1}}
+@media(hover:none){.logos li button{opacity:1}}
+.logo-marca{color:var(--ink);text-align:center;line-height:1.05}
+.l-didone{font:600 clamp(20px,2vw,30px) 'Bodoni Moda Variable',serif;letter-spacing:.06em;text-transform:uppercase}
+.l-cursiva{font:italic 400 clamp(26px,2.6vw,38px) 'Instrument Serif',serif;color:#8a3b4e}
+.l-geometrica{font:700 clamp(20px,2vw,28px) 'Unbounded Variable',sans-serif;letter-spacing:-.03em;color:var(--teal)}
+.l-fina{font:300 clamp(14px,1.2vw,17px) 'Jost Variable',sans-serif;letter-spacing:.38em;text-transform:uppercase}
+.l-serif{font:400 clamp(24px,2.2vw,32px) var(--serif);color:var(--bronze)}
+.l-grotesca{font:800 clamp(18px,1.7vw,24px) var(--sans);letter-spacing:-.01em;border:2px solid currentColor;padding:4px 10px}
+.bq-marcas-nota{margin-top:32px}
+@media(max-width:1100px){.bq-marcas-cuerpo{grid-template-columns:minmax(0,1fr)}.bq-marcas-cats{display:flex;overflow-x:auto;border:0;gap:8px;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad)}.bq-marcas-cats button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--sand);border-radius:999px;font:500 15px var(--sans)}.bq-marcas-cats button[aria-selected=true]{padding-left:18px;background:var(--teal);border-color:var(--teal);color:var(--paper)}.bq-marcas-cats button[aria-selected=true] small{color:inherit}}
+@media(max-width:860px){.bq-marcas-head,.bq-marcas-vista{grid-template-columns:minmax(0,1fr)}.bq-marcas-foto{aspect-ratio:16/9;border-radius:18px}}

@@ -22,6 +22,7 @@ initTono();
 initMas();
 initEstado();
 initAsesoria();
+initMarcas();
 initRepisa();
 initGulu();
 initAsoma();
@@ -124,6 +125,36 @@ function initAsesoria() {
       gsap.from(ol.children, { opacity: 0, x: -14, stagger: 0.08, duration: 0.45, ease: 'power3.out' });
       gsap.from(ol.querySelectorAll('.kit-check'), { scale: 0.4, stagger: 0.08, duration: 0.5, ease: 'back.out(3)' });
     }
+  });
+}
+
+/** Marcas: pestañas por categoría (con flechas del teclado); la foto cambia con la categoría. */
+function initMarcas() {
+  const lista = document.querySelector<HTMLElement>('.bq-marcas-cats');
+  if (!lista) return;
+  const tabs = [...lista.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const fotos = document.querySelectorAll<HTMLElement>('.bq-marcas-foto img');
+  const elegir = (i: number, foco = false) => {
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    fotos.forEach((f) => f.classList.toggle('on', f.dataset.i === String(i)));
+    if (foco) tabs[i].focus();
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (!quieto()) gsap.fromTo(`#mp-${i} .logos li`, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out', clearProps: 'opacity,transform' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(i));
+    t.addEventListener('keydown', (e) => {
+      const vert = innerWidth > 1100;
+      const n = e.key === (vert ? 'ArrowDown' : 'ArrowRight') ? i + 1 : e.key === (vert ? 'ArrowUp' : 'ArrowLeft') ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (n === null) return;
+      e.preventDefault();
+      elegir((n + tabs.length) % tabs.length, true);
+    });
   });
 }
 

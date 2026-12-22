@@ -10,22 +10,28 @@ import Historia from '../components/boutique/Historia.astro';
 import Llegada from '../components/boutique/Llegada.astro';
 import Visita from '../components/boutique/Visita.astro';
 import Pie from '../components/boutique/Pie.astro';
+import Marcas from '../components/boutique/Marcas.astro';
 import Cinta from '../components/boutique/Cinta.astro';
 import Gulu from '../components/boutique/Gulu.astro';
 import Asoma from '../components/boutique/Asoma.astro';
 import Chatbot from '../components/Chatbot.astro';
-import { tienda, direccionCompleta } from '../data/tienda';
+import { tienda, direccionCompleta, horarioFrase, pagoFrase } from '../data/tienda';
 
-// Datos estructurados para Google (negocio local).
+// Datos estructurados para Google: negocio local, sitio y preguntas frecuentes (todo con datos reales de la tienda).
+const url = Astro.site!.href;
+const dias: Record<string, string[]> = { 'Mo-Sa': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], Su: ['Sunday'], 'Mo-Su': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] };
 const negocio = {
   '@context': 'https://schema.org',
-  '@type': 'Store',
+  '@type': ['Store', 'HealthAndBeautyBusiness'],
+  '@id': `${url}#tienda`,
   name: tienda.nombre,
   alternateName: tienda.marca,
+  url,
   telephone: `+52 ${tienda.telefono}`,
   email: tienda.email,
-  logo: `${Astro.site}logo.svg`,
-  description: `${tienda.giro}. ${tienda.lema}.`,
+  logo: `${url}logo.svg`,
+  image: `${url}apple-touch-icon.png`,
+  description: `${tienda.giro}. Maquillaje de muchas marcas, esmaltes, lentes de sol, bisutería, accesorios para el cabello y carteras. ${tienda.lema}.`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: `${tienda.direccion.calle}, ${tienda.plaza}`,
@@ -36,19 +42,38 @@ const negocio = {
   },
   geo: { '@type': 'GeoCoordinates', latitude: tienda.geo.lat, longitude: tienda.geo.lng },
   hasMap: tienda.mapa,
-  openingHours: tienda.horario.map((h) => `${h.schema} ${h.abre}-${h.cierra}`),
+  sameAs: [tienda.mapa],
+  areaServed: { '@type': 'City', name: 'Guadalajara' },
+  containedInPlace: { '@type': 'ShoppingCenter', name: 'Plaza Fiesta Arboledas' },
+  openingHoursSpecification: tienda.horario.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias[h.schema], opens: h.abre, closes: h.cierra })),
+  currenciesAccepted: 'MXN',
   paymentAccepted: 'Cash, Debit Card, Credit Card',
+};
+const sitio = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${url}#sitio`, url, name: tienda.nombre, inLanguage: 'es-MX', publisher: { '@id': `${url}#tienda` } };
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    ['¿Dónde está Guluma Cosmetics?', `En ${tienda.plaza}, ${direccionCompleta}.`],
+    ['¿Cuál es el horario?', `${horarioFrase.charAt(0).toUpperCase() + horarioFrase.slice(1)}. En días festivos el horario puede cambiar.`],
+    ['¿Qué formas de pago aceptan?', `Aceptamos ${pagoFrase}.`],
+    ['¿Qué venden?', 'Maquillaje de muchas marcas (bases, rubores, labiales, sombras, pestañas), esmaltes, brochas, lentes de sol, bisutería, accesorios para el cabello, carteras y cosmetiqueras.'],
+    ['¿Ofrecen servicio de maquillaje?', 'No. Somos una tienda: vendemos cosméticos y accesorios y te ayudamos a elegir los productos.'],
+  ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
 <Boutique
- title="Guluma Cosmetics · Cosméticos y accesorios de todas las marcas en Plaza Fiesta Arboledas"
- description={`${tienda.giro} en ${tienda.plaza}, Guadalajara. Maquillaje de todas las marcas, lentes, bisutería y accesorios para el cabello. ${tienda.lema}. ${direccionCompleta}.`}
+ title="Guluma Cosmetics | Cosméticos y accesorios en Plaza Fiesta Arboledas, Guadalajara"
+ description={`Tienda de cosméticos y accesorios en Plaza Fiesta Arboledas, Guadalajara: maquillaje de muchas marcas, esmaltes, lentes, bisutería y accesorios para el cabello. Abrimos todos los días.`}
 >
  <script type="application/ld+json" slot="head" set:html={JSON.stringify(negocio)} />
+ <script type="application/ld+json" slot="head" set:html={JSON.stringify(sitio)} />
+ <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />
  <Encabezado />
  <main id="contenido">
   <Apertura />
   <Catalogo />
+  <Marcas />
   <Cinta />
   <Mas />
   <Gulu />

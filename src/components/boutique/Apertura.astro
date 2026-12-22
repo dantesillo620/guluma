@@ -4,10 +4,10 @@
 import { Image } from 'astro:assets';
 import { tienda, horarioCorto } from '../../data/tienda';
 import { foto } from '../../data/fotos';
-const repisa = [
+const repisa: { f: string; t: string; alt: string; g: string; enfoque?: string }[] = [
  { f: 'sombras-nude.webp', t: 'Sombras', alt: 'Paleta de sombras nude', g: 'Maquillaje' },
  { f: 'esmaltes-colores.webp', t: 'Esmaltes', alt: 'Esmaltes de colores', g: 'Uñas' },
- { f: 'brochas-vaso.jpg', t: 'Brochas', alt: 'Brochas de maquillaje en un vaso', g: 'Maquillaje' },
+ { f: 'brochas-vaso.jpg', t: 'Brochas', alt: 'Brochas de maquillaje en un vaso', g: 'Maquillaje', enfoque: '54% 58%' },
  { f: 'rubores-paleta.webp', t: 'Rubores', alt: 'Paleta de rubores', g: 'Maquillaje' },
  { f: 'vit-bisuteria.jpg', t: 'Bisutería', alt: 'Aretes colgantes', g: 'Accesorios' },
 ];
@@ -30,7 +30,7 @@ const repisa = [
   {repisa.map((r, i) => (
    <li style={`--i:${i}`}>
     <a href="#catalogo" data-grupo={r.g}>
-     <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 40vw, 18vw" loading={i === 2 ? 'eager' : 'lazy'} fetchpriority={i === 2 ? 'high' : undefined} /></span>
+     <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 40vw, 18vw" loading={i === 2 ? 'eager' : 'lazy'} fetchpriority={i === 2 ? 'high' : undefined} style={r.enfoque ? `object-position:${r.enfoque}` : undefined} /></span>
      <span class="repisa-t">{r.t}</span>
     </a>
    </li>

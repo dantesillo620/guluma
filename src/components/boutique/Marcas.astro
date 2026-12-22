@@ -1,0 +1,38 @@
+---
+// Marcas por categoría (src/data/marcas.ts). Por ahora son marcas de ejemplo, inventadas.
+import { Image } from 'astro:assets';
+import Fondo from './Fondo.astro';
+import { marcas, marcasDeEjemplo } from '../../data/marcas';
+import { foto } from '../../data/fotos';
+---
+<section class="bq-sec bq-marcas" id="marcas" aria-labelledby="marcas-t">
+ <Fondo tipo="destellos" n={8} />
+ <div class="bq-marcas-head">
+  <h2 id="marcas-t" class="bq-h2">Las marcas que encuentras</h2>
+  <p>Somos una tienda multimarca: elige una categoría y mira algunas de las marcas que manejamos. Si buscas otra, pregúntanos.</p>
+ </div>
+ <div class="bq-marcas-cuerpo">
+  <div class="bq-marcas-cats" role="tablist" aria-label="Categorías">
+   {marcas.map((c, i) => <button type="button" role="tab" id={`mc-${i}`} aria-controls={`mp-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span>{c.categoria}</span><small>{c.marcas.length}</small></button>)}
+  </div>
+  <div class="bq-marcas-vista">
+   <div class="bq-marcas-foto" aria-hidden="true">
+    {marcas.map((c, i) => <Image src={foto(c.foto)} alt="" widths={[360, 560, 800]} sizes="(max-width: 860px) 90vw, 30vw" class={i === 0 ? 'on' : undefined} data-i={i} loading="lazy" style={c.enfoque ? `object-position:${c.enfoque}` : undefined} />)}
+   </div>
+   {marcas.map((c, i) => (
+    <div class="bq-marcas-panel" role="tabpanel" id={`mp-${i}`} aria-labelledby={`mc-${i}`} hidden={i !== 0}>
+     <ul class="logos">
+      {c.marcas.map((m) => (
+       <li>
+        <span class={`logo-marca l-${m.logo}`}>{m.nombre}</span>
+        <button type="button" data-say={`¿Tienen productos de ${m.nombre}?`} aria-label={`Preguntar por ${m.nombre}`}>Preguntar</button>
+       </li>
+      ))}
+     </ul>
+     <button type="button" class="bq-link" data-say={`¿Qué marcas de ${c.categoria.toLowerCase()} tienen?`}>Preguntar por otras marcas de {c.categoria.toLowerCase()}</button>
+    </div>
+   ))}
+  </div>
+ </div>
+ {marcasDeEjemplo && <p class="bq-quiet bq-marcas-nota">Marcas y logotipos de ejemplo para la propuesta; se cambiarán por las marcas reales de la tienda.</p>}
+</section>

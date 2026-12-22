@@ -23,7 +23,7 @@
 .chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 14px var(--bf);cursor:pointer}
 .chips button:hover{background:var(--ink);color:var(--bg)}
 .panel form{all:unset;display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.panel input{flex:1;min-height:44px}
+.panel input{flex:1;min-height:44px;font-size:16px}
 .panel form button{width:48px;min-height:44px;border:0;border-radius:min(var(--br),12px);background:var(--accent);color:var(--accink);cursor:pointer;display:grid;place-items:center}
 .panel .demo{font-size:13px;color:var(--muted);text-align:center;padding:0 12px 10px}
 
@@ -60,3 +60,13 @@
 .m.b.escribe i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
 @media(prefers-reduced-motion:no-preference){.m.b.escribe i{animation:gulu-punto 1s ease-in-out infinite}.m.b.escribe i:nth-child(2){animation-delay:.15s}.m.b.escribe i:nth-child(3){animation-delay:.3s}}
 @keyframes gulu-punto{50%{opacity:1;transform:translateY(-3px)}}
+
+/* Celular: el chat ocupa la pantalla (sin zoom de iOS: los campos tienen 16 px) y se ajusta al teclado. */
+.bq :is(input,textarea,select){font-size:max(16px,1em)}
+@media(max-width:640px){
+ .panel{inset:0;width:100%;height:100dvh;border-radius:0;max-height:none}
+ .panel header{padding-top:max(14px,env(safe-area-inset-top))}
+ .panel form{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .bq:has(.panel:not([hidden])) .bot-btn{display:none}
+ .bq:has(.panel:not([hidden])){overflow:hidden}
+}
