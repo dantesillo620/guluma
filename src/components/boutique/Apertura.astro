@@ -1,24 +1,15 @@
 ---
-// Apertura «el frasco»: título, dos acciones y un frasco de esmalte (SVG). Al bajar, la tapa se desenrosca, el pincel
-// sale y cae una gota; después viene la vitrina, en claro como las demás secciones. Debajo del frasco se prueba el color.
-// Sin JavaScript o con movimiento reducido todo se ve quieto (src/scripts/boutique.ts: initFrasco).
-import { Image } from 'astro:assets';
+// Apertura «el frasco»: título, dos acciones y un frasco de esmalte (SVG). Al cargar, el frasco se abre solo y el pincel
+// queda en tu mano: con el cursor pinta trazos de laca que se desvanecen (en el celular hace un trazo de muestra).
+// Debajo del frasco se prueba el color. Sin JavaScript o con movimiento reducido todo se ve quieto (src/scripts/pincel.ts).
 import { tienda } from '../../data/tienda';
-import Pincelada from './Pincelada.astro';
-import { foto } from '../../data/fotos';
 import { lacas } from '../../data/lacas';
-const repisa: { f: string; t: string; alt: string; g: string; enfoque?: string }[] = [
- { f: 'sombras-nude.webp', t: 'Sombras', alt: 'Paleta de sombras nude', g: 'Maquillaje' },
- { f: 'esmaltes-colores.webp', t: 'Esmaltes', alt: 'Esmaltes de colores', g: 'Uñas' },
- { f: 'brochas-vaso.jpg', t: 'Brochas', alt: 'Brochas de maquillaje en un vaso', g: 'Maquillaje', enfoque: '54% 58%' },
- { f: 'rubores-paleta.webp', t: 'Rubores', alt: 'Paleta de rubores', g: 'Maquillaje' },
- { f: 'vit-bisuteria.jpg', t: 'Bisutería', alt: 'Aretes colgantes', g: 'Accesorios' },
-];
 const L = lacas[0];
-// La gota (.op-gota) nace en la punta del pincel ya movido (350, 252) y cae al piso en (350, 533): boutique.ts usa esos puntos.
+// La punta del pincel está en (160, 506) del SVG: pincel.ts la usa para pintar.
 ---
 <section class="bq-open" id="inicio">
  <div class="op-escena">
+  <canvas class="op-lienzo" aria-hidden="true"></canvas>
   <div class="op-txt">
    <h1 class="bq-title">Todas tus marcas de maquillaje, <span class="b">en un solo lugar</span></h1>
    <p class="bq-lead">Cosméticos y accesorios de muchas marcas en Plaza Fiesta Arboledas, Guadalajara.</p>
@@ -95,8 +86,6 @@ const L = lacas[0];
      <rect x="112" y="288" width="96" height="12" rx="3" fill="#000" opacity=".28" />
     </g>
 
-    <path class="op-gota" d="M350 252c6 10 10 16 10 22a10 10 0 0 1-20 0c0-6 4-12 10-22z" style="fill:var(--laca)" />
-    <ellipse class="op-charco" cx="350" cy="533" rx="34" ry="6" style="fill:var(--laca)" />
    </svg>
    <div class="op-colores">
     <p id="op-colores-t">Prueba un color: <strong data-nombre>{L.nombre}</strong></p>
@@ -105,24 +94,8 @@ const L = lacas[0];
       <li><button type="button" data-id={l.id} data-laca={l.color} data-tinta={l.tinta} data-nombre={l.nombre} style={`--c:${l.color}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Esmalte ${l.nombre.toLowerCase()}`}></button></li>
      ))}
     </ul>
+    <p class="op-pista" data-pista hidden></p>
    </div>
   </div>
  </div>
-</section>
-
-<section class="bq-sec op-vitrina" aria-labelledby="vitrina-t">
- <Pincelada forma={3} class="p-arriba p-izq" />
- <h2 class="bq-h2" id="vitrina-t">Esto es lo que hay en la vitrina</h2>
- <p class="op-vit-txt">Toca una categoría para verla en el catálogo.</p>
- <ul class="repisa" aria-label="Categorías de la vitrina">
-  {repisa.map((r, i) => (
-   <li style={`--i:${i}`}>
-    <a href="#catalogo" data-grupo={r.g}>
-     <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 30vw, 18vw" style={r.enfoque ? `object-position:${r.enfoque}` : undefined} /></span>
-     <span class="repisa-t">{r.t}</span>
-    </a>
-   </li>
-  ))}
- </ul>
- <p class="repisa-nota">Imágenes ilustrativas</p>
 </section>

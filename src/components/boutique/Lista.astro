@@ -1,0 +1,39 @@
+---
+// «Mi lista» y la vista rápida de un producto (src/scripts/lista.ts). La lista se guarda en el teléfono de quien visita:
+// sirve para enseñarla en tienda o mandársela por WhatsApp. No hay compras en línea.
+---
+<dialog class="bq-dlg lista" id="mi-lista" aria-labelledby="lista-t" data-lenis-prevent>
+ <div class="dlg-in">
+  <div class="dlg-cab">
+   <h2 id="lista-t" class="dlg-h" data-titulo>Mi lista</h2>
+   <button type="button" class="dlg-x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+  </div>
+  <p class="dlg-txt" data-texto>Guarda lo que te interesa y enséñalo en tienda o mándatelo por WhatsApp.</p>
+  <p class="lista-vacia" data-vacia>Todavía no guardas nada. Toca el corazón de un producto del catálogo para agregarlo.</p>
+  <ul class="lista-items" data-items></ul>
+  <div class="dlg-acc" data-acciones>
+   <button type="button" class="bq-btn" data-tienda>Mostrar en tienda</button>
+   <a class="bq-btn borde" data-wa target="_blank" rel="noopener">Enviar por WhatsApp</a>
+   <button type="button" class="bq-link" data-vaciar>Vaciar lista</button>
+  </div>
+  <div class="dlg-acc" data-volver hidden>
+   <button type="button" class="bq-btn borde" data-salir-tienda>Volver a la lista</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog class="bq-dlg vista" id="vista-prod" aria-labelledby="vista-t" data-lenis-prevent>
+ <div class="dlg-in">
+  <button type="button" class="dlg-x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+  <div class="vista-ph"><img alt="" data-img /></div>
+  <div class="vista-txt">
+   <p class="vista-g" data-grupo></p>
+   <h2 id="vista-t" class="dlg-h" data-nombre></h2>
+   <p class="dlg-txt">Precio, tonos y existencias en tienda. La foto es ilustrativa.</p>
+   <div class="vista-acc">
+    <button type="button" class="bq-btn" data-guardar-vista aria-pressed="false"><svg aria-hidden="true"><use href="#i-corazon" /></svg><span data-guardar-t>Guardar en mi lista</span></button>
+    <button type="button" class="bq-link" data-preguntar>Preguntar a Gulu si lo tienen</button>
+   </div>
+  </div>
+ </div>
+</dialog>

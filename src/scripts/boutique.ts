@@ -6,6 +6,8 @@ import { initBot, openBot, gulu } from './bot';
 import { initEstado } from './estado';
 import { initForm } from './form';
 import { initCatalogo } from './catalogo';
+import { initLista } from './lista';
+import { initPincel } from './pincel';
 import { app } from './util';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,13 +19,13 @@ const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 initBot();
 initForm();
 initCatalogo();
+initLista();
 initCabecera();
 initTono();
 initMas();
 initEstado();
 initAsesoria();
 initMarcas();
-initRepisa();
 initColores();
 initGulu();
 initAsoma();
@@ -182,51 +184,8 @@ function initColores() {
   botones.forEach((b) => b.addEventListener('click', () => {
     poner(b);
     try { localStorage.setItem('guluma-laca', JSON.stringify({ id: b.dataset.id, color: b.dataset.laca, tinta: b.dataset.tinta })); } catch { /* sin almacenamiento */ }
-    // El frasco se mece un poco, como al dejarlo en la mesa.
-    if (!quieto()) gsap.fromTo('.op-svg', { rotation: -5 }, { rotation: 0, duration: 1.2, ease: 'elastic.out(1, 0.35)', transformOrigin: '50% 90%', overwrite: 'auto' });
-  }));
-}
-
-/**
- * Apertura: la escena se fija un momento mientras bajas. La tapa se desenrosca (las estrías corren), sube con el
- * pincel, se hace a un lado y cae una gota. Los puntos (350, 252) y (350, 533) están en unidades del SVG de Apertura.astro.
- */
-function initFrasco() {
-  const escena = document.querySelector<HTMLElement>('.op-escena');
-  if (!escena) return;
-  const apl = escena.querySelectorAll('.op-varilla, .op-tapa');
-
-  // La entrada: el texto y el frasco aparecen.
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('.bq-title', { y: 40, opacity: 0, duration: 1.1 })
-    .from('.op-txt > :not(.bq-title)', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.25)
-    .from('.op-svg', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.15)
-    .from('.op-colores', { opacity: 0, duration: 0.8 }, 0.9);
-
-  // Con escala 0 y svgOrigin GSAP descoloca el elemento: se parte de 0.01 con el origen relativo a la figura.
-  gsap.set('.op-gota', { opacity: 0, scale: 0.01, transformOrigin: '50% 0%' });
-  gsap.set('.op-charco', { opacity: 1, scale: 0.01, transformOrigin: '50% 50%' });
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: escena, start: 'top top', end: '+=120%', pin: true, scrub: 0.6 },
-  })
-    .to('#op-estrias', { attr: { x: -132 }, duration: 1.2, ease: 'power1.inOut' }, 0)
-    .to(apl, { y: -16, duration: 1.2, ease: 'power1.inOut' }, 0)
-    .to(apl, { y: -250, duration: 1.2, ease: 'power2.inOut' }, 1.2)
-    .to(apl, { x: 190, y: -253, duration: 1, ease: 'power2.inOut' }, 2.4)
-    .to('.op-gota', { opacity: 1, scale: 1, duration: 0.4, ease: 'power1.out' }, 3.3)
-    .to('.op-gota', { y: 255, duration: 0.6, ease: 'power2.in' }, 3.7)
-    .set('.op-gota', { opacity: 0 }, 4.3)
-    .to('.op-charco', { scale: 1, duration: 0.4, ease: 'power2.out' }, 4.3);
-
-  // Vitrina: los arcos suben uno tras otro.
-  gsap.from('.op-vitrina .repisa li', { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.op-vitrina .repisa', start: 'top 85%', once: true } });
-}
-
-/** Repisa de la apertura: cada arco lleva al catálogo con su grupo filtrado. */
-function initRepisa() {
-  document.querySelectorAll<HTMLAnchorElement>('.repisa a[data-grupo]').forEach((a) => a.addEventListener('click', () => {
-    document.querySelector<HTMLButtonElement>(`#filtros [data-g="${a.dataset.grupo}"]`)?.click();
+    // El vidrio se mece un poco, como al dejarlo en la mesa.
+    if (!quieto()) gsap.fromTo('.op-cuerpo', { rotation: -5 }, { rotation: 0, duration: 1.2, ease: 'elastic.out(1, 0.35)', transformOrigin: '50% 100%', overwrite: 'auto' });
   }));
 }
 
@@ -357,7 +316,13 @@ function initMovimiento() {
     gsap.ticker.lagSmoothing(0);
     const E = 'power3.out';
 
-    initFrasco();
+    // Apertura: el texto y el frasco aparecen; luego el frasco se abre solo y el pincel queda en tu mano (pincel.ts).
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.bq-title', { y: 40, opacity: 0, duration: 1.1 })
+      .from('.op-txt > :not(.bq-title)', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.25)
+      .from('.op-svg', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.15)
+      .from('.op-colores', { opacity: 0, duration: 0.8 }, 0.9);
+    const finPincel = initPincel();
 
     // Pinceladas de esmalte: se pintan al entrar su sección; el brillo aparece al final.
     gsap.utils.toArray<HTMLElement>('.bq-pincel').forEach((p) => {
@@ -411,8 +376,6 @@ function initMovimiento() {
     gsap.to('.bq-gulu .aura', { scale: 1.08, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.from('.bq-gulu-preg button', { y: 18, opacity: 0, duration: 0.6, ease: E, stagger: 0.06, scrollTrigger: { trigger: '.bq-gulu-preg', start: 'top 90%', once: true } });
 
-
-
     // Fotos del catálogo: se revelan desde abajo.
     ScrollTrigger.batch('.prod .ph', {
       start: 'top 92%', once: true,
@@ -429,24 +392,15 @@ function initMovimiento() {
         ph.addEventListener('pointerleave', () => { rx(0); ry(0); });
       });
       // Botones principales: magnéticos.
-      document.querySelectorAll<HTMLElement>('.bq-btn:not(.chico)').forEach((b) => {
+      document.querySelectorAll<HTMLElement>('main .bq-btn:not(.chico)').forEach((b) => {
         const x = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3.out' }), y = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3.out' });
         b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.35); });
         b.addEventListener('pointerleave', () => { x(0); y(0); });
       });
-      // Frasco: gira apenas hacia el cursor, como si lo tuvieras en la mano.
-      const svg = document.querySelector<SVGSVGElement>('.op-svg');
-      const escena = document.querySelector<HTMLElement>('.op-escena');
-      if (svg && escena) {
-        const ry = gsap.quickTo(svg, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-        const rx = gsap.quickTo(svg, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-        escena.addEventListener('pointermove', (e) => { ry((e.clientX / innerWidth - 0.5) * 16); rx(-(e.clientY / innerHeight - 0.5) * 8); });
-        escena.addEventListener('pointerleave', () => { ry(0); rx(0); });
-      }
     }
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
+    return () => { finPincel(); gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
   });
 }
