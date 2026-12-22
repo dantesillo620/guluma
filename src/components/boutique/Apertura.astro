@@ -1,25 +1,46 @@
 ---
-// Apertura: la oferta en una frase y una foto grande en arco, como los espejos de tocador.
+// Apertura «vitrina»: el título lleva fotos dentro de las palabras y abajo una repisa de arcos,
+// como las vitrinas del local. Fondo con manchas de color que flotan y destellos.
 import { Image } from 'astro:assets';
 import { tienda, horarioCorto } from '../../data/tienda';
 import { foto } from '../../data/fotos';
+const repisa = [
+ { f: 'sombras-nude.webp', t: 'Sombras', alt: 'Paleta de sombras nude', g: 'Maquillaje' },
+ { f: 'esmaltes-colores.webp', t: 'Esmaltes', alt: 'Esmaltes de colores', g: 'Uñas' },
+ { f: 'brochas-vaso.jpg', t: 'Brochas', alt: 'Brochas de maquillaje en un vaso', g: 'Maquillaje' },
+ { f: 'rubores-paleta.webp', t: 'Rubores', alt: 'Paleta de rubores', g: 'Maquillaje' },
+ { f: 'vit-bisuteria.jpg', t: 'Bisutería', alt: 'Aretes colgantes', g: 'Accesorios' },
+];
 ---
 <section class="bq-open" id="inicio">
- <div class="bq-open-txt">
-  <h1 class="bq-title"><span class="l"><span>Todas tus marcas</span></span> <span class="l"><span>en un solo lugar</span></span></h1>
-  <p class="bq-lead">{tienda.nombre} es una tienda de cosméticos y accesorios en Plaza Fiesta Arboledas, Guadalajara. {tienda.lema}.</p>
-  <div class="bq-actions">
-   <a class="bq-btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
-   <a class="bq-link" href="#catalogo">Ver el catálogo</a>
-  </div>
-  <dl class="bq-facts">
-   <div><dt>Horario</dt><dd>{horarioCorto}<span class="bq-estado" data-estado></span></dd></div>
-   <div><dt>Dónde</dt><dd>Zona D, local 6A</dd></div>
-   <div><dt>En Google</dt><dd>{tienda.google.calificacion} de 5, {tienda.google.resenas} reseñas</dd></div>
-  </dl>
+ <div class="bq-fondo manchas" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="bq-fondo destellos" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--x:${(i * 37) % 100}%;--y:${(i * 53) % 88}%;--d:${(i % 5) * 0.7}s;--s:${0.6 + (i % 3) * 0.3}`}></i>)}</div>
+
+ <h1 class="bq-title">
+  <span class="l"><span>Todas tus <span class="pastilla p1"><Image src={foto('lentes-labial-esmalte.webp')} alt="" widths={[240, 400]} sizes="16vw" loading="eager" /></span> marcas</span></span>
+  <span class="l"><span>en un solo <span class="pastilla p2"><Image src={foto('esmaltes-tonos.webp')} alt="" widths={[240, 400]} sizes="16vw" loading="eager" /></span> lugar</span></span>
+ </h1>
+ <p class="bq-lead">Cosméticos y accesorios de muchas marcas en Plaza Fiesta Arboledas, Guadalajara. {tienda.lema}.</p>
+ <div class="bq-actions">
+  <a class="bq-btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+  <a class="bq-link" href="#catalogo">Ver el catálogo</a>
  </div>
- <figure class="bq-open-pic">
-  <div class="arco"><Image src={foto('brochas-vaso.jpg')} alt="Brochas de maquillaje en un vaso" widths={[420, 640, 900, 1200]} sizes="(max-width: 900px) 90vw, 42vw" loading="eager" fetchpriority="high" /></div>
-  <figcaption>Imagen ilustrativa</figcaption>
- </figure>
+
+ <ul class="repisa" aria-label="Lo que encuentras en la vitrina">
+  {repisa.map((r, i) => (
+   <li style={`--i:${i}`}>
+    <a href="#catalogo" data-grupo={r.g}>
+     <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 40vw, 18vw" loading={i === 2 ? 'eager' : 'lazy'} fetchpriority={i === 2 ? 'high' : undefined} /></span>
+     <span class="repisa-t">{r.t}</span>
+    </a>
+   </li>
+  ))}
+ </ul>
+ <p class="repisa-nota">Imágenes ilustrativas</p>
+
+ <dl class="bq-facts">
+  <div><dt>Horario</dt><dd>{horarioCorto}<span class="bq-estado" data-estado></span></dd></div>
+  <div><dt>Dónde</dt><dd>Zona D, local 6A</dd></div>
+  <div><dt>En Google</dt><dd>{tienda.google.calificacion} de 5, {tienda.google.resenas} reseñas</dd></div>
+ </dl>
 </section>

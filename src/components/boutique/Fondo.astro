@@ -1,0 +1,20 @@
+---
+// Fondos decorativos animados (estilos en boutique.css, «Fondos animados»).
+// arcos: contornos de arco que giran lento · destellos: estrellitas bronce · trazo: una línea que se dibuja al bajar.
+interface Props { tipo: 'arcos' | 'destellos' | 'trazo' | 'manchas' | 'polvo'; n?: number }
+const { tipo, n = 10 } = Astro.props;
+---
+{tipo === 'arcos' && (
+ <div class="bq-fondo arcos" aria-hidden="true">
+  <svg viewBox="0 0 400 400"><path d="M80 380V200a120 120 0 0 1 240 0v180" /><path d="M110 380V205a90 90 0 0 1 180 0v175" /><path d="M140 380V210a60 60 0 0 1 120 0v170" /></svg>
+ </div>
+)}
+{tipo === 'destellos' && (
+ <div class="bq-fondo destellos" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i style={`--x:${(i * 41 + 7) % 100}%;--y:${(i * 67 + 11) % 92}%;--d:${(i % 6) * 0.6}s;--s:${0.5 + (i % 3) * 0.3}`}></i>)}</div>
+)}
+{tipo === 'trazo' && (
+ <div class="bq-fondo trazo" aria-hidden="true">
+  <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path data-dibuja d="M-20 300C180 120 320 360 520 220S820 40 980 180 1260 360 1460 120" /></svg>
+ </div>
+)}
+{(tipo === 'manchas' || tipo === 'polvo') && <div class={`bq-fondo ${tipo}`} aria-hidden="true"><i></i><i></i><i></i></div>}

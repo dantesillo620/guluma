@@ -1,4 +1,5 @@
 ---
+import Fondo from './Fondo.astro';
 // Catálogo ilustrativo con filtros (src/scripts/catalogo.ts: #filtros, #prods, #mas).
 import { Image } from 'astro:assets';
 import { productos, grupos } from '../../data/catalogo';
@@ -7,6 +8,7 @@ const VISIBLES = 8;
 const filtros = [{ id: 'todo', nombre: 'Todo', n: productos.length }, ...grupos.map((g) => ({ id: g, nombre: g, n: productos.filter((p) => p.grupo === g).length }))];
 ---
 <section class="bq-sec bq-cat" id="catalogo" aria-labelledby="cat-t">
+ <Fondo tipo="arcos" />
  <div class="bq-cat-head">
   <h2 id="cat-t" class="bq-h2">Lo que encuentras en tienda</h2>
   <p>Maquillaje de muchas marcas, esmaltes y accesorios. Las fotos son ilustrativas y el surtido cambia seguido: pregúntanos por lo que buscas.</p>

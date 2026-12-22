@@ -2,6 +2,7 @@
 // no ofrece servicios de maquillaje.
 import gsap from 'gsap';
 import { tienda, horarioFrase, pagoFrase } from '../data/tienda';
+import { kits } from '../data/asesoria';
 import { $, motionOK, irA } from './util';
 
 const MAIN = ['Encontrar mi base', '¿Qué marcas tienen?', 'Ver accesorios', 'Buscar un producto', 'Horario y ubicación'];
@@ -111,6 +112,25 @@ function reply(q: string) {
   if (p) {
     producto = p[1];
     add(`Sí manejamos ${producto}, de distintas marcas, y el surtido cambia seguido. Dinos qué marca, color o tono buscas y te confirmamos si lo tenemos.`, 'b');
+    chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
+  // «Quiero armar un kit fiesta» (desde la asesoría rápida).
+  if (/\bkit\b/.test(s)) {
+    const k = kits.find((x) => s.includes(x.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
+    if (k) add(`Para un kit ${k.nombre.toLowerCase()} te sugerimos: ${k.cosas.join(', ').toLowerCase()}. Tenemos opciones de varias marcas; en tienda te ayudamos a elegir según tu tono y tu presupuesto.`, 'b');
+    else add(`Podemos armar un kit para diario, oficina, fiesta o para regalar: ${kits.map((x) => x.nombre.toLowerCase()).join(', ')}. ¿Para qué ocasión lo quieres?`, 'b');
+    chips(k ? ['Horario y ubicación', 'Buscar un producto'] : kits.map((x) => `Kit ${x.nombre.toLowerCase()}`));
+    return;
+  }
+  if (/rubor/.test(s)) {
+    add('Tenemos rubores compactos, en paleta y en crema de varias marcas, en tonos rosados, durazno y terracota. En la sección de asesoría puedes ver dónde aplicarlo según la forma de tu rostro.', 'b');
+    chips(['Encontrar mi base', 'Horario y ubicación']);
+    return;
+  }
+  if (/esmalte|unas|manicure/.test(s)) {
+    const c = s.match(/esmaltes? (\w+)/)?.[1];
+    add(`${c && c !== 'tienen' ? `Sí, solemos tener esmaltes ${c} en varios tonos y marcas, ` : 'Tenemos cientos de tonos de esmalte, '}con brillo, mate y glitter. El surtido cambia seguido; dinos el tono que buscas y te confirmamos.`, 'b');
     chips(['Buscar un producto', 'Horario y ubicación']);
     return;
   }

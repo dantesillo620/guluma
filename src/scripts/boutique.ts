@@ -22,6 +22,8 @@ initTono();
 initMas();
 initEstado();
 initProbador();
+initAsesoria();
+initRepisa();
 initGulu();
 initAsoma();
 initMovimiento();
@@ -37,33 +39,157 @@ function ocultarAviso() {
   }, 9000);
 }
 
-/** Probador de esmalte: tocar un frasco o una familia pinta la uña. */
+/** Probador de esmalte: tocar un frasco o una familia pinta las uñas 3D (o la uña dibujada si no hay WebGL). */
 function initProbador() {
   const mesa = document.getElementById('mesa');
+  const caja = document.getElementById('probador');
   const una = document.getElementById('una');
   const nom = document.getElementById('probador-nom');
   const preg = document.getElementById('probador-preg');
+  const canvas = document.getElementById('una3d') as HTMLCanvasElement | null;
   const fams = document.querySelectorAll<HTMLButtonElement>('.familias button');
-  if (!mesa || !una || !nom || !preg) return;
+  if (!mesa || !caja || !una || !nom || !preg || !canvas) return;
   const frascos = [...mesa.querySelectorAll<HTMLElement>('i')];
+  const estado = { color: una.style.fill || '#d11a29', forma: 'almendra', acabado: 'brillante' };
+  let vista: import('./una3d').Una3D | null = null;
+
   const pinta = (color: string, familia: string, sel?: HTMLElement) => {
+    estado.color = color;
     una.style.fill = color;
+    vista?.color(color);
     nom.textContent = familia;
     preg.dataset.say = `¿Tienen esmaltes ${familia.toLowerCase()}?`;
     fams.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === familia)));
     frascos.forEach((f) => f.classList.toggle('sel', f === sel));
-    if (!quieto()) gsap.fromTo('.dedo', { rotate: -4 }, { rotate: 0, duration: 0.6, ease: 'elastic.out(1,.5)', transformOrigin: '50% 100%' });
   };
   mesa.addEventListener('click', (e) => {
     const f = (e.target as HTMLElement).closest<HTMLElement>('i');
     if (!f) return;
     frascos.forEach((x) => x.classList.remove('apagado'));
-    pinta(getComputedStyle(f).getPropertyValue('--c'), f.dataset.f!, f);
+    pinta(f.dataset.c!, f.dataset.f!, f);
     if (!quieto()) gsap.fromTo(f, { y: 0 }, { y: -14, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 });
+    // En celular la mesa queda arriba del probador: lleva la vista a las uñas.
+    if (innerWidth < 861) caja.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'center' });
   });
   fams.forEach((b) => b.addEventListener('click', () => {
+    mesa.classList.add('filtrando');
     frascos.forEach((x) => x.classList.toggle('apagado', x.dataset.f !== b.dataset.f));
-    pinta(getComputedStyle(b).getPropertyValue('--c'), b.dataset.f!);
+    pinta(b.dataset.c!, b.dataset.f!);
+  }));
+  caja.querySelectorAll<HTMLElement>('.probador-chips').forEach((g) => g.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-v]');
+    if (!b) return;
+    g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const v = b.dataset.v!;
+    if (g.dataset.opcion === 'forma') { estado.forma = v; vista?.forma(v as never); } else { estado.acabado = v; vista?.acabado(v as never); }
+  }));
+
+  // Three.js se descarga solo cuando el probador se acerca a la pantalla.
+  const soporta = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  if (!soporta) return;
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    import('./una3d').then(({ montar }) => {
+      vista = montar(canvas, estado as never, !quieto());
+      caja.classList.add('listo');
+    }).catch(() => { /* se queda la uña dibujada */ });
+  }, { rootMargin: '400px 0px' }).observe(caja);
+}
+
+/** Asesoría rápida: pestañas (con flechas del teclado) y sus cuatro herramientas. */
+function initAsesoria() {
+  const lista = document.querySelector<HTMLElement>('.bq-tabs');
+  if (!lista) return;
+  const tabs = [...lista.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const marca = lista.querySelector<HTMLElement>('.bq-tabs-marca')!;
+  const mover = (t: HTMLElement) => { marca.style.width = `${t.offsetWidth}px`; marca.style.transform = `translateX(${t.offsetLeft}px)`; };
+  const elegir = (t: HTMLButtonElement, foco = false) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(x.getAttribute('aria-controls')!)!;
+      panel.hidden = !on;
+      if (on && !quieto()) gsap.fromTo(panel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'all' });
+    });
+    mover(t);
+    if (foco) t.focus();
+    t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(t));
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -2;
+      if (n === -2) return;
+      e.preventDefault();
+      elegir(tabs[(n + tabs.length) % tabs.length], true);
+    });
+  });
+  const inicial = () => mover(tabs.find((t) => t.getAttribute('aria-selected') === 'true')!);
+  inicial();
+  document.fonts.ready.then(inicial);
+  addEventListener('resize', inicial);
+
+  const grupo = (h: string, fn: (b: HTMLButtonElement) => void) => {
+    const g = document.querySelector<HTMLElement>(`[data-herramienta="${h}"]`);
+    g?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!b) return;
+      g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      fn(b);
+    });
+  };
+  const aparece = (el: Element | null) => { if (el && !quieto()) gsap.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }); };
+
+  grupo('piel', (b) => {
+    const t = document.querySelector<HTMLTemplateElement>(`template[data-piel="${b.dataset.id}"]`)!;
+    document.querySelector<HTMLElement>('.esfera')!.dataset.acabado = t.dataset.acabado;
+    document.getElementById('piel-acabado')!.textContent = t.dataset.acabado!;
+    document.getElementById('piel-txt')!.textContent = t.dataset.texto!;
+    const ul = document.getElementById('piel-lista')!;
+    ul.replaceChildren(...t.dataset.buscar!.split('|').map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+    aparece(document.getElementById('piel-acabado'));
+    if (!quieto()) gsap.from(ul.children, { opacity: 0, y: 8, stagger: 0.06, duration: 0.4, ease: 'power3.out' });
+  });
+
+  grupo('rostro', (b) => {
+    document.getElementById('rostro-forma')!.setAttribute('d', b.dataset.forma!);
+    const [cx, cy, rx, ry, g] = b.dataset.rubor!.split(',').map(Number);
+    const pon = (id: string, x: number, giro: number) => {
+      const el = document.getElementById(id)!;
+      Object.entries({ cx: x, cy, rx, ry }).forEach(([k, v]) => el.setAttribute(k, String(v)));
+      el.setAttribute('transform', `rotate(${giro} ${x} ${cy})`);
+    };
+    pon('rubor-i', cx, g);
+    pon('rubor-d', 200 - cx, -g);
+    document.getElementById('rubor-nom')!.textContent = b.querySelector('strong')!.textContent;
+    document.getElementById('rubor-txt')!.textContent = b.dataset.texto!;
+    aparece(document.getElementById('rubor-nom'));
+    if (!quieto()) gsap.fromTo('.rostro .rubor', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' });
+  });
+
+  grupo('kit', (b) => {
+    const ol = document.getElementById('kit-lista')!;
+    ol.replaceChildren(...b.dataset.cosas!.split('|').map((x) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="kit-check" aria-hidden="true"></span>';
+      li.append(x);
+      return li;
+    }));
+    document.getElementById('kit-nom')!.textContent = b.dataset.nombre!;
+    document.getElementById('kit-preg')!.dataset.say = `Quiero armar un kit ${b.dataset.nombre!.toLowerCase()}`;
+    if (!quieto()) {
+      gsap.from(ol.children, { opacity: 0, x: -14, stagger: 0.08, duration: 0.45, ease: 'power3.out' });
+      gsap.from(ol.querySelectorAll('.kit-check'), { scale: 0.4, stagger: 0.08, duration: 0.5, ease: 'back.out(3)' });
+    }
+  });
+}
+
+/** Repisa de la apertura: cada arco lleva al catálogo con su grupo filtrado. */
+function initRepisa() {
+  document.querySelectorAll<HTMLAnchorElement>('.repisa a[data-grupo]').forEach((a) => a.addEventListener('click', () => {
+    document.querySelector<HTMLButtonElement>(`#filtros [data-g="${a.dataset.grupo}"]`)?.click();
   }));
 }
 
@@ -197,10 +323,27 @@ function initMovimiento() {
     // Apertura: el título sube por líneas y el arco se abre desde abajo.
     gsap.timeline({ defaults: { ease: E } })
       .from('.bq-title .l > span', { yPercent: 110, duration: 1.2, stagger: 0.12, ease: 'expo.out' })
-      .from('.bq-lead, .bq-open .bq-actions, .bq-facts', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=.7')
-      .fromTo('.arco', { clipPath: 'inset(100% 0 0 0 round 999px 999px 18px 18px)' }, { clipPath: 'inset(0% 0 0 0 round 999px 999px 18px 18px)', duration: 1.4, ease: 'power3.inOut' }, 0.1)
-      .from('.arco img', { scale: 1.15, duration: 1.8, ease: E }, 0.1);
-    gsap.to('.arco img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
+      .from('.pastilla', { width: 0, marginLeft: 0, marginRight: 0, duration: 1, stagger: 0.15, ease: 'expo.inOut' }, 0.5)
+      .from('.pastilla img', { scale: 1.6, duration: 1.4, stagger: 0.15 }, 0.5)
+      .from('.bq-lead, .bq-open .bq-actions', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.6)
+      .from('.repisa-arco', { yPercent: 40, scaleY: 0.6, opacity: 0, duration: 1.1, stagger: { each: 0.08, from: 'center' }, ease: 'expo.out' }, 0.7)
+      .from('.repisa-t, .repisa-nota, .bq-facts', { opacity: 0, y: 10, duration: 0.6, stagger: 0.04 }, 1.1);
+    // Al bajar, los arcos de la repisa suben a distintas velocidades y las manchas se separan.
+    gsap.utils.toArray<HTMLElement>('.repisa li').forEach((li, i) => {
+      gsap.to(li, { y: -[30, 60, 90, 60, 30][i % 5], ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    gsap.to('.manchas i:nth-child(1)', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.bq-title', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Líneas de fondo que se dibujan al bajar.
+    document.querySelectorAll<SVGPathElement>('[data-dibuja]').forEach((p) => {
+      const largo = p.getTotalLength();
+      gsap.fromTo(p, { strokeDasharray: largo, strokeDashoffset: largo }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: p.closest('section'), start: 'top 80%', end: 'bottom 40%', scrub: true } });
+    });
+    // Manchas de color y arcos: se desplazan con el scroll (parallax suave).
+    gsap.utils.toArray<HTMLElement>('.gotas, .polvo, .arcos').forEach((f) => {
+      gsap.fromTo(f, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: f.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
 
     // Títulos de sección: aparecen suavemente.
     gsap.utils.toArray<HTMLElement>('.bq-h2:not([data-entra]), .bq-big').forEach((h) => {
@@ -208,7 +351,8 @@ function initMovimiento() {
     });
 
     // Mesa de esmaltes: los frascos se acomodan en ola desde el centro.
-    gsap.from('.mesa i', { y: 40, opacity: 0, duration: 0.8, ease: E, stagger: { amount: 1.2, grid: 'auto', from: 'center' }, scrollTrigger: { trigger: '.mesa', start: 'top 85%', once: true } });
+    // Sin opacidad: si el disparador llega tarde, los frascos igual se ven.
+    gsap.from('.mesa i', { y: 36, scaleY: 0.85, duration: 0.8, ease: E, stagger: { amount: 0.9, from: 'center' }, scrollTrigger: { trigger: '.mesa', start: 'top 90%', once: true } });
 
     // Letrero: el título entra desde un lado y el letrero se enciende.
     gsap.from('.bq-llegada [data-entra]', { x: -60, opacity: 0, duration: 1.1, ease: E, scrollTrigger: { trigger: '.bq-llegada', start: 'top 75%', once: true } });
@@ -248,8 +392,8 @@ function initMovimiento() {
     gsap.to('.bq-gulu .aura', { scale: 1.08, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.from('.bq-gulu-preg button', { y: 18, opacity: 0, duration: 0.6, ease: E, stagger: 0.06, scrollTrigger: { trigger: '.bq-gulu-preg', start: 'top 90%', once: true } });
 
-    // Probador: la uña aparece desde abajo.
-    gsap.from('.dedo', { y: 80, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: '.probador', start: 'top 85%', once: true } });
+    // Probador: sube con un leve giro.
+    gsap.from('.probador', { y: 60, rotateX: 8, transformPerspective: 1200, duration: 1.1, ease: E, scrollTrigger: { trigger: '.probador', start: 'top 90%', once: true } });
 
     // Esmaltes: la mesa se desliza un poco a lo ancho al bajar.
     gsap.fromTo('.mesa', { x: 30 }, { x: -30, ease: 'none', scrollTrigger: { trigger: '.mesa', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -276,14 +420,18 @@ function initMovimiento() {
         b.addEventListener('pointerleave', () => { x(0); y(0); });
       });
       // Foto de apertura: se mueve apenas con el cursor.
-      const arco = document.querySelector('.arco');
-      if (arco) {
-        const ax = gsap.quickTo(arco, 'x', { duration: 1, ease: 'power3.out' }), ay = gsap.quickTo(arco, 'y', { duration: 1, ease: 'power3.out' });
-        document.querySelector('.bq-open')?.addEventListener('pointermove', (e) => { const ev = e as PointerEvent; ax((ev.clientX / innerWidth - 0.5) * -16); ay((ev.clientY / innerHeight - 0.5) * -12); });
-      }
+      const arcos = gsap.utils.toArray<HTMLElement>('.repisa-arco');
+      const mueve = arcos.map((a) => ({ x: gsap.quickTo(a, 'x', { duration: 1, ease: 'power3.out' }), r: gsap.quickTo(a, 'rotation', { duration: 1, ease: 'power3.out' }) }));
+      const manchas = gsap.utils.toArray<HTMLElement>('.manchas i').map((m) => gsap.quickTo(m, 'x', { duration: 2, ease: 'power3.out' }));
+      document.querySelector('.bq-open')?.addEventListener('pointermove', (e) => {
+        const k = (e as PointerEvent).clientX / innerWidth - 0.5;
+        mueve.forEach((m, i) => { const d = 1 - Math.abs(i - 2) * 0.25; m.x(k * -24 * d); m.r(k * 2.5 * (i - 2) * 0.5); });
+        manchas.forEach((m, i) => m(k * (i % 2 ? 60 : -60)));
+      });
     }
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
+    addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
     return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
   });
 }

@@ -1,33 +1,102 @@
 ---
-// Encuentra tu tono: el subtono filtra los tonos de referencia (src/scripts/boutique.ts).
+// Asesoría rápida: cuatro herramientas para llegar a la tienda sabiendo qué buscar (src/scripts/boutique.ts).
 import { tonos } from '../../data/catalogo';
+import { pieles, rostros, kits } from '../../data/asesoria';
 const grupos = ['Frío', 'Neutro', 'Cálido'] as const;
-const pista: Record<(typeof grupos)[number], string> = {
-  Frío: 'Venas azules o moradas',
-  Neutro: 'Venas de los dos colores',
-  Cálido: 'Venas verdes',
-};
+const pista: Record<(typeof grupos)[number], string> = { Frío: 'Venas azules o moradas', Neutro: 'Venas de los dos colores', Cálido: 'Venas verdes' };
 const inicial = 'Cálido';
+const pestanas = [['base', 'Tono de base'], ['piel', 'Acabado para tu piel'], ['rubor', 'Rubor según tu rostro'], ['kit', 'Arma tu kit']] as const;
+const r0 = rostros[0];
 ---
 <section class="bq-sec bq-tono" id="tono" aria-labelledby="tono-t">
+ <div class="bq-fondo polvo" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="bq-tono-head">
-  <h2 id="tono-t" class="bq-h2">Encuentra tu tono de base</h2>
-  <p>Mira las venas de tu muñeca con luz natural y elige tu subtono. Te mostramos los tonos que suelen quedarte; en tienda te ayudamos a probarlos.</p>
+  <h2 id="tono-t" class="bq-h2">Asesoría rápida antes de venir</h2>
+  <p>Cuatro preguntas cortas para llegar sabiendo qué buscar. En tienda te ayudamos a probar y elegir.</p>
  </div>
- <div class="bq-tono-pick" role="group" aria-label="Elige tu subtono">
-  {grupos.map((g) => (
-   <button type="button" data-sub={g} aria-pressed={g === inicial ? 'true' : 'false'}>
-    <span class="mini" aria-hidden="true">{tonos.filter((t) => t.subtono === g).slice(0, 4).map((t) => <i style={`background:${t.color}`}></i>)}</span>
-    <strong>{g}</strong>
-    <small>{pista[g]}</small>
-   </button>
-  ))}
+
+ <div class="bq-tabs" role="tablist" aria-label="Herramientas de asesoría">
+  {pestanas.map(([id, t], i) => <button type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>)}
+  <span class="bq-tabs-marca" aria-hidden="true"></span>
  </div>
- <ul class="bq-tonos" id="tonos" aria-live="polite">
-  {tonos.map((t) => <li data-sub={t.subtono} hidden={t.subtono !== inicial}><i style={`background:${t.color}`}></i><span>{t.nombre}</span></li>)}
- </ul>
- <div class="bq-tono-pie">
-  <p class="bq-quiet">Tonos de referencia; no corresponden a una marca.</p>
-  <button type="button" class="bq-link" data-say="Encontrar mi base">Hacer la prueba completa con la asesora</button>
+
+ <div class="bq-panel" role="tabpanel" id="panel-base" aria-labelledby="tab-base">
+  <p class="bq-panel-intro">Mira las venas de tu muñeca con luz natural y elige tu subtono.</p>
+  <div class="bq-tono-pick" role="group" aria-label="Elige tu subtono">
+   {grupos.map((g) => (
+    <button type="button" data-sub={g} aria-pressed={g === inicial ? 'true' : 'false'}>
+     <span class="mini" aria-hidden="true">{tonos.filter((t) => t.subtono === g).slice(0, 4).map((t) => <i style={`background:${t.color}`}></i>)}</span>
+     <strong>{g}</strong>
+     <small>{pista[g]}</small>
+    </button>
+   ))}
+  </div>
+  <ul class="bq-tonos" id="tonos" aria-live="polite">
+   {tonos.map((t) => <li data-sub={t.subtono} hidden={t.subtono !== inicial}><i style={`background:${t.color}`}></i><span>{t.nombre}</span></li>)}
+  </ul>
+  <div class="bq-tono-pie">
+   <p class="bq-quiet">Tonos de referencia; no corresponden a una marca.</p>
+   <button type="button" class="bq-link" data-say="Encontrar mi base">Hacer la prueba completa con Gulu</button>
+  </div>
+ </div>
+
+ <div class="bq-panel" role="tabpanel" id="panel-piel" aria-labelledby="tab-piel" hidden>
+  <p class="bq-panel-intro">¿Cómo sientes tu piel a media tarde?</p>
+  <div class="bq-opciones" role="group" aria-label="Tu tipo de piel" data-herramienta="piel">
+   {pieles.map((p, i) => <button type="button" data-id={p.id} aria-pressed={i === 0 ? 'true' : 'false'}><strong>{p.nombre}</strong><small>{p.pista}</small></button>)}
+  </div>
+  <div class="bq-resultado piel-res">
+   <div class="esfera" data-acabado={pieles[0].acabado} aria-hidden="true"><span></span></div>
+   <div>
+    <p class="res-et">Acabado que te conviene</p>
+    <p class="res-tit" id="piel-acabado">{pieles[0].acabado}</p>
+    <p class="res-txt" id="piel-txt">{pieles[0].texto}</p>
+    <p class="res-et">Pregunta en tienda por</p>
+    <ul class="res-lista" id="piel-lista">{pieles[0].buscar.map((b) => <li>{b}</li>)}</ul>
+   </div>
+  </div>
+  {pieles.map((p) => <template data-piel={p.id} data-acabado={p.acabado} data-texto={p.texto} data-buscar={p.buscar.join('|')}></template>)}
+ </div>
+
+ <div class="bq-panel" role="tabpanel" id="panel-rubor" aria-labelledby="tab-rubor" hidden>
+  <p class="bq-panel-intro">Elige la forma que más se parece a tu rostro.</p>
+  <div class="bq-opciones" role="group" aria-label="Forma de rostro" data-herramienta="rostro">
+   {rostros.map((r, i) => <button type="button" data-id={r.id} data-forma={r.forma} data-rubor={r.rubor.join(',')} data-texto={r.texto} aria-pressed={i === 0 ? 'true' : 'false'}><strong>{r.nombre}</strong></button>)}
+  </div>
+  <div class="bq-resultado rubor-res">
+   <svg class="rostro" viewBox="0 0 200 260" aria-hidden="true">
+    <defs><radialGradient id="rubor-g"><stop offset="0" stop-color="#e5768b" stop-opacity=".75" /><stop offset="1" stop-color="#e5768b" stop-opacity="0" /></radialGradient></defs>
+    <path id="rostro-forma" d={r0.forma} fill="#f1d4bf" stroke="#c9a487" stroke-width="2" />
+    <g fill="none" stroke="#8a6a55" stroke-width="2.5" stroke-linecap="round" opacity=".7">
+     <path d="M66 104q14-8 28 0M106 104q14-8 28 0" />
+     <path d="M100 118v34q-6 6 0 8" />
+     <path d="M82 188q18 10 36 0" />
+    </g>
+    <ellipse id="rubor-i" class="rubor" cx={r0.rubor[0]} cy={r0.rubor[1]} rx={r0.rubor[2]} ry={r0.rubor[3]} transform={`rotate(${r0.rubor[4]} ${r0.rubor[0]} ${r0.rubor[1]})`} fill="url(#rubor-g)" />
+    <ellipse id="rubor-d" class="rubor" cx={200 - r0.rubor[0]} cy={r0.rubor[1]} rx={r0.rubor[2]} ry={r0.rubor[3]} transform={`rotate(${-r0.rubor[4]} ${200 - r0.rubor[0]} ${r0.rubor[1]})`} fill="url(#rubor-g)" />
+   </svg>
+   <div>
+    <p class="res-et">Dónde va el rubor</p>
+    <p class="res-tit" id="rubor-nom">{r0.nombre}</p>
+    <p class="res-txt" id="rubor-txt">{r0.texto}</p>
+    <button type="button" class="bq-link" data-say="¿Qué rubores tienen?">Preguntar por rubores</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="bq-panel" role="tabpanel" id="panel-kit" aria-labelledby="tab-kit" hidden>
+  <p class="bq-panel-intro">¿Para qué ocasión es?</p>
+  <div class="bq-opciones" role="group" aria-label="Ocasión" data-herramienta="kit">
+   {kits.map((k, i) => <button type="button" data-id={k.id} data-nombre={k.nombre} data-cosas={k.cosas.join('|')} aria-pressed={i === 0 ? 'true' : 'false'}><strong>{k.nombre}</strong><small>{k.pista}</small></button>)}
+  </div>
+  <div class="bq-resultado kit-res">
+   <ol class="kit-lista" id="kit-lista">{kits[0].cosas.map((c) => <li><span class="kit-check" aria-hidden="true"></span>{c}</li>)}</ol>
+   <div>
+    <p class="res-et">Tu kit</p>
+    <p class="res-tit" id="kit-nom">{kits[0].nombre}</p>
+    <p class="res-txt">Una lista para no olvidar nada. Te ayudamos a elegir cada cosa según tu tono y tu presupuesto.</p>
+    <button type="button" class="bq-btn" id="kit-preg" data-say={`Quiero armar un kit ${kits[0].nombre.toLowerCase()}`}>Preguntarle a Gulu por este kit</button>
+   </div>
+  </div>
  </div>
 </section>
