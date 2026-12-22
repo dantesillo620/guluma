@@ -1,0 +1,25 @@
+---
+// Apertura: la oferta en una frase y una foto grande en arco, como los espejos de tocador.
+import { Image } from 'astro:assets';
+import { tienda, horarioFrase } from '../../data/tienda';
+import { foto } from '../../data/fotos';
+---
+<section class="bq-open" id="inicio">
+ <div class="bq-open-txt">
+  <h1 class="bq-title"><span>Todas tus marcas</span> <span>en un solo lugar</span></h1>
+  <p class="bq-lead">{tienda.nombre} es una tienda de cosméticos y accesorios en Plaza Fiesta Arboledas, Guadalajara. {tienda.lema}.</p>
+  <div class="bq-actions">
+   <a class="bq-btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+   <a class="bq-link" href="#catalogo">Ver el catálogo</a>
+  </div>
+  <dl class="bq-facts">
+   <div><dt>Abrimos</dt><dd>{horarioFrase.charAt(0).toUpperCase() + horarioFrase.slice(1)}</dd></div>
+   <div><dt>Dónde</dt><dd>Zona D, local 6A</dd></div>
+   <div><dt>En Google</dt><dd>{tienda.google.calificacion} de 5, {tienda.google.resenas} reseñas</dd></div>
+  </dl>
+ </div>
+ <figure class="bq-open-pic">
+  <div class="arco"><Image src={foto('brochas-vaso.jpg')} alt="Brochas de maquillaje en un vaso" widths={[420, 640, 900, 1200]} sizes="(max-width: 900px) 90vw, 42vw" loading="eager" fetchpriority="high" /></div>
+  <figcaption>Imagen ilustrativa</figcaption>
+ </figure>
+</section>

@@ -1,0 +1,17 @@
+---
+// 15 años y lo que dicen las clientas (reseñas reales de Google).
+import { tienda, resenas } from '../../data/tienda';
+---
+<section class="bq-sec bq-hist" aria-labelledby="hist-t">
+ <h2 id="hist-t" class="bq-big">{tienda.anios} años brindando belleza y seguridad a todas las mujeres</h2>
+ <div class="bq-hist-grid">
+  <p class="bq-hist-txt">Somos una tienda, no una marca: reunimos maquillaje de muchas marcas y los accesorios que lo acompañan, y te ayudamos a elegir con calma.</p>
+  {resenas.map((r) => (
+   <figure class="bq-quote">
+    <blockquote>“{r.texto}”</blockquote>
+    <figcaption>Reseña en Google · {r.estrellas} de 5</figcaption>
+   </figure>
+  ))}
+ </div>
+ <p class="bq-quiet bq-hist-pie">{tienda.google.calificacion} de 5 en Google con {tienda.google.resenas} reseñas · <a href={tienda.mapa} target="_blank" rel="noopener">Ver en Google Maps</a></p>
+</section>

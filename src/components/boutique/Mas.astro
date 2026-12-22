@@ -1,0 +1,26 @@
+---
+// Más que maquillaje: lista grande de categorías con una foto que cambia al pasar el cursor.
+import { Image } from 'astro:assets';
+import { categorias } from '../../data/catalogo';
+import { foto } from '../../data/fotos';
+const lista = categorias.filter((c) => !['Maquillaje', 'Uñas'].includes(c.nombre));
+---
+<section class="bq-sec bq-mas" aria-labelledby="mas-t">
+ <h2 id="mas-t" class="bq-h2">Y todo lo que completa tu look</h2>
+ <div class="bq-mas-grid">
+  <ul class="bq-mas-lista">
+   {lista.map((c, i) => (
+    <li>
+     <button type="button" data-i={i} data-say={c.pregunta}>
+      <span class="nom">{c.nombre}</span>
+      <span class="txt">{c.texto}</span>
+      <span class="thumb" aria-hidden="true"><Image src={foto(c.foto)} alt="" widths={[160]} sizes="80px" /></span>
+     </button>
+    </li>
+   ))}
+  </ul>
+  <div class="bq-mas-foto" aria-hidden="true">
+   {lista.map((c, i) => <Image class:list={[{ on: i === 0 }]} data-i={i} src={foto(c.foto)} alt="" widths={[480, 720]} sizes="34vw" />)}
+  </div>
+ </div>
+</section>

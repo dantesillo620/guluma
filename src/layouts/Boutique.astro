@@ -1,0 +1,36 @@
+---
+// Diseño «Boutique» (página principal): marfil, verde azulado profundo y bronce, títulos en Marcellus como el logo.
+import '@fontsource/marcellus';
+import '@fontsource-variable/familjen-grotesk';
+import '../styles/boutique.css';
+import '../styles/chatbot.css';
+import Icons from '../components/Icons.astro';
+import { tienda } from '../data/tienda';
+
+interface Props { title: string; description: string; indexar?: boolean }
+const { title, description, indexar = tienda.publicar } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es" class="bq">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>{title}</title>
+ <meta name="description" content={description}>
+ {!indexar && <meta name="robots" content="noindex">}
+ <meta name="theme-color" content="#f6f1e8">
+ <meta property="og:title" content={title}>
+ <meta property="og:description" content={description}>
+ <meta property="og:locale" content="es_MX">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <slot name="head" />
+</head>
+<body>
+ <a class="skip" href="#contenido">Saltar al contenido</a>
+ <Icons />
+ <slot />
+ <script>
+  import '../scripts/boutique';
+ </script>
+</body>
+</html>

@@ -21,6 +21,9 @@ Cada push a `main` se publica solo en Vercel (https://guluma.vercel.app).
 
 ## Dónde está cada cosa
 
+- Página principal (`/`): diseño «Boutique» — `src/pages/index.astro`, `src/layouts/Boutique.astro`, `src/components/boutique/`, `src/styles/boutique.css` y `src/scripts/boutique.ts`. Tipografías: Marcellus (títulos, como el logo) y Familjen Grotesk.
+- `/propuestas`: las cinco propuestas anteriores, con su selector (`src/components/Landing.astro` y el resto de `src/components/`).
+
 - `src/data/` — datos de la tienda (dirección, horario, pago, reseñas), catálogo y propuestas. **Para cambiar un dato, edita aquí**: la página, el chatbot y los datos para Google se actualizan solos.
 - `src/components/` — una sección por archivo (`Hero`, `Vitrina`, `Tonos`, `Nosotras`, `Catalogo`, `Resenas`, `Visita`, `Cierre`, `Chatbot`…).
 - `src/assets/catalogo/` — fotos ilustrativas del catálogo y la vitrina, de bancos con licencia libre. Sus autores y licencias están en `src/data/fotos.ts` y se muestran en el pie de página («Imágenes ilustrativas · créditos»).

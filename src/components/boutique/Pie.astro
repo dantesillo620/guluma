@@ -1,0 +1,28 @@
+---
+import Logo from '../Logo.astro';
+import { tienda, horarioFrase, telefonoLink } from '../../data/tienda';
+import { creditos } from '../../data/fotos';
+const anio = new Date().getFullYear();
+const conAutor = creditos.filter((c) => c.licencia.startsWith('CC BY'));
+const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
+---
+<footer class="bq-pie">
+ <div class="bq-pie-top">
+  <Logo completo class="bq-pie-logo" />
+  <div class="bq-pie-cols">
+   <p>{tienda.plaza}<br />{tienda.direccionCorta}</p>
+   <p>{horarioFrase.charAt(0).toUpperCase() + horarioFrase.slice(1)}<br /><a href={telefonoLink}>{tienda.telefono}</a></p>
+   <p><a href="#catalogo">Catálogo</a><br /><a href="#tono">Encuentra tu tono</a><br /><a href="#visita">Horario y contacto</a></p>
+  </div>
+ </div>
+ <div class="bq-pie-bot">
+  <p>© {anio} {tienda.nombre} · {tienda.giro}</p>
+  <details>
+   <summary>Imágenes ilustrativas · créditos</summary>
+   <p>Las fotos del catálogo son de bancos de imágenes con licencia libre; no representan una marca ni el inventario exacto de la tienda.</p>
+   <ul>{conAutor.map((c) => <li><a href={c.pagina} target="_blank" rel="noopener">{c.que}</a>: {c.autor}, {c.fuente}, <a href={c.licenciaUrl} target="_blank" rel="noopener license">{c.licencia}</a></li>)}</ul>
+   <p>Además, {libres.length} fotos de dominio público (CC0) de {[...new Set(libres.map((c) => c.fuente))].join(', ')}.</p>
+  </details>
+  <a href="#inicio">Volver arriba</a>
+ </div>
+</footer>

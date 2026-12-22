@@ -1,0 +1,13 @@
+---
+// Cambio de escala: la mesa de esmaltes a todo lo ancho.
+import { esmaltes } from '../../data/esmaltes';
+---
+<section class="bq-esmaltes" id="esmaltes" aria-labelledby="esm-t">
+ <div class="bq-esm-txt">
+  <h2 id="esm-t" class="bq-h2">Cientos de tonos de esmalte</h2>
+  <p>Nuestra mesa de esmaltes es lo primero que ven las clientas al entrar: clásicos, de temporada, con brillo y mate. Si buscas un color en especial, pregúntanos.</p>
+  <button type="button" class="bq-btn claro" data-say="¿Qué marcas de esmaltes tienen?">Preguntar por un color</button>
+ </div>
+ <div class="mesa" aria-hidden="true">{esmaltes.map((c) => <i style={`--c:${c}`}></i>)}</div>
+ <p class="bq-esm-nota">Representación de la mesa; los colores cambian según el surtido.</p>
+</section>

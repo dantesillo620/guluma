@@ -1,0 +1,27 @@
+---
+// Catálogo ilustrativo con filtros (src/scripts/catalogo.ts: #filtros, #prods, #mas).
+import { Image } from 'astro:assets';
+import { productos, grupos } from '../../data/catalogo';
+import { foto } from '../../data/fotos';
+const VISIBLES = 8;
+const filtros = [{ id: 'todo', nombre: 'Todo', n: productos.length }, ...grupos.map((g) => ({ id: g, nombre: g, n: productos.filter((p) => p.grupo === g).length }))];
+---
+<section class="bq-sec bq-cat" id="catalogo" aria-labelledby="cat-t">
+ <div class="bq-cat-head">
+  <h2 id="cat-t" class="bq-h2">Lo que encuentras en tienda</h2>
+  <p>Maquillaje de muchas marcas, esmaltes y accesorios. Las fotos son ilustrativas y el surtido cambia seguido: pregúntanos por lo que buscas.</p>
+ </div>
+ <div class="filtros" id="filtros" role="group" aria-label="Filtrar catálogo">
+  {filtros.map((f, i) => <button type="button" data-g={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.nombre} <small>{f.n}</small></button>)}
+ </div>
+ <div class="prods" id="prods">
+  {productos.map((p, i) => (
+   <article class:list={['prod', { fuera: i >= VISIBLES }]} data-g={p.grupo}>
+    <div class="ph"><Image src={foto(p.foto)} alt={p.nombre} widths={[280, 420, 640]} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 22vw" style={p.enfoque ? `object-position:${p.enfoque}` : undefined} /></div>
+    <h3>{p.nombre}</h3>
+    <p class="row"><span>{p.grupo} · Precio en tienda</span><button type="button" data-say={`¿Tienen ${p.nombre.toLowerCase()} en tienda?`} aria-label={`Preguntar si tienen ${p.nombre.toLowerCase()}`}>Preguntar</button></p>
+   </article>
+  ))}
+ </div>
+ <div class="mas" id="mas"><button type="button" class="bq-btn borde">Ver todo el catálogo ({productos.length})</button></div>
+</section>

@@ -1,0 +1,10 @@
+---
+import Logo from '../Logo.astro';
+import { tienda } from '../../data/tienda';
+const enlaces = [['#catalogo', 'Catálogo'], ['#tono', 'Tu tono'], ['#esmaltes', 'Esmaltes'], ['#visita', 'Horario y contacto']];
+---
+<header class="bq-head" id="cabecera">
+ <a class="bq-logo" href="#inicio" aria-label={`${tienda.nombre}, ir al inicio`}><Logo decorativo /></a>
+ <nav aria-label="Secciones"><ul>{enlaces.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+ <a class="bq-btn chico" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+</header>

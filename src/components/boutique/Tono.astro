@@ -1,0 +1,33 @@
+---
+// Encuentra tu tono: el subtono filtra los tonos de referencia (src/scripts/boutique.ts).
+import { tonos } from '../../data/catalogo';
+const grupos = ['Frío', 'Neutro', 'Cálido'] as const;
+const pista: Record<(typeof grupos)[number], string> = {
+  Frío: 'Venas azules o moradas',
+  Neutro: 'Venas de los dos colores',
+  Cálido: 'Venas verdes',
+};
+const inicial = 'Cálido';
+---
+<section class="bq-sec bq-tono" id="tono" aria-labelledby="tono-t">
+ <div class="bq-tono-head">
+  <h2 id="tono-t" class="bq-h2">Encuentra tu tono de base</h2>
+  <p>Mira las venas de tu muñeca con luz natural y elige tu subtono. Te mostramos los tonos que suelen quedarte; en tienda te ayudamos a probarlos.</p>
+ </div>
+ <div class="bq-tono-pick" role="group" aria-label="Elige tu subtono">
+  {grupos.map((g) => (
+   <button type="button" data-sub={g} aria-pressed={g === inicial ? 'true' : 'false'}>
+    <span class="mini" aria-hidden="true">{tonos.filter((t) => t.subtono === g).slice(0, 4).map((t) => <i style={`background:${t.color}`}></i>)}</span>
+    <strong>{g}</strong>
+    <small>{pista[g]}</small>
+   </button>
+  ))}
+ </div>
+ <ul class="bq-tonos" id="tonos" aria-live="polite">
+  {tonos.map((t) => <li data-sub={t.subtono} hidden={t.subtono !== inicial}><i style={`background:${t.color}`}></i><span>{t.nombre}</span></li>)}
+ </ul>
+ <div class="bq-tono-pie">
+  <p class="bq-quiet">Tonos de referencia; no corresponden a una marca.</p>
+  <button type="button" class="bq-link" data-say="Encontrar mi base">Hacer la prueba completa con la asesora</button>
+ </div>
+</section>

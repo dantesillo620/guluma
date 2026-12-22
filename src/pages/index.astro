@@ -1,8 +1,17 @@
 ---
-// Sitio de Guluma Cosmetics con la propuesta Turquesa (basada en la tienda real).
-import '@fontsource-variable/outfit';
-import Base from '../layouts/Base.astro';
-import Landing from '../components/Landing.astro';
+// Página principal de Guluma Cosmetics: diseño «Boutique». Las propuestas anteriores siguen en /propuestas.
+import Boutique from '../layouts/Boutique.astro';
+import Encabezado from '../components/boutique/Encabezado.astro';
+import Apertura from '../components/boutique/Apertura.astro';
+import Catalogo from '../components/boutique/Catalogo.astro';
+import Esmaltes from '../components/boutique/Esmaltes.astro';
+import Mas from '../components/boutique/Mas.astro';
+import Tono from '../components/boutique/Tono.astro';
+import Historia from '../components/boutique/Historia.astro';
+import Llegada from '../components/boutique/Llegada.astro';
+import Visita from '../components/boutique/Visita.astro';
+import Pie from '../components/boutique/Pie.astro';
+import Chatbot from '../components/Chatbot.astro';
 import { tienda, direccionCompleta } from '../data/tienda';
 
 // Datos estructurados para Google (negocio local).
@@ -29,10 +38,22 @@ const negocio = {
   paymentAccepted: 'Cash, Debit Card, Credit Card',
 };
 ---
-<Base
+<Boutique
  title="Guluma Cosmetics · Cosméticos y accesorios de todas las marcas en Plaza Fiesta Arboledas"
  description={`${tienda.giro} en ${tienda.plaza}, Guadalajara. Maquillaje de todas las marcas, lentes, bisutería y accesorios para el cabello. ${tienda.lema}. ${direccionCompleta}.`}
 >
  <script type="application/ld+json" slot="head" set:html={JSON.stringify(negocio)} />
- <Landing />
-</Base>
+ <Encabezado />
+ <main id="contenido">
+  <Apertura />
+  <Catalogo />
+  <Esmaltes />
+  <Mas />
+  <Tono />
+  <Historia />
+  <Llegada />
+  <Visita />
+ </main>
+ <Pie />
+ <Chatbot />
+</Boutique>
