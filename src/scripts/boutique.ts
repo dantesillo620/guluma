@@ -24,19 +24,24 @@ initEstado();
 initAsesoria();
 initMarcas();
 initRepisa();
+initColores();
 initGulu();
 initAsoma();
 initMovimiento();
 ocultarAviso();
 
-/** El aviso del chat se retira solo para no tapar el contenido. */
+/** El aviso del chat se retira solo (a los 9 s o al empezar a bajar) para no tapar el frasco ni el contenido. */
 function ocultarAviso() {
   const t = document.getElementById('teaser');
   if (!t) return;
-  setTimeout(() => {
+  const ocultar = () => {
+    removeEventListener('scroll', alBajar);
     if (t.hidden) return;
     t.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(8px)' }], { duration: 300, easing: 'ease-out' }).onfinish = () => { t.hidden = true; };
-  }, 9000);
+  };
+  const alBajar = () => { if (scrollY > 120) ocultar(); };
+  addEventListener('scroll', alBajar, { passive: true });
+  setTimeout(ocultar, 9000);
 }
 
 /** Asesoría rápida: pestañas (con flechas del teclado) y sus cuatro herramientas. */
@@ -156,6 +161,84 @@ function initMarcas() {
       elegir((n + tabs.length) % tabs.length, true);
     });
   });
+}
+
+/** Colores de esmalte: el elegido pinta el frasco, la laca, a Gulu y las pinceladas, y se recuerda en esta visita y las siguientes. */
+function initColores() {
+  const caja = document.querySelector<HTMLElement>('.op-colores');
+  if (!caja) return;
+  const nombre = caja.querySelector<HTMLElement>('[data-nombre]')!;
+  const botones = [...caja.querySelectorAll<HTMLButtonElement>('button[data-laca]')];
+  const poner = (b: HTMLButtonElement) => {
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const st = document.documentElement.style;
+    st.setProperty('--laca', b.dataset.laca!);
+    st.setProperty('--laca-tinta', b.dataset.tinta!);
+    nombre.textContent = b.dataset.nombre!;
+  };
+  let guardado: { id?: string } | null = null;
+  try { guardado = JSON.parse(localStorage.getItem('guluma-laca') ?? 'null'); } catch { /* sin almacenamiento */ }
+  poner(botones.find((b) => b.dataset.id === guardado?.id) ?? botones[0]);
+  botones.forEach((b) => b.addEventListener('click', () => {
+    poner(b);
+    try { localStorage.setItem('guluma-laca', JSON.stringify({ id: b.dataset.id, color: b.dataset.laca, tinta: b.dataset.tinta })); } catch { /* sin almacenamiento */ }
+    // El frasco se mece un poco, como al dejarlo en la mesa.
+    if (!quieto()) gsap.fromTo('.op-svg', { rotation: -5 }, { rotation: 0, duration: 1.2, ease: 'elastic.out(1, 0.35)', transformOrigin: '50% 90%', overwrite: 'auto' });
+  }));
+}
+
+/**
+ * Apertura: la escena se fija mientras bajas. La tapa se desenrosca (las estrías corren), sube con el pincel,
+ * se hace a un lado, cae una gota y la laca cubre la pantalla desde donde cayó; encima aparece la vitrina.
+ * Los puntos (350, 252) y (350, 533) están en unidades del SVG de Apertura.astro.
+ */
+function initFrasco() {
+  const sec = document.querySelector<HTMLElement>('.bq-open');
+  const svg = sec?.querySelector<SVGSVGElement>('.op-svg');
+  if (!sec || !svg) return;
+  const escena = sec.querySelector<HTMLElement>('.op-escena')!;
+  const mar = sec.querySelector<HTMLElement>('.op-mar')!;
+  sec.classList.add('vivo');
+  const apl = sec.querySelectorAll('.op-varilla, .op-tapa');
+  // Dónde cae la gota, en coordenadas de la escena, y el radio que cubre toda la escena desde ahí.
+  const caida = () => {
+    const ctm = svg.getScreenCTM();
+    const r = escena.getBoundingClientRect();
+    if (!ctm) return { x: r.width * 0.75, y: r.height * 0.9, R: Math.hypot(r.width, r.height) };
+    const x = ctm.a * 350 + ctm.c * 533 + ctm.e - r.left;
+    const y = ctm.b * 350 + ctm.d * 533 + ctm.f - r.top;
+    return { x, y, R: Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 20 };
+  };
+
+  // La entrada: el título y el frasco aparecen.
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('.bq-title', { y: 40, opacity: 0, duration: 1.1 })
+    .from('.op-txt > :not(.bq-title)', { y: 18, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.25)
+    .from('.op-svg', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.15);
+
+  // Con escala 0 y svgOrigin GSAP descoloca el elemento: se parte de 0.01 con el origen relativo a la figura.
+  gsap.set('.op-gota', { opacity: 0, scale: 0.01, transformOrigin: '50% 0%' });
+  gsap.set('.op-charco', { opacity: 1, scale: 0.01, transformOrigin: '50% 50%' });
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: escena, start: 'top top', end: '+=210%', pin: true, scrub: 0.6, invalidateOnRefresh: true },
+  });
+  tl.to('#op-estrias', { attr: { x: -132 }, duration: 1.3, ease: 'power1.inOut' }, 0)
+    .to(apl, { y: -16, duration: 1.3, ease: 'power1.inOut' }, 0)
+    .to(apl, { y: -270, duration: 1.3, ease: 'power2.inOut' }, 1.3)
+    .to(apl, { x: 190, y: -253, duration: 1, ease: 'power2.inOut' }, 2.6)
+    .to('.op-txt', { opacity: 0.35, duration: 1 }, 2.6)
+    .to('.op-gota', { opacity: 1, scale: 1, duration: 0.5, ease: 'power1.out' }, 3.5)
+    .to('.op-gota', { y: 255, duration: 0.6, ease: 'power2.in' }, 4)
+    .set('.op-gota', { opacity: 0 }, 4.6)
+    .to('.op-charco', { scale: 1, duration: 0.3, ease: 'power2.out' }, 4.6)
+    .fromTo(mar,
+      { clipPath: () => { const c = caida(); return `circle(0px at ${c.x}px ${c.y}px)`; } },
+      { clipPath: () => { const c = caida(); return `circle(${c.R}px at ${c.x}px ${c.y}px)`; }, duration: 1.5, ease: 'power2.in' }, 4.7)
+    .from(mar.querySelectorAll('.bq-h2, .op-mar-txt, .repisa li, .repisa-nota'), { y: 40, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 5.7);
+
+  // Debajo, la laca escurre hacia el catálogo.
+  gsap.fromTo('.op-gotas', { scaleY: 0.2 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.op-gotas', start: 'top bottom', end: 'top 25%', scrub: true } });
 }
 
 /** Repisa de la apertura: cada arco lleva al catálogo con su grupo filtrado. */
@@ -292,29 +375,14 @@ function initMovimiento() {
     gsap.ticker.lagSmoothing(0);
     const E = 'power3.out';
 
-    // Apertura: el título sube por líneas y el arco se abre desde abajo.
-    gsap.timeline({ defaults: { ease: E } })
-      .from('.bq-title .l > span', { yPercent: 110, duration: 1.2, stagger: 0.12, ease: 'expo.out' })
-      .from('.pastilla', { width: 0, marginLeft: 0, marginRight: 0, duration: 1, stagger: 0.15, ease: 'expo.inOut' }, 0.5)
-      .from('.pastilla img', { scale: 1.6, duration: 1.4, stagger: 0.15 }, 0.5)
-      .from('.bq-lead, .bq-open .bq-actions', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.6)
-      .from('.repisa-arco', { yPercent: 40, scaleY: 0.6, opacity: 0, duration: 1.1, stagger: { each: 0.08, from: 'center' }, ease: 'expo.out' }, 0.7)
-      .from('.repisa-t, .repisa-nota, .bq-facts', { opacity: 0, y: 10, duration: 0.6, stagger: 0.04 }, 1.1);
-    // Al bajar, los arcos de la repisa suben a distintas velocidades y las manchas se separan.
-    gsap.utils.toArray<HTMLElement>('.repisa li').forEach((li, i) => {
-      gsap.to(li, { y: -[30, 60, 90, 60, 30][i % 5], ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
-    });
-    gsap.to('.manchas i:nth-child(1)', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.bq-title', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
+    initFrasco();
 
-    // Líneas de fondo que se dibujan al bajar.
-    document.querySelectorAll<SVGPathElement>('[data-dibuja]').forEach((p) => {
-      const largo = p.getTotalLength();
-      gsap.fromTo(p, { strokeDasharray: largo, strokeDashoffset: largo }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: p.closest('section'), start: 'top 80%', end: 'bottom 40%', scrub: true } });
-    });
-    // Manchas de color y arcos: se desplazan con el scroll (parallax suave).
-    gsap.utils.toArray<HTMLElement>('.polvo, .arcos').forEach((f) => {
-      gsap.fromTo(f, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: f.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // Pinceladas de esmalte: se pintan al entrar su sección; el brillo aparece al final.
+    gsap.utils.toArray<HTMLElement>('.bq-pincel').forEach((p) => {
+      const trazos = p.querySelectorAll('.sombra, .cuerpo');
+      gsap.timeline({ scrollTrigger: { trigger: p.parentElement, start: p.classList.contains('p-abajo') ? 'bottom 115%' : 'top 85%', end: p.classList.contains('p-abajo') ? 'bottom 70%' : 'top 35%', scrub: 0.8 } })
+        .fromTo(trazos, { strokeDasharray: '1 1', strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: (i) => (i === 0 ? 0.22 : 1), duration: 1, ease: 'power1.inOut' })
+        .from(p.querySelector('.brillo'), { opacity: 0, duration: 0.3 }, 0.8);
     });
 
     // Títulos de sección: aparecen suavemente.
@@ -384,19 +452,19 @@ function initMovimiento() {
         b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.35); });
         b.addEventListener('pointerleave', () => { x(0); y(0); });
       });
-      // Foto de apertura: se mueve apenas con el cursor.
-      const arcos = gsap.utils.toArray<HTMLElement>('.repisa-arco');
-      const mueve = arcos.map((a) => ({ x: gsap.quickTo(a, 'x', { duration: 1, ease: 'power3.out' }), r: gsap.quickTo(a, 'rotation', { duration: 1, ease: 'power3.out' }) }));
-      const manchas = gsap.utils.toArray<HTMLElement>('.manchas i').map((m) => gsap.quickTo(m, 'x', { duration: 2, ease: 'power3.out' }));
-      document.querySelector('.bq-open')?.addEventListener('pointermove', (e) => {
-        const k = (e as PointerEvent).clientX / innerWidth - 0.5;
-        mueve.forEach((m, i) => { const d = 1 - Math.abs(i - 2) * 0.25; m.x(k * -24 * d); m.r(k * 2.5 * (i - 2) * 0.5); });
-        manchas.forEach((m, i) => m(k * (i % 2 ? 60 : -60)));
-      });
+      // Frasco: gira apenas hacia el cursor, como si lo tuvieras en la mano.
+      const svg = document.querySelector<SVGSVGElement>('.op-svg');
+      const escena = document.querySelector<HTMLElement>('.op-escena');
+      if (svg && escena) {
+        const ry = gsap.quickTo(svg, 'rotationY', { duration: 1.2, ease: 'power3.out' });
+        const rx = gsap.quickTo(svg, 'rotationX', { duration: 1.2, ease: 'power3.out' });
+        escena.addEventListener('pointermove', (e) => { ry((e.clientX / innerWidth - 0.5) * 16); rx(-(e.clientY / innerHeight - 0.5) * 8); });
+        escena.addEventListener('pointerleave', () => { ry(0); rx(0); });
+      }
     }
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
+    return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; document.querySelector('.bq-open')?.classList.remove('vivo'); };
   });
 }

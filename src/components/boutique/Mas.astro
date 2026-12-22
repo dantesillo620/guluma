@@ -1,5 +1,4 @@
 ---
-import Fondo from './Fondo.astro';
 // Más que maquillaje: lista grande de categorías con una foto que cambia al pasar el cursor.
 import { Image } from 'astro:assets';
 import { categorias } from '../../data/catalogo';
@@ -7,7 +6,6 @@ import { foto } from '../../data/fotos';
 const lista = categorias.filter((c) => !['Maquillaje', 'Uñas'].includes(c.nombre));
 ---
 <section class="bq-sec bq-mas" aria-labelledby="mas-t">
- <Fondo tipo="destellos" n={8} />
  <h2 id="mas-t" class="bq-h2">Y todo lo que completa tu look</h2>
  <div class="bq-mas-grid">
   <ul class="bq-mas-lista">

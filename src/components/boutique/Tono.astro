@@ -1,4 +1,5 @@
 ---
+import Pincelada from './Pincelada.astro';
 // Asesoría rápida: cuatro herramientas para llegar a la tienda sabiendo qué buscar (src/scripts/boutique.ts).
 import { tonos } from '../../data/catalogo';
 import { pieles, rostros, kits } from '../../data/asesoria';
@@ -9,7 +10,7 @@ const pestanas = [['base', 'Tono de base'], ['piel', 'Acabado para tu piel'], ['
 const r0 = rostros[0];
 ---
 <section class="bq-sec bq-tono" id="tono" aria-labelledby="tono-t">
- <div class="bq-fondo polvo" aria-hidden="true"><i></i><i></i><i></i></div>
+ <Pincelada forma={2} class="p-arriba p-izq" />
  <div class="bq-tono-head">
   <h2 id="tono-t" class="bq-h2">Asesoría rápida antes de venir</h2>
   <p>Cuatro preguntas cortas para llegar sabiendo qué buscar. En tienda te ayudamos a probar y elegir.</p>

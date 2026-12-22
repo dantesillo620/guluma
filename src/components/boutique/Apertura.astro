@@ -1,9 +1,11 @@
 ---
-// Apertura «vitrina»: el título lleva fotos dentro de las palabras y abajo una repisa de arcos,
-// como las vitrinas del local. Fondo con manchas de color que flotan y destellos.
+// Apertura «el frasco»: un frasco de esmalte (SVG) junto al título. Al bajar, la tapa se desenrosca, el pincel sale,
+// cae una gota y la laca inunda la pantalla; sobre ese color aparece la vitrina con las categorías.
+// Sin JavaScript o con movimiento reducido todo se ve en orden, sin animación (src/scripts/boutique.ts: initFrasco).
 import { Image } from 'astro:assets';
 import { tienda, horarioCorto } from '../../data/tienda';
 import { foto } from '../../data/fotos';
+import { lacas } from '../../data/lacas';
 const repisa: { f: string; t: string; alt: string; g: string; enfoque?: string }[] = [
  { f: 'sombras-nude.webp', t: 'Sombras', alt: 'Paleta de sombras nude', g: 'Maquillaje' },
  { f: 'esmaltes-colores.webp', t: 'Esmaltes', alt: 'Esmaltes de colores', g: 'Uñas' },
@@ -11,36 +13,120 @@ const repisa: { f: string; t: string; alt: string; g: string; enfoque?: string }
  { f: 'rubores-paleta.webp', t: 'Rubores', alt: 'Paleta de rubores', g: 'Maquillaje' },
  { f: 'vit-bisuteria.jpg', t: 'Bisutería', alt: 'Aretes colgantes', g: 'Accesorios' },
 ];
+const L = lacas[0];
+// La gota (.op-gota) nace en la punta del pincel ya movido (350, 252) y cae al piso en (350, 533): boutique.ts usa esos puntos.
 ---
 <section class="bq-open" id="inicio">
- <div class="bq-fondo manchas" aria-hidden="true"><i></i><i></i><i></i></div>
- <div class="bq-fondo destellos" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--x:${(i * 37) % 100}%;--y:${(i * 53) % 88}%;--d:${(i % 5) * 0.7}s;--s:${0.6 + (i % 3) * 0.3}`}></i>)}</div>
+ <div class="op-escena">
+  <div class="op-txt">
+   <h1 class="bq-title">Todas tus marcas de maquillaje, <span class="b">en un solo lugar</span></h1>
+   <p class="bq-lead">Cosméticos y accesorios de muchas marcas en Plaza Fiesta Arboledas, Guadalajara. {tienda.lema}.</p>
+   <div class="bq-actions">
+    <a class="bq-btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+    <a class="bq-link" href="#catalogo">Ver el catálogo</a>
+   </div>
+   <div class="op-colores">
+    <p id="op-colores-t">Prueba un color: <strong data-nombre>{L.nombre}</strong></p>
+    <ul aria-labelledby="op-colores-t">
+     {lacas.map((l, i) => (
+      <li><button type="button" data-id={l.id} data-laca={l.color} data-tinta={l.tinta} data-nombre={l.nombre} style={`--c:${l.color}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Esmalte ${l.nombre.toLowerCase()}`}></button></li>
+     ))}
+    </ul>
+   </div>
+   <dl class="bq-facts">
+    <div><dt>Horario</dt><dd>{horarioCorto}<span class="bq-estado" data-estado></span></dd></div>
+    <div><dt>Dónde</dt><dd>Zona D, local 6A</dd></div>
+    <div><dt>En Google</dt><dd>{tienda.google.calificacion} de 5, {tienda.google.resenas} reseñas</dd></div>
+   </dl>
+  </div>
 
- <h1 class="bq-title">
-  <span class="l"><span>Todas tus <span class="pastilla p1"><Image src={foto('lentes-labial-esmalte.webp')} alt="" widths={[240, 400]} sizes="16vw" loading="eager" /></span> marcas</span></span>
-  <span class="l"><span>en un solo <span class="pastilla p2"><Image src={foto('esmaltes-tonos.webp')} alt="" widths={[240, 400]} sizes="16vw" loading="eager" /></span> lugar</span></span>
- </h1>
- <p class="bq-lead">Cosméticos y accesorios de muchas marcas en Plaza Fiesta Arboledas, Guadalajara. {tienda.lema}.</p>
- <div class="bq-actions">
-  <a class="bq-btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
-  <a class="bq-link" href="#catalogo">Ver el catálogo</a>
+  <div class="op-frasco">
+   <svg class="op-svg" viewBox="-40 -150 500 710" aria-hidden="true">
+    <defs>
+     <linearGradient id="op-liq" x1="0" x2="1">
+      <stop offset="0" style="stop-color:color-mix(in srgb,var(--laca) 45%,#000)" />
+      <stop offset=".24" style="stop-color:var(--laca)" />
+      <stop offset=".4" style="stop-color:color-mix(in srgb,var(--laca) 72%,#fff)" />
+      <stop offset=".58" style="stop-color:var(--laca)" />
+      <stop offset="1" style="stop-color:color-mix(in srgb,var(--laca) 50%,#000)" />
+     </linearGradient>
+     <linearGradient id="op-liq-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".28" />
+      <stop offset=".18" stop-color="#000" stop-opacity="0" />
+      <stop offset=".82" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".32" />
+     </linearGradient>
+     <linearGradient id="op-tapa-luz" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".6" />
+      <stop offset=".16" stop-color="#000" stop-opacity=".08" />
+      <stop offset=".3" stop-color="#fff" stop-opacity=".5" />
+      <stop offset=".42" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".78" stop-color="#000" stop-opacity=".22" />
+      <stop offset="1" stop-color="#000" stop-opacity=".65" />
+     </linearGradient>
+     <linearGradient id="op-brillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".15" stop-color="#fff" stop-opacity=".8" />
+      <stop offset=".8" stop-color="#fff" stop-opacity=".45" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+     </linearGradient>
+     <pattern id="op-estrias" x="0" width="12" height="20" patternUnits="userSpaceOnUse">
+      <rect width="12" height="20" fill="#6b431f" />
+      <rect x="1" width="6" height="20" fill="#c69255" />
+     </pattern>
+     <clipPath id="op-corte-tapa"><rect x="112" y="88" width="96" height="212" rx="12" /></clipPath>
+     <filter id="op-difu" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="9" /></filter>
+    </defs>
+
+    <ellipse cx="160" cy="542" rx="160" ry="24" style="fill:var(--laca)" opacity=".3" filter="url(#op-difu)" />
+    <ellipse cx="160" cy="536" rx="122" ry="10" fill="rgb(50 25 15/.38)" filter="url(#op-difu)" />
+
+    <g class="op-varilla">
+     <rect x="152" y="250" width="16" height="214" rx="5" fill="#2b2523" />
+     <path d="M147 458h26c2 18-1 32-13 48-12-16-15-30-13-48z" style="fill:color-mix(in srgb,var(--laca) 70%,#000)" />
+    </g>
+
+    <g class="op-cuerpo">
+     <rect x="124" y="262" width="72" height="42" rx="6" fill="rgb(255 255 255/.4)" stroke="rgb(70 50 40/.3)" stroke-width="2" />
+     <path d="M128 274h64M128 285h64" stroke="#fff" stroke-opacity=".6" stroke-width="2" />
+     <rect x="48" y="296" width="224" height="238" rx="46" fill="rgb(255 255 255/.25)" stroke="rgb(70 50 40/.3)" stroke-width="2" />
+     <rect x="62" y="312" width="196" height="196" rx="34" fill="url(#op-liq)" />
+     <rect x="62" y="312" width="196" height="196" rx="34" fill="url(#op-liq-v)" />
+     <path d="M74 516q86 14 172 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" />
+     <rect x="76" y="332" width="14" height="158" rx="7" fill="url(#op-brillo)" opacity=".75" />
+     <rect x="238" y="342" width="5" height="112" rx="2.5" fill="url(#op-brillo)" opacity=".5" />
+     <path d="M66 334q3-24 32-30" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    <g class="op-tapa">
+     <g clip-path="url(#op-corte-tapa)">
+      <rect x="112" y="88" width="96" height="212" fill="url(#op-estrias)" />
+      <rect x="112" y="88" width="96" height="212" fill="url(#op-tapa-luz)" />
+     </g>
+     <rect x="114" y="88" width="92" height="8" rx="4" fill="#fff" opacity=".3" />
+     <rect x="112" y="288" width="96" height="12" rx="3" fill="#000" opacity=".28" />
+    </g>
+
+    <path class="op-gota" d="M350 252c6 10 10 16 10 22a10 10 0 0 1-20 0c0-6 4-12 10-22z" style="fill:var(--laca)" />
+    <ellipse class="op-charco" cx="350" cy="533" rx="34" ry="6" style="fill:var(--laca)" />
+   </svg>
+  </div>
+
+  <div class="op-mar">
+   <h2 class="bq-h2">Esto es lo que hay en la vitrina</h2>
+   <p class="op-mar-txt">Toca una categoría para verla en el catálogo.</p>
+   <ul class="repisa" aria-label="Categorías de la vitrina">
+    {repisa.map((r, i) => (
+     <li style={`--i:${i}`}>
+      <a href="#catalogo" data-grupo={r.g}>
+       <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 30vw, 18vw" style={r.enfoque ? `object-position:${r.enfoque}` : undefined} /></span>
+       <span class="repisa-t">{r.t}</span>
+      </a>
+     </li>
+    ))}
+   </ul>
+   <p class="repisa-nota">Imágenes ilustrativas</p>
+  </div>
  </div>
-
- <ul class="repisa" aria-label="Lo que encuentras en la vitrina">
-  {repisa.map((r, i) => (
-   <li style={`--i:${i}`}>
-    <a href="#catalogo" data-grupo={r.g}>
-     <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 40vw, 18vw" loading={i === 2 ? 'eager' : 'lazy'} fetchpriority={i === 2 ? 'high' : undefined} style={r.enfoque ? `object-position:${r.enfoque}` : undefined} /></span>
-     <span class="repisa-t">{r.t}</span>
-    </a>
-   </li>
-  ))}
- </ul>
- <p class="repisa-nota">Imágenes ilustrativas</p>
-
- <dl class="bq-facts">
-  <div><dt>Horario</dt><dd>{horarioCorto}<span class="bq-estado" data-estado></span></dd></div>
-  <div><dt>Dónde</dt><dd>Zona D, local 6A</dd></div>
-  <div><dt>En Google</dt><dd>{tienda.google.calificacion} de 5, {tienda.google.resenas} reseñas</dd></div>
- </dl>
+ <svg class="op-gotas" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v14c-16 0-22 4-24 14-3 18 0 64-12 66-11 1-10-44-13-62-2-12-8-18-30-18H1032c-18 0-22 4-23 12-2 22 1 104-15 106-15 2-12-82-14-102-1-12-6-16-24-16H700c-14 0-18 4-19 12-2 16 1 42-10 43-10 1-9-26-11-40-1-11-6-15-20-15H330c-17 0-21 5-22 14-2 26 2 84-14 86-15 2-12-60-14-82-1-12-6-18-24-18H0z" /></svg>
 </section>

@@ -1,11 +1,9 @@
 ---
-import Fondo from './Fondo.astro';
 // A mitad de página: Gulu se presenta y recuerda todo lo que puedes preguntarle.
 import Mascota from '../Mascota.astro';
 const preguntas = ['Encontrar mi base', '¿Qué marcas tienen?', '¿Tienen diademas y moños?', '¿Aceptan tarjeta?', '¿A qué hora abren?', 'Buscar un producto'];
 ---
 <section class="bq-sec bq-gulu" aria-labelledby="gulu-t">
- <Fondo tipo="destellos" n={12} />
  <div class="bq-gulu-escena">
   <span class="aura" aria-hidden="true"></span>
   <button type="button" class="gulu-grande" aria-label="Saludar a Gulu"><Mascota /></button>

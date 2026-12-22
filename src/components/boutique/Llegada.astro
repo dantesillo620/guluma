@@ -1,11 +1,9 @@
 ---
-import Fondo from './Fondo.astro';
 // Cómo encontrar el local: el letrero plateado del local, dibujado.
 import Logo from '../Logo.astro';
 import { tienda } from '../../data/tienda';
 ---
 <section class="bq-sec bq-llegada" aria-labelledby="llegada-t">
- <Fondo tipo="destellos" n={6} />
  <div class="bq-llegada-txt">
   <h2 id="llegada-t" class="bq-h2" data-entra>Busca el letrero plateado en la zona D</h2>
   <p>Estamos dentro de {tienda.plaza.replace(', local D 6A', '')}, en el local 6A. Desde el pasillo verás la vitrina llena de color y el nombre Guluma sobre la entrada.</p>

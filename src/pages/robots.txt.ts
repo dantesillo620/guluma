@@ -1,5 +1,5 @@
-// robots.txt: mientras el sitio sea una propuesta (tienda.publicar = false), las páginas llevan «noindex».
-// Aquí se permite rastrear todo para que Google pueda leer ese «noindex» (también en /propuestas).
+// robots.txt: se permite rastrear todo. Lo que no debe salir en Google (como /propuestas, o todo el sitio si
+// tienda.publicar = false) lleva «noindex» en la página; por eso no se bloquea aquí: Google tiene que poder leerlo.
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) =>

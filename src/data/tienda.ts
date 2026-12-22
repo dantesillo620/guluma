@@ -30,8 +30,10 @@ export const tienda = {
   // Pendiente: confirmar si el teléfono tiene WhatsApp.
   whatsapp: null as string | null,
   google: { calificacion: 4.2, resenas: 20 },
-  // Cuando la dueña apruebe el sitio, cambia a true para que Google lo indexe.
-  publicar: false,
+  // true: Google puede indexar la página principal (/propuestas nunca se indexa).
+  publicar: true,
+  // Código de Google Search Console (método «Etiqueta HTML»: solo el valor de content="…"). null mientras no exista.
+  googleVerificacion: null as string | null,
 };
 
 /** «Lun a sáb 11:00–20:00 · Dom 12:00–19:00» */
