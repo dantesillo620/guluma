@@ -1,9 +1,10 @@
 ---
-// Apertura «el frasco»: un frasco de esmalte (SVG) junto al título. Al bajar, la tapa se desenrosca, el pincel sale,
-// cae una gota y la laca inunda la pantalla; sobre ese color aparece la vitrina con las categorías.
-// Sin JavaScript o con movimiento reducido todo se ve en orden, sin animación (src/scripts/boutique.ts: initFrasco).
+// Apertura «el frasco»: título, dos acciones y un frasco de esmalte (SVG). Al bajar, la tapa se desenrosca, el pincel
+// sale y cae una gota; después viene la vitrina, en claro como las demás secciones. Debajo del frasco se prueba el color.
+// Sin JavaScript o con movimiento reducido todo se ve quieto (src/scripts/boutique.ts: initFrasco).
 import { Image } from 'astro:assets';
-import { tienda, horarioCorto } from '../../data/tienda';
+import { tienda } from '../../data/tienda';
+import Pincelada from './Pincelada.astro';
 import { foto } from '../../data/fotos';
 import { lacas } from '../../data/lacas';
 const repisa: { f: string; t: string; alt: string; g: string; enfoque?: string }[] = [
@@ -20,24 +21,11 @@ const L = lacas[0];
  <div class="op-escena">
   <div class="op-txt">
    <h1 class="bq-title">Todas tus marcas de maquillaje, <span class="b">en un solo lugar</span></h1>
-   <p class="bq-lead">Cosméticos y accesorios de muchas marcas en Plaza Fiesta Arboledas, Guadalajara. {tienda.lema}.</p>
+   <p class="bq-lead">Cosméticos y accesorios de muchas marcas en Plaza Fiesta Arboledas, Guadalajara.</p>
    <div class="bq-actions">
     <a class="bq-btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
     <a class="bq-link" href="#catalogo">Ver el catálogo</a>
    </div>
-   <div class="op-colores">
-    <p id="op-colores-t">Prueba un color: <strong data-nombre>{L.nombre}</strong></p>
-    <ul aria-labelledby="op-colores-t">
-     {lacas.map((l, i) => (
-      <li><button type="button" data-id={l.id} data-laca={l.color} data-tinta={l.tinta} data-nombre={l.nombre} style={`--c:${l.color}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Esmalte ${l.nombre.toLowerCase()}`}></button></li>
-     ))}
-    </ul>
-   </div>
-   <dl class="bq-facts">
-    <div><dt>Horario</dt><dd>{horarioCorto}<span class="bq-estado" data-estado></span></dd></div>
-    <div><dt>Dónde</dt><dd>Zona D, local 6A</dd></div>
-    <div><dt>En Google</dt><dd>{tienda.google.calificacion} de 5, {tienda.google.resenas} reseñas</dd></div>
-   </dl>
   </div>
 
   <div class="op-frasco">
@@ -110,23 +98,31 @@ const L = lacas[0];
     <path class="op-gota" d="M350 252c6 10 10 16 10 22a10 10 0 0 1-20 0c0-6 4-12 10-22z" style="fill:var(--laca)" />
     <ellipse class="op-charco" cx="350" cy="533" rx="34" ry="6" style="fill:var(--laca)" />
    </svg>
-  </div>
-
-  <div class="op-mar">
-   <h2 class="bq-h2">Esto es lo que hay en la vitrina</h2>
-   <p class="op-mar-txt">Toca una categoría para verla en el catálogo.</p>
-   <ul class="repisa" aria-label="Categorías de la vitrina">
-    {repisa.map((r, i) => (
-     <li style={`--i:${i}`}>
-      <a href="#catalogo" data-grupo={r.g}>
-       <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 30vw, 18vw" style={r.enfoque ? `object-position:${r.enfoque}` : undefined} /></span>
-       <span class="repisa-t">{r.t}</span>
-      </a>
-     </li>
-    ))}
-   </ul>
-   <p class="repisa-nota">Imágenes ilustrativas</p>
+   <div class="op-colores">
+    <p id="op-colores-t">Prueba un color: <strong data-nombre>{L.nombre}</strong></p>
+    <ul aria-labelledby="op-colores-t">
+     {lacas.map((l, i) => (
+      <li><button type="button" data-id={l.id} data-laca={l.color} data-tinta={l.tinta} data-nombre={l.nombre} style={`--c:${l.color}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Esmalte ${l.nombre.toLowerCase()}`}></button></li>
+     ))}
+    </ul>
+   </div>
   </div>
  </div>
- <svg class="op-gotas" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v14c-16 0-22 4-24 14-3 18 0 64-12 66-11 1-10-44-13-62-2-12-8-18-30-18H1032c-18 0-22 4-23 12-2 22 1 104-15 106-15 2-12-82-14-102-1-12-6-16-24-16H700c-14 0-18 4-19 12-2 16 1 42-10 43-10 1-9-26-11-40-1-11-6-15-20-15H330c-17 0-21 5-22 14-2 26 2 84-14 86-15 2-12-60-14-82-1-12-6-18-24-18H0z" /></svg>
+</section>
+
+<section class="bq-sec op-vitrina" aria-labelledby="vitrina-t">
+ <Pincelada forma={3} class="p-arriba p-izq" />
+ <h2 class="bq-h2" id="vitrina-t">Esto es lo que hay en la vitrina</h2>
+ <p class="op-vit-txt">Toca una categoría para verla en el catálogo.</p>
+ <ul class="repisa" aria-label="Categorías de la vitrina">
+  {repisa.map((r, i) => (
+   <li style={`--i:${i}`}>
+    <a href="#catalogo" data-grupo={r.g}>
+     <span class="repisa-arco"><Image src={foto(r.f)} alt={r.alt} widths={[240, 360, 520]} sizes="(max-width: 860px) 30vw, 18vw" style={r.enfoque ? `object-position:${r.enfoque}` : undefined} /></span>
+     <span class="repisa-t">{r.t}</span>
+    </a>
+   </li>
+  ))}
+ </ul>
+ <p class="repisa-nota">Imágenes ilustrativas</p>
 </section>

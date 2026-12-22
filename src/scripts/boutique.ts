@@ -188,57 +188,39 @@ function initColores() {
 }
 
 /**
- * Apertura: la escena se fija mientras bajas. La tapa se desenrosca (las estrías corren), sube con el pincel,
- * se hace a un lado, cae una gota y la laca cubre la pantalla desde donde cayó; encima aparece la vitrina.
- * Los puntos (350, 252) y (350, 533) están en unidades del SVG de Apertura.astro.
+ * Apertura: la escena se fija un momento mientras bajas. La tapa se desenrosca (las estrías corren), sube con el
+ * pincel, se hace a un lado y cae una gota. Los puntos (350, 252) y (350, 533) están en unidades del SVG de Apertura.astro.
  */
 function initFrasco() {
-  const sec = document.querySelector<HTMLElement>('.bq-open');
-  const svg = sec?.querySelector<SVGSVGElement>('.op-svg');
-  if (!sec || !svg) return;
-  const escena = sec.querySelector<HTMLElement>('.op-escena')!;
-  const mar = sec.querySelector<HTMLElement>('.op-mar')!;
-  sec.classList.add('vivo');
-  const apl = sec.querySelectorAll('.op-varilla, .op-tapa');
-  // Dónde cae la gota, en coordenadas de la escena, y el radio que cubre toda la escena desde ahí.
-  const caida = () => {
-    const ctm = svg.getScreenCTM();
-    const r = escena.getBoundingClientRect();
-    if (!ctm) return { x: r.width * 0.75, y: r.height * 0.9, R: Math.hypot(r.width, r.height) };
-    const x = ctm.a * 350 + ctm.c * 533 + ctm.e - r.left;
-    const y = ctm.b * 350 + ctm.d * 533 + ctm.f - r.top;
-    return { x, y, R: Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 20 };
-  };
+  const escena = document.querySelector<HTMLElement>('.op-escena');
+  if (!escena) return;
+  const apl = escena.querySelectorAll('.op-varilla, .op-tapa');
 
-  // La entrada: el título y el frasco aparecen.
+  // La entrada: el texto y el frasco aparecen.
   gsap.timeline({ defaults: { ease: 'power3.out' } })
     .from('.bq-title', { y: 40, opacity: 0, duration: 1.1 })
-    .from('.op-txt > :not(.bq-title)', { y: 18, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.25)
-    .from('.op-svg', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.15);
+    .from('.op-txt > :not(.bq-title)', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.25)
+    .from('.op-svg', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.15)
+    .from('.op-colores', { opacity: 0, duration: 0.8 }, 0.9);
 
   // Con escala 0 y svgOrigin GSAP descoloca el elemento: se parte de 0.01 con el origen relativo a la figura.
   gsap.set('.op-gota', { opacity: 0, scale: 0.01, transformOrigin: '50% 0%' });
   gsap.set('.op-charco', { opacity: 1, scale: 0.01, transformOrigin: '50% 50%' });
-  const tl = gsap.timeline({
+  gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: escena, start: 'top top', end: '+=210%', pin: true, scrub: 0.6, invalidateOnRefresh: true },
-  });
-  tl.to('#op-estrias', { attr: { x: -132 }, duration: 1.3, ease: 'power1.inOut' }, 0)
-    .to(apl, { y: -16, duration: 1.3, ease: 'power1.inOut' }, 0)
-    .to(apl, { y: -270, duration: 1.3, ease: 'power2.inOut' }, 1.3)
-    .to(apl, { x: 190, y: -253, duration: 1, ease: 'power2.inOut' }, 2.6)
-    .to('.op-txt', { opacity: 0.35, duration: 1 }, 2.6)
-    .to('.op-gota', { opacity: 1, scale: 1, duration: 0.5, ease: 'power1.out' }, 3.5)
-    .to('.op-gota', { y: 255, duration: 0.6, ease: 'power2.in' }, 4)
-    .set('.op-gota', { opacity: 0 }, 4.6)
-    .to('.op-charco', { scale: 1, duration: 0.3, ease: 'power2.out' }, 4.6)
-    .fromTo(mar,
-      { clipPath: () => { const c = caida(); return `circle(0px at ${c.x}px ${c.y}px)`; } },
-      { clipPath: () => { const c = caida(); return `circle(${c.R}px at ${c.x}px ${c.y}px)`; }, duration: 1.5, ease: 'power2.in' }, 4.7)
-    .from(mar.querySelectorAll('.bq-h2, .op-mar-txt, .repisa li, .repisa-nota'), { y: 40, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 5.7);
+    scrollTrigger: { trigger: escena, start: 'top top', end: '+=120%', pin: true, scrub: 0.6 },
+  })
+    .to('#op-estrias', { attr: { x: -132 }, duration: 1.2, ease: 'power1.inOut' }, 0)
+    .to(apl, { y: -16, duration: 1.2, ease: 'power1.inOut' }, 0)
+    .to(apl, { y: -250, duration: 1.2, ease: 'power2.inOut' }, 1.2)
+    .to(apl, { x: 190, y: -253, duration: 1, ease: 'power2.inOut' }, 2.4)
+    .to('.op-gota', { opacity: 1, scale: 1, duration: 0.4, ease: 'power1.out' }, 3.3)
+    .to('.op-gota', { y: 255, duration: 0.6, ease: 'power2.in' }, 3.7)
+    .set('.op-gota', { opacity: 0 }, 4.3)
+    .to('.op-charco', { scale: 1, duration: 0.4, ease: 'power2.out' }, 4.3);
 
-  // Debajo, la laca escurre hacia el catálogo.
-  gsap.fromTo('.op-gotas', { scaleY: 0.2 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.op-gotas', start: 'top bottom', end: 'top 25%', scrub: true } });
+  // Vitrina: los arcos suben uno tras otro.
+  gsap.from('.op-vitrina .repisa li', { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.op-vitrina .repisa', start: 'top 85%', once: true } });
 }
 
 /** Repisa de la apertura: cada arco lleva al catálogo con su grupo filtrado. */
@@ -465,6 +447,6 @@ function initMovimiento() {
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; document.querySelector('.bq-open')?.classList.remove('vivo'); };
+    return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
   });
 }
