@@ -1,0 +1,28 @@
+---
+// Lo que vende la tienda, en un mosaico a sangre: cada bloque de color lleva al catálogo con su filtro puesto
+// (data-filtro, src/scripts/catalogo.ts).
+import { Image } from 'astro:assets';
+import { recorte, fotoPortada } from '../../data/recortes';
+import { foto } from '../../data/fotos';
+const bloques = [
+ { area: 'maq', nombre: 'Maquillaje', texto: 'Labiales, bases, rubores, sombras, pestañas y brochas', filtro: 'Maquillaje', fondo: 'rosa', img: recorte('labiales'), sizes: '(max-width: 860px) 100vw, 50vw' },
+ { area: 'una', nombre: 'Uñas', texto: 'Cientos de tonos de esmalte', filtro: 'Uñas', fondo: 'cielo', img: recorte('esmaltes-trio'), sizes: '(max-width: 860px) 50vw, 25vw' },
+ { area: 'bis', nombre: 'Bisutería', texto: 'Aretes, collares, pulseras y anillos', filtro: 'Accesorios', fondo: 'noche', img: recorte('aretes-azules'), sizes: '(max-width: 860px) 30vw, 14vw' },
+ { area: 'len', nombre: 'Lentes de sol', texto: 'Modelos de temporada', filtro: 'Accesorios', fondo: 'foto', img: fotoPortada('lentes-mujer'), sizes: '(max-width: 860px) 100vw, 40vw' },
+ { area: 'cab', nombre: 'Cabello', texto: 'Donas, ligas, diademas y moños', filtro: 'Accesorios', fondo: 'amarillo', img: recorte('dona'), sizes: '(max-width: 860px) 50vw, 25vw' },
+ { area: 'car', nombre: 'Carteras', texto: 'Bolsas y cosmetiqueras', filtro: 'Accesorios', fondo: 'foto', img: foto('vit-carteras.jpg'), sizes: '(max-width: 860px) 100vw, 40vw' },
+];
+---
+<section class="bq-cats" aria-labelledby="cats-t">
+ <h2 id="cats-t" class="bq-h2">Maquillaje, uñas y todo lo que completa tu look</h2>
+ <ul class="cats">
+  {bloques.map((b) => (
+   <li class={`cat a-${b.area} f-${b.fondo}`}>
+    <a href="#catalogo" data-filtro={b.filtro}>
+     <Image src={b.img} alt="" widths={[320, 560, 900, 1300]} sizes={b.sizes} />
+     <span class="cat-txt"><strong>{b.nombre}</strong><span>{b.texto}</span></span>
+    </a>
+   </li>
+  ))}
+ </ul>
+</section>

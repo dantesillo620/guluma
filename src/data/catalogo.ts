@@ -16,29 +16,45 @@ export const categorias: { icono: Icono; nombre: string; texto: string; pregunta
 export type Grupo = 'Maquillaje' | 'Uñas' | 'Accesorios';
 export const grupos: Grupo[] = ['Maquillaje', 'Uñas', 'Accesorios'];
 
-export const productos: { nombre: string; grupo: Grupo; foto: string; enfoque?: string }[] = [
-  { nombre: 'Base en barra', grupo: 'Maquillaje', foto: 'base-barra.webp' },
+/** Color de fondo de la ficha (boutique.css: .f-turquesa, .f-rosa…). */
+export type Fondo = 'turquesa' | 'rosa' | 'amarillo' | 'cielo' | 'noche' | 'coral';
+export interface Producto {
+  nombre: string;
+  grupo: Grupo;
+  /** Foto completa (src/assets/catalogo). */
+  foto: string;
+  enfoque?: string;
+  /** Producto recortado (src/assets/recortes): si existe, la ficha lo muestra sobre el color de `fondo`. */
+  recorte?: string;
+  fondo?: Fondo;
+  /** El recorte llega hasta el borde de la ficha: abajo, esquina inferior derecha, derecha o izquierda. */
+  borde?: 'abajo' | 'esquina' | 'derecha' | 'izquierda';
+}
+
+export const productos: Producto[] = [
+  { nombre: 'Labiales', grupo: 'Maquillaje', foto: 'labiales.webp', recorte: 'labiales', fondo: 'rosa' },
+  { nombre: 'Esmaltes de colores', grupo: 'Uñas', foto: 'esmaltes-colores.webp', recorte: 'esmaltes-trio', fondo: 'cielo' },
+  { nombre: 'Donas para el cabello', grupo: 'Accesorios', foto: 'donas.webp', recorte: 'dona', fondo: 'amarillo' },
+  { nombre: 'Brochas para rostro', grupo: 'Maquillaje', foto: 'brochas-madera.webp', recorte: 'brochas', fondo: 'turquesa', borde: 'abajo' },
+  { nombre: 'Lentes de sol de colores', grupo: 'Accesorios', foto: 'vit-lentes.jpg', recorte: 'lentes', fondo: 'coral' },
+  { nombre: 'Base en barra', grupo: 'Maquillaje', foto: 'base-barra.webp', recorte: 'base-barra', fondo: 'noche', borde: 'esquina' },
+  { nombre: 'Aretes colgantes', grupo: 'Accesorios', foto: 'vit-bisuteria.jpg', recorte: 'aretes-azules', fondo: 'rosa' },
+  { nombre: 'Esmaltes con glitter', grupo: 'Uñas', foto: 'esmaltes-glitter.webp', recorte: 'esmaltes-glitter', fondo: 'amarillo' },
   { nombre: 'Paleta de sombras nude', grupo: 'Maquillaje', foto: 'sombras-nude.webp' },
-  { nombre: 'Esmaltes en tonos clásicos', grupo: 'Uñas', foto: 'esmaltes-tonos.webp' },
-  { nombre: 'Lentes de sol de colores', grupo: 'Accesorios', foto: 'vit-lentes.jpg' },
+  { nombre: 'Esmalte coral', grupo: 'Uñas', foto: 'esmalte-coral.webp', recorte: 'esmalte-coral', fondo: 'turquesa' },
+  { nombre: 'Bolsa de mano', grupo: 'Accesorios', foto: 'bolsa.jpg', recorte: 'bolsa', fondo: 'cielo' },
+  { nombre: 'Polvo suelto', grupo: 'Maquillaje', foto: 'polvo-suelto.webp', recorte: 'polvo-suelto', fondo: 'rosa' },
   { nombre: 'Rubor compacto', grupo: 'Maquillaje', foto: 'rubor.jpg', enfoque: '60% 60%' },
-  { nombre: 'Aretes colgantes', grupo: 'Accesorios', foto: 'vit-bisuteria.jpg' },
-  { nombre: 'Brochas para rostro', grupo: 'Maquillaje', foto: 'brochas-vaso.jpg' },
-  { nombre: 'Esmaltes con glitter', grupo: 'Uñas', foto: 'esmaltes-glitter.webp' },
-  { nombre: 'Polvo suelto', grupo: 'Maquillaje', foto: 'polvo-suelto.webp' },
-  { nombre: 'Polvo compacto', grupo: 'Maquillaje', foto: 'polvo-compacto.jpg' },
-  { nombre: 'Paleta de rubores', grupo: 'Maquillaje', foto: 'rubores-paleta.webp' },
-  { nombre: 'Paleta de sombras cálidas', grupo: 'Maquillaje', foto: 'sombras-calidas.webp' },
+  { nombre: 'Pinzas y broches para cabello', grupo: 'Accesorios', foto: 'vit-cabello.jpg', recorte: 'broches', fondo: 'turquesa' },
   { nombre: 'Paleta de sombras de colores', grupo: 'Maquillaje', foto: 'sombras-colores.webp' },
-  { nombre: 'Labiales', grupo: 'Maquillaje', foto: 'lentes-labial-esmalte.webp', enfoque: '72% 50%' },
-  { nombre: 'Brocha ovalada para base', grupo: 'Maquillaje', foto: 'brocha-ovalada.jpg', enfoque: '70% 50%' },
-  { nombre: 'Esmaltes de colores', grupo: 'Uñas', foto: 'esmaltes-colores.webp' },
+  { nombre: 'Cosmetiqueras', grupo: 'Accesorios', foto: 'cosmetiquera.webp', recorte: 'cosmetiquera', fondo: 'amarillo', borde: 'izquierda' },
+  { nombre: 'Paleta de rubores', grupo: 'Maquillaje', foto: 'rubores-paleta.webp' },
+  { nombre: 'Aretes de piedra', grupo: 'Accesorios', foto: 'aretes-perla.jpg', recorte: 'aretes-negros', fondo: 'coral' },
+  { nombre: 'Paleta de sombras cálidas', grupo: 'Maquillaje', foto: 'sombras-calidas.webp' },
+  { nombre: 'Esmaltes en tonos clásicos', grupo: 'Uñas', foto: 'esmaltes-tonos.webp', recorte: 'esmaltes-clasicos', fondo: 'rosa' },
+  { nombre: 'Brocha para polvo', grupo: 'Maquillaje', foto: 'brocha-ovalada.jpg', enfoque: '70% 50%', recorte: 'brocha', fondo: 'coral', borde: 'derecha' },
+  { nombre: 'Polvo compacto', grupo: 'Maquillaje', foto: 'polvo-compacto.jpg' },
   { nombre: 'Lentes de sol transparentes', grupo: 'Accesorios', foto: 'lentes-blancos.jpg' },
-  { nombre: 'Aretes de aro', grupo: 'Accesorios', foto: 'aretes-dulce.jpg' },
-  { nombre: 'Aretes de piedra', grupo: 'Accesorios', foto: 'aretes-perla.jpg' },
-  { nombre: 'Collar de cuentas', grupo: 'Accesorios', foto: 'collar.jpg' },
-  { nombre: 'Pinzas y broches para cabello', grupo: 'Accesorios', foto: 'vit-cabello.jpg' },
-  { nombre: 'Bolsa de mano', grupo: 'Accesorios', foto: 'bolsa.jpg' },
   { nombre: 'Bolsas de colores', grupo: 'Accesorios', foto: 'vit-carteras.jpg' },
 ];
 

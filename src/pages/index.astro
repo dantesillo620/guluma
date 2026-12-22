@@ -4,7 +4,7 @@ import Boutique from '../layouts/Boutique.astro';
 import Encabezado from '../components/boutique/Encabezado.astro';
 import Apertura from '../components/boutique/Apertura.astro';
 import Catalogo from '../components/boutique/Catalogo.astro';
-import Mas from '../components/boutique/Mas.astro';
+import Categorias from '../components/boutique/Categorias.astro';
 import Tono from '../components/boutique/Tono.astro';
 import Historia from '../components/boutique/Historia.astro';
 import Llegada from '../components/boutique/Llegada.astro';
@@ -12,7 +12,6 @@ import Visita from '../components/boutique/Visita.astro';
 import Lista from '../components/boutique/Lista.astro';
 import Pie from '../components/boutique/Pie.astro';
 import Marcas from '../components/boutique/Marcas.astro';
-import Cinta from '../components/boutique/Cinta.astro';
 import Gulu from '../components/boutique/Gulu.astro';
 import Asoma from '../components/boutique/Asoma.astro';
 import Chatbot from '../components/Chatbot.astro';
@@ -73,13 +72,12 @@ const faq = {
  <Encabezado />
  <main id="contenido">
   <Apertura />
+  <Categorias />
   <Catalogo />
-  <Marcas />
-  <Cinta />
-  <Mas />
-  <Gulu />
-  <Tono />
   <Historia />
+  <Tono />
+  <Marcas />
+  <Gulu />
   <Llegada />
   <Visita />
  </main>

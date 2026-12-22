@@ -7,7 +7,6 @@ import { initEstado } from './estado';
 import { initForm } from './form';
 import { initCatalogo } from './catalogo';
 import { initLista } from './lista';
-import { initPincel } from './pincel';
 import { app } from './util';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,14 +14,12 @@ gsap.registerPlugin(ScrollTrigger);
 const fino = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
 initBot();
 initForm();
 initCatalogo();
 initLista();
 initCabecera();
 initTono();
-initMas();
 initEstado();
 initAsesoria();
 initMarcas();
@@ -32,7 +29,7 @@ initAsoma();
 initMovimiento();
 ocultarAviso();
 
-/** El aviso del chat se retira solo (a los 9 s o al empezar a bajar) para no tapar el frasco ni el contenido. */
+/** El aviso del chat se retira solo (a los 9 s o al empezar a bajar) para no tapar la portada ni el contenido. */
 function ocultarAviso() {
   const t = document.getElementById('teaser');
   if (!t) return;
@@ -78,7 +75,7 @@ function initAsesoria() {
   const inicial = () => mover(tabs.find((t) => t.getAttribute('aria-selected') === 'true')!);
   inicial();
   document.fonts.ready.then(inicial);
-  addEventListener('resize', inicial);
+  new ResizeObserver(inicial).observe(lista);
 
   const grupo = (h: string, fn: (b: HTMLButtonElement) => void) => {
     const g = document.querySelector<HTMLElement>(`[data-herramienta="${h}"]`);
@@ -135,12 +132,11 @@ function initAsesoria() {
   });
 }
 
-/** Marcas: pestañas por categoría (con flechas del teclado); la foto cambia con la categoría. */
+/** Marcas: pestañas por categoría (con flechas del teclado). */
 function initMarcas() {
   const lista = document.querySelector<HTMLElement>('.bq-marcas-cats');
   if (!lista) return;
   const tabs = [...lista.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-  const fotos = document.querySelectorAll<HTMLElement>('.bq-marcas-foto img');
   const elegir = (i: number, foco = false) => {
     tabs.forEach((t, j) => {
       const on = j === i;
@@ -148,16 +144,14 @@ function initMarcas() {
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
     });
-    fotos.forEach((f) => f.classList.toggle('on', f.dataset.i === String(i)));
     if (foco) tabs[i].focus();
     tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    if (!quieto()) gsap.fromTo(`#mp-${i} .logos li`, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out', clearProps: 'opacity,transform' });
+    if (!quieto()) gsap.fromTo(`#mp-${i} .logos li`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out', clearProps: 'opacity,transform' });
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => elegir(i));
     t.addEventListener('keydown', (e) => {
-      const vert = innerWidth > 1100;
-      const n = e.key === (vert ? 'ArrowDown' : 'ArrowRight') ? i + 1 : e.key === (vert ? 'ArrowUp' : 'ArrowLeft') ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
       if (n === null) return;
       e.preventDefault();
       elegir((n + tabs.length) % tabs.length, true);
@@ -165,9 +159,9 @@ function initMarcas() {
   });
 }
 
-/** Colores de esmalte: el elegido pinta el frasco, la laca, a Gulu y las pinceladas, y se recuerda en esta visita y las siguientes. */
+/** Tonos de labial: el elegido pinta el labial de la foto y los detalles de color, y se recuerda para la próxima visita. */
 function initColores() {
-  const caja = document.querySelector<HTMLElement>('.op-colores');
+  const caja = document.querySelector<HTMLElement>('.op-tonos');
   if (!caja) return;
   const nombre = caja.querySelector<HTMLElement>('[data-nombre]')!;
   const botones = [...caja.querySelectorAll<HTMLButtonElement>('button[data-laca]')];
@@ -178,14 +172,15 @@ function initColores() {
     st.setProperty('--laca-tinta', b.dataset.tinta!);
     nombre.textContent = b.dataset.nombre!;
   };
+  // Al pasar de la foto horizontal a la vertical (girar el teléfono), el color espera a que cargue la nueva foto.
+  const foto = document.querySelector<HTMLImageElement>('.op-foto img');
+  matchMedia('(max-width: 760px)').addEventListener('change', () => foto?.closest('.op-foto')?.classList.remove('lista'));
   let guardado: { id?: string } | null = null;
   try { guardado = JSON.parse(localStorage.getItem('guluma-laca') ?? 'null'); } catch { /* sin almacenamiento */ }
   poner(botones.find((b) => b.dataset.id === guardado?.id) ?? botones[0]);
   botones.forEach((b) => b.addEventListener('click', () => {
     poner(b);
     try { localStorage.setItem('guluma-laca', JSON.stringify({ id: b.dataset.id, color: b.dataset.laca, tinta: b.dataset.tinta })); } catch { /* sin almacenamiento */ }
-    // El vidrio se mece un poco, como al dejarlo en la mesa.
-    if (!quieto()) gsap.fromTo('.op-cuerpo', { rotation: -5 }, { rotation: 0, duration: 1.2, ease: 'elastic.out(1, 0.35)', transformOrigin: '50% 100%', overwrite: 'auto' });
   }));
 }
 
@@ -222,21 +217,21 @@ function initGulu() {
   }, { passive: true });
 }
 
-/** Pasada la mitad de la página, Gulu se asoma una vez para recordar que puedes preguntarle. */
+/** Después del catálogo, Gulu se asoma una vez para recordar que puedes preguntarle. */
 function initAsoma() {
   const a = document.getElementById('asoma');
   const panel = document.getElementById('panel');
   if (!a || !panel || sessionStorage.getItem('gulu-asomo')) return;
-  const ancla = document.querySelector('.bq-gulu') ?? document.getElementById('tono');
+  const ancla = document.querySelector('.bq-hist');
   if (!ancla) return;
   const cerrar = () => {
     sessionStorage.setItem('gulu-asomo', '1');
     if (quieto()) { a.hidden = true; return; }
     gsap.to(a, { y: 30, opacity: 0, duration: 0.25, ease: 'power2.in', onComplete: () => { a.hidden = true; } });
   };
-  // Aparece cuando la sección de Gulu ya quedó atrás, si el chat sigue cerrado.
+  // Aparece después del catálogo, si el chat sigue cerrado, y se quita antes de la asesoría para no taparla.
   const st = ScrollTrigger.create({
-    trigger: ancla, start: 'bottom 40%', once: true,
+    trigger: ancla, start: 'center 60%', once: true,
     onEnter: () => {
       if (!panel.hidden || sessionStorage.getItem('gulu-asomo')) return;
       document.getElementById('teaser')!.hidden = true;
@@ -246,25 +241,39 @@ function initAsoma() {
         gsap.fromTo(a.querySelector('.asoma-txt'), { opacity: 0, scale: 0.92, x: -10 }, { opacity: 1, scale: 1, x: 0, duration: 0.4, delay: 0.35, ease: 'power3.out', transformOrigin: '0% 100%' });
       }
       gulu('saluda', '#asoma .gulu');
-      setTimeout(() => { if (!a.hidden) cerrar(); }, 14000);
+      setTimeout(() => { if (!a.hidden) cerrar(); }, 8000);
     },
   });
+  ScrollTrigger.create({ trigger: '#tono', start: 'top 55%', onEnter: () => { st.kill(); if (!a.hidden) cerrar(); } });
   document.getElementById('asoma-abrir')?.addEventListener('click', () => { cerrar(); openBot(); });
   a.querySelector('.asoma-x')?.addEventListener('click', cerrar);
   document.getElementById('botBtn')?.addEventListener('click', () => { if (a.hidden) st.kill(); else cerrar(); });
 }
 
-/** Fondo al bajar; se esconde al bajar y vuelve al subir. */
+/** Fondo al bajar; se esconde al bajar y vuelve al subir. En pantallas angostas, «Menú» abre las secciones. */
 function initCabecera() {
   const head = document.getElementById('cabecera');
   if (!head) return;
+  const boton = head.querySelector<HTMLButtonElement>('.bq-menu-btn');
+  const menu = (abierto: boolean) => {
+    head.classList.toggle('abierto', abierto);
+    boton?.setAttribute('aria-expanded', String(abierto));
+    if (boton) boton.textContent = abierto ? 'Cerrar' : 'Menú';
+  };
+  const abierto = () => head.classList.contains('abierto');
+  boton?.addEventListener('click', () => menu(!abierto()));
+  head.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto()) { menu(false); boton?.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (abierto() && !head.contains(e.target as Node)) menu(false); });
   let last = scrollY;
-  addEventListener('scroll', () => {
+  const alBajar = () => {
     const y = scrollY;
     head.classList.toggle('solid', y > 30);
-    head.classList.toggle('hide', y > last && y > 500 && !head.contains(document.activeElement));
+    head.classList.toggle('hide', y > last && y > 500 && !abierto() && !head.contains(document.activeElement));
     last = y;
-  }, { passive: true });
+  };
+  addEventListener('scroll', alBajar, { passive: true });
+  alBajar();
 }
 
 /** Encuentra tu tono: el subtono elegido muestra sus tonos. */
@@ -283,26 +292,9 @@ function initTono() {
       if (on) vis.push(li);
     });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.fromTo(vis, { y: 16, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', stagger: 0.06, clearProps: 'transform,opacity' });
+      gsap.fromTo(vis, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.7, ease: 'power3.inOut', stagger: 0.06, clearProps: 'clipPath' });
     }
   });
-}
-
-/** Lista de categorías: la foto de la derecha sigue a la fila activa. */
-function initMas() {
-  const lista = document.querySelector('.bq-mas-lista');
-  const fotos = document.querySelectorAll<HTMLElement>('.bq-mas-foto img');
-  if (!lista) return;
-  const botones = lista.querySelectorAll<HTMLButtonElement>('button');
-  const activar = (i: string) => {
-    fotos.forEach((f) => f.classList.toggle('on', f.dataset.i === i));
-    botones.forEach((b) => b.classList.toggle('on', b.dataset.i === i));
-  };
-  botones.forEach((b) => {
-    b.addEventListener('pointerenter', () => activar(b.dataset.i!));
-    b.addEventListener('focus', () => activar(b.dataset.i!));
-  });
-  activar('0');
 }
 
 function initMovimiento() {
@@ -316,91 +308,41 @@ function initMovimiento() {
     gsap.ticker.lagSmoothing(0);
     const E = 'power3.out';
 
-    // Apertura: el texto y el frasco aparecen; luego el frasco se abre solo y el pincel queda en tu mano (pincel.ts).
+    // Portada: la foto se asienta y el texto y los tonos aparecen. Al bajar, la foto se queda un poco atrás.
     gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.bq-title', { y: 40, opacity: 0, duration: 1.1 })
-      .from('.op-txt > :not(.bq-title)', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.25)
-      .from('.op-svg', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.15)
-      .from('.op-colores', { opacity: 0, duration: 0.8 }, 0.9);
-    const finPincel = initPincel();
+      .from('.op-foto', { scale: 1.08, duration: 1.8, ease: 'expo.out', clearProps: 'scale' })
+      .from('.op-txt > *', { y: 28, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity' }, 0.1)
+      .from('.op-tonos p', { opacity: 0, duration: 0.6 }, 0.6)
+      .from('.op-tonos li', { clipPath: 'inset(0 100% 0 0)', duration: 0.7, stagger: 0.09, ease: 'power2.inOut', clearProps: 'clipPath' }, 0.6);
+    gsap.to('.op-foto', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.bq-open', start: 'top top', end: 'bottom top', scrub: true } });
 
-    // Pinceladas de esmalte: se pintan al entrar su sección; el brillo aparece al final.
-    gsap.utils.toArray<HTMLElement>('.bq-pincel').forEach((p) => {
-      const trazos = p.querySelectorAll('.sombra, .cuerpo');
-      gsap.timeline({ scrollTrigger: { trigger: p.parentElement, start: p.classList.contains('p-abajo') ? 'bottom 115%' : 'top 85%', end: p.classList.contains('p-abajo') ? 'bottom 70%' : 'top 35%', scrub: 0.8 } })
-        .fromTo(trazos, { strokeDasharray: '1 1', strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: (i) => (i === 0 ? 0.22 : 1), duration: 1, ease: 'power1.inOut' })
-        .from(p.querySelector('.brillo'), { opacity: 0, duration: 0.3 }, 0.8);
+    // Mosaico: cada producto entra a su bloque.
+    gsap.utils.toArray<HTMLElement>('.cat:not(.f-foto) img').forEach((img) => {
+      gsap.from(img, { yPercent: 14, opacity: 0, duration: 1, ease: E, clearProps: 'transform,translate,rotate,scale,opacity', scrollTrigger: { trigger: img.closest('.cat'), start: 'top 82%', once: true } });
     });
 
-    // Títulos de sección: aparecen suavemente.
-    gsap.utils.toArray<HTMLElement>('.bq-h2:not([data-entra]), .bq-big').forEach((h) => {
-      gsap.from(h, { y: 32, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    // Títulos de sección.
+    gsap.utils.toArray<HTMLElement>('.bq-h2, .bq-big').forEach((h) => {
+      gsap.from(h, { y: 24, opacity: 0, duration: 0.6, ease: E, clearProps: 'transform,opacity', scrollTrigger: { trigger: h, start: 'top bottom', once: true } });
     });
 
-
-    // Letrero: el título entra desde un lado y el letrero se enciende.
-    gsap.from('.bq-llegada [data-entra]', { x: -60, opacity: 0, duration: 1.1, ease: E, scrollTrigger: { trigger: '.bq-llegada', start: 'top 75%', once: true } });
-    gsap.from('.letrero', { opacity: 0.25, filter: 'drop-shadow(0 0 0 rgb(255 255 255/0)) drop-shadow(0 0 0 rgb(60 50 40/0))', duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: '.fachada', start: 'top 80%', once: true } });
-
-    // Reseñas y bloques: suben en cascada.
-    const cascada = gsap.utils.toArray<HTMLElement>('.bq-quote, .bq-hist-txt, .bq-visita dl div, .bq-mas-lista li');
-    gsap.set(cascada, { y: 24, opacity: 0 });
-    ScrollTrigger.batch(cascada, {
-      start: 'top 92%', once: true,
-      onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.8, ease: E, stagger: 0.08, clearProps: 'transform,opacity' }),
-    });
-
-    // Barra de lectura bajo la cabecera.
-    gsap.to('.bq-progreso', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-
-    // Cinta de productos: avanza sola y acelera con la velocidad del scroll.
-    const pista = document.querySelector<HTMLElement>('.bq-cinta .pista');
-    if (pista) {
-      const loop = gsap.to(pista, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-      let vel = 1;
-      ScrollTrigger.create({ trigger: '.bq-cinta', start: 'top bottom', end: 'bottom top', onUpdate: (st) => { vel = 1 + Math.min(6, Math.abs(st.getVelocity()) / 300); loop.timeScale(st.direction < 0 ? -vel : vel); } });
-      gsap.ticker.add(() => { const t = loop.timeScale(); if (Math.abs(t) > 1.02) loop.timeScale(t * 0.94); else loop.timeScale(Math.sign(t) || 1); });
-    }
-
-    // 15 años: el número cuenta y las palabras se encienden al ritmo del scroll.
+    // 15 años: el número cuenta.
     const num = document.querySelector<HTMLElement>('[data-cuenta]');
     if (num) {
-      const o = { v: 0 }, fin = Number(num.dataset.cuenta);
-      gsap.to(o, { v: fin, duration: 1.6, ease: 'power2.out', onUpdate: () => { num.textContent = String(Math.round(o.v)); }, scrollTrigger: { trigger: num, start: 'top 85%', once: true } });
+      const o = { v: 0 };
+      gsap.to(o, { v: Number(num.dataset.cuenta), duration: 1.4, ease: 'power2.out', onUpdate: () => { num.textContent = String(Math.round(o.v)); }, scrollTrigger: { trigger: num, start: 'top 85%', once: true } });
     }
-    gsap.fromTo('.bq-big .w:not(.cuenta)', { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.bq-hist', start: 'top 75%', end: 'top 20%', scrub: true } });
+    gsap.fromTo('.hist-foto img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.bq-hist', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-    // Gulu entra con un brinco y su aura respira.
+    // Vitrina: los productos se acomodan en el estante y se encienden las luces.
+    gsap.from('.estante img', { yPercent: 30, opacity: 0, duration: 0.9, stagger: 0.09, ease: E, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.vitrina', start: 'top 80%', once: true } });
+    gsap.from('.luces i', { opacity: 0.1, duration: 0.5, stagger: 0.1, clearProps: 'opacity', scrollTrigger: { trigger: '.vitrina', start: 'top 80%', once: true } });
+
+    // Gulu entra con un brinco y saluda.
     gsap.from('.gulu-grande', { y: 120, rotate: -10, opacity: 0, duration: 1.1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.bq-gulu', start: 'top 70%', once: true }, onComplete: () => gulu('saluda', '.gulu-grande .gulu') });
-    gsap.from('.burbuja', { scale: 0.6, opacity: 0, duration: 0.5, delay: 0.5, ease: 'back.out(2)', transformOrigin: '0% 100%', scrollTrigger: { trigger: '.bq-gulu', start: 'top 70%', once: true } });
-    gsap.to('.bq-gulu .aura', { scale: 1.08, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.from('.bq-gulu-preg button', { y: 18, opacity: 0, duration: 0.6, ease: E, stagger: 0.06, scrollTrigger: { trigger: '.bq-gulu-preg', start: 'top 90%', once: true } });
-
-    // Fotos del catálogo: se revelan desde abajo.
-    ScrollTrigger.batch('.prod .ph', {
-      start: 'top 92%', once: true,
-      onEnter: (b) => gsap.fromTo(b, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'power3.inOut', stagger: 0.08, clearProps: 'clipPath' }),
-    });
-
-    if (fino()) {
-      // Catálogo: la foto se inclina hacia el cursor.
-      document.querySelectorAll<HTMLElement>('.prod .ph').forEach((ph) => {
-        const rx = gsap.quickTo(ph, 'rotationX', { duration: 0.5, ease: 'power3.out' });
-        const ry = gsap.quickTo(ph, 'rotationY', { duration: 0.5, ease: 'power3.out' });
-        gsap.set(ph, { transformPerspective: 800 });
-        ph.addEventListener('pointermove', (e) => { const r = ph.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx(-((e.clientY - r.top) / r.height - 0.5) * 10); });
-        ph.addEventListener('pointerleave', () => { rx(0); ry(0); });
-      });
-      // Botones principales: magnéticos.
-      document.querySelectorAll<HTMLElement>('main .bq-btn:not(.chico)').forEach((b) => {
-        const x = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3.out' }), y = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3.out' });
-        b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.35); });
-        b.addEventListener('pointerleave', () => { x(0); y(0); });
-      });
-    }
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    return () => { finPincel(); gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
+    return () => { gsap.ticker.remove(raf); lenis.destroy(); app.lenis = null; };
   });
 }

@@ -2,7 +2,7 @@
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motionOK } from './util';
+import { motionOK, irA } from './util';
 
 const VISIBLES = 8;
 
@@ -34,10 +34,12 @@ export function initCatalogo() {
     gsap.set(cards, { clearProps: 'transform,opacity' });
   };
 
+  let flip: gsap.core.Timeline | null = null;
   const aplicar = () => {
     const anima = motionOK();
     if (anima) terminarEntrada();
     const estado = anima ? Flip.getState(cards) : null;
+    flip?.progress(1);
     let n = 0;
     cards.forEach((c) => {
       const entra = grupo === 'todo' || c.dataset.g === grupo;
@@ -47,22 +49,35 @@ export function initCatalogo() {
     });
     mas.hidden = grupo !== 'todo' || todo;
     if (estado) {
-      Flip.from(estado, {
+      // Las tarjetas se mueven en posición absoluta: la cuadrícula guarda su altura final para que la página no salte.
+      grid.style.minHeight = `${grid.offsetHeight}px`;
+      ScrollTrigger.refresh();
+      flip = Flip.from(estado, {
         duration: 0.6, ease: 'power3.inOut', absolute: true, stagger: 0.02, nested: true,
         onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out', delay: 0.15, stagger: 0.03 }),
         onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.25, ease: 'power2.in' }),
-        onComplete: () => ScrollTrigger.refresh(),
+        onComplete: () => { flip = null; grid.style.minHeight = ''; ScrollTrigger.refresh(); },
       });
     } else ScrollTrigger.refresh();
   };
 
+  const filtrar = (g: string) => {
+    if (g === grupo) return;
+    grupo = g;
+    filtros.querySelectorAll<HTMLButtonElement>('button[data-g]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.g === g)));
+    aplicar();
+  };
   filtros.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-g]');
-    if (!b || b.dataset.g === grupo) return;
-    grupo = b.dataset.g!;
-    filtros.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    aplicar();
+    if (b) filtrar(b.dataset.g!);
   });
+  // Enlaces de otras secciones que llevan al catálogo con un filtro puesto.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-filtro]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    filtrar(a.dataset.filtro!);
+    irA('#catalogo');
+    filtros.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({ preventScroll: true });
+  }));
 
   mas.querySelector('button')?.addEventListener('click', () => {
     todo = true;

@@ -1,5 +1,4 @@
 ---
-import Pincelada from './Pincelada.astro';
 // Asesoría rápida: cuatro herramientas para llegar a la tienda sabiendo qué buscar (src/scripts/boutique.ts).
 import { tonos } from '../../data/catalogo';
 import { pieles, rostros, kits } from '../../data/asesoria';
@@ -8,10 +7,11 @@ const pista: Record<(typeof grupos)[number], string> = { Frío: 'Venas azules o 
 const inicial = 'Cálido';
 const pestanas = [['base', 'Tono de base'], ['piel', 'Acabado para tu piel'], ['rubor', 'Rubor según tu rostro'], ['kit', 'Arma tu kit']] as const;
 const r0 = rostros[0];
+// Texto claro sobre los tonos oscuros y oscuro sobre los claros.
+const luz = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b; };
 ---
 <section class="bq-sec bq-tono" id="tono" aria-labelledby="tono-t">
- <Pincelada forma={2} class="p-arriba p-izq" />
- <div class="bq-tono-head">
+ <div class="bq-cat-head">
   <h2 id="tono-t" class="bq-h2">Asesoría rápida antes de venir</h2>
   <p>Cuatro preguntas cortas para llegar sabiendo qué buscar. En tienda te ayudamos a probar y elegir.</p>
  </div>
@@ -33,7 +33,7 @@ const r0 = rostros[0];
    ))}
   </div>
   <ul class="bq-tonos" id="tonos" aria-live="polite">
-   {tonos.map((t) => <li data-sub={t.subtono} hidden={t.subtono !== inicial}><i style={`background:${t.color}`}></i><span>{t.nombre}</span></li>)}
+   {tonos.map((t) => <li data-sub={t.subtono} hidden={t.subtono !== inicial} style={`background:${t.color};color:${luz(t.color) > 128 ? '#2a1509' : '#fff'}`}><span>{t.nombre}</span></li>)}
   </ul>
   <div class="bq-tono-pie">
    <p class="bq-quiet">Tonos de referencia; no corresponden a una marca.</p>

@@ -23,7 +23,7 @@
 .chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 14px var(--bf);cursor:pointer}
 .chips button:hover{background:var(--ink);color:var(--bg)}
 .panel form{all:unset;display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.panel input{flex:1;min-height:44px;font-size:16px}
+.panel input{flex:1;min-height:44px;font:16px var(--bf);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
 .panel form button{width:48px;min-height:44px;border:0;border-radius:min(var(--br),12px);background:var(--accent);color:var(--accink);cursor:pointer;display:grid;place-items:center}
 .panel .demo{font-size:13px;color:var(--muted);text-align:center;padding:0 12px 10px}
 

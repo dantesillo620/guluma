@@ -10,7 +10,7 @@ const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
  <div class="bq-pie-top">
   <Logo completo class="bq-pie-logo" />
   <div class="bq-pie-cols">
-   <p>{tienda.plaza}<br />{tienda.direccionCorta}</p>
+   <p>{tienda.plaza.split(', ')[0]}<br />{tienda.plaza.split(', ')[1]}<br />{tienda.direccionCorta}</p>
    <p>{horarioCorto.split(' · ').map((h) => <>{h}<br /></>)}<a href={telefonoLink}>{tienda.telefono}</a></p>
    <p><a href="#catalogo">Catálogo</a><br /><a href="#tono">Asesoría rápida</a><br /><a href="#visita">Horario y contacto</a></p>
   </div>

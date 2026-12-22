@@ -33,6 +33,8 @@ export function initLista() {
   const wa = q<HTMLAnchorElement>(lista, '[data-wa]');
   let actual: Prod | null = null; // producto abierto en la vista rápida
 
+  /** Clases de la ficha que la miniatura y la vista rápida repiten: recorte, color de fondo y borde. */
+  const aspecto = (p: Prod) => [...(p.card.querySelector('.ph')?.classList ?? [])].filter((c) => c !== 'ph').join(' ');
   const fuente = (p: Prod) => p.img?.currentSrc || p.img?.src || '';
 
   function pintar() {
@@ -47,7 +49,7 @@ export function initLista() {
       const p = prods.get(id)!;
       const li = document.createElement('li');
       const img = document.createElement('img');
-      img.src = fuente(p); img.alt = ''; img.loading = 'lazy';
+      img.src = fuente(p); img.alt = ''; img.loading = 'lazy'; img.className = aspecto(p);
       const txt = document.createElement('div');
       const h = document.createElement('p'); h.className = 'li-n'; h.textContent = p.nombre;
       const g = document.createElement('p'); g.className = 'li-g'; g.textContent = p.grupo;
@@ -149,7 +151,9 @@ export function initLista() {
   // Vista rápida: la foto crece desde su tarjeta.
   function ver(p: Prod) {
     actual = p;
+    q(vista!, '.vista-ph').className = `vista-ph ${aspecto(p)}`;
     const img = q<HTMLImageElement>(vista!, '[data-img]');
+    img.removeAttribute('srcset');
     img.src = fuente(p);
     if (p.img?.srcset) { img.srcset = p.img.srcset; img.sizes = '(max-width: 700px) 90vw, 440px'; }
     img.alt = p.nombre;

@@ -1,16 +1,28 @@
 ---
-// Cómo encontrar el local: el letrero plateado del local, dibujado.
+// Cómo encontrar el local: la fachada, con el letrero plateado y la vitrina llena de producto.
+import { Image } from 'astro:assets';
 import Logo from '../Logo.astro';
 import { tienda } from '../../data/tienda';
+import { recorte } from '../../data/recortes';
+// h: alto de cada producto en % de la vitrina.
+const estante = [
+ { img: 'esmalte-coral', h: 42 }, { img: 'bolsa', h: 57 }, { img: 'esmaltes-glitter', h: 35 },
+ { img: 'polvo-suelto', h: 33 }, { img: 'conjunto', h: 46 },
+];
 ---
-<section class="bq-sec bq-llegada" aria-labelledby="llegada-t">
- <div class="bq-llegada-txt">
-  <h2 id="llegada-t" class="bq-h2" data-entra>Busca el letrero plateado en la zona D</h2>
-  <p>Estamos dentro de {tienda.plaza.replace(', local D 6A', '')}, en el local 6A. Desde el pasillo verás la vitrina llena de color y el nombre Guluma sobre la entrada.</p>
-  <p class="bq-quiet">{tienda.direccionCorta}</p>
- </div>
+<section class="bq-llegada" aria-labelledby="llegada-t">
  <div class="fachada" aria-hidden="true">
   <div class="muro"><Logo decorativo class="letrero" /><span class="num">D 6A</span></div>
-  <div class="vitrina"><i></i><i></i><i></i><i></i><i></i><i></i><span></span><span></span></div>
+  <div class="vitrina">
+   <div class="luces"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="estante">{estante.map((e) => <Image src={recorte(e.img)} alt="" widths={[240, 420, 640]} sizes="(max-width: 860px) 34vw, 20vw" style={`height:${e.h}%`} />)}</div>
+  </div>
+ </div>
+ <div class="llegada-txt">
+  <h2 id="llegada-t" class="bq-h2">Busca el letrero plateado en la zona D</h2>
+  <div>
+   <p>Estamos en el local 6A de {tienda.plaza.replace(', local D 6A', '')}. Desde el pasillo verás la vitrina llena de color y el nombre Guluma sobre la entrada.</p>
+   <a class="bq-btn claro" href={tienda.mapa} target="_blank" rel="noopener">Abrir en Google Maps</a>
+  </div>
  </div>
 </section>

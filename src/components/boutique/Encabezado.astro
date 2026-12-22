@@ -1,12 +1,12 @@
 ---
 import Logo from '../Logo.astro';
 import { tienda } from '../../data/tienda';
-const enlaces = [['#catalogo', 'Catálogo'], ['#marcas', 'Marcas'], ['#tono', 'Asesoría'], ['#visita', 'Horario y contacto']];
+const enlaces = [['#catalogo', 'Catálogo'], ['#tono', 'Asesoría'], ['#marcas', 'Marcas'], ['#visita', 'Horario y contacto']];
 ---
 <header class="bq-head" id="cabecera">
  <a class="bq-logo" href="#inicio" aria-label={`${tienda.nombre}, ir al inicio`}><Logo decorativo /></a>
- <nav aria-label="Secciones"><ul>{enlaces.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
- <span class="bq-progreso" aria-hidden="true"></span>
+ <nav id="menu" aria-label="Secciones"><ul>{enlaces.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
  <button type="button" class="bq-lista-btn" aria-haspopup="dialog" aria-controls="mi-lista" aria-label="Mi lista, 0 productos" data-abrir-lista><svg aria-hidden="true"><use href="#i-corazon" /></svg><span class="t">Mi lista</span><span class="n" data-num-lista hidden>0</span></button>
  <a class="bq-btn chico" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+ <button type="button" class="bq-menu-btn" aria-controls="menu" aria-expanded="false">Menú</button>
 </header>

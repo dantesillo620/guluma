@@ -1,5 +1,5 @@
 ---
-// Diseño «Boutique» (página principal): marfil, verde azulado profundo y bronce, títulos en Marcellus como el logo.
+// Diseño «Boutique» (página principal): turquesa (los muros del local), bloques de color y producto fotografiado; títulos en Marcellus como el logo.
 import '@fontsource/marcellus';
 import '@fontsource-variable/familjen-grotesk';
 // Solo para los logotipos de ejemplo de las marcas.
@@ -13,13 +13,13 @@ import Icons from '../components/Icons.astro';
 import { tienda } from '../data/tienda';
 
 import { getImage } from 'astro:assets';
-import { foto } from '../data/fotos';
+import { fotoPortada } from '../data/recortes';
 
 interface Props { title: string; description: string; indexar?: boolean }
 const { title, description, indexar = tienda.publicar } = Astro.props;
 const canonica = new URL(Astro.url.pathname.replace(/index(\.html)?$/, ''), Astro.site).href;
 // Imagen para compartir en WhatsApp, Facebook, etc. (1200 × 630).
-const og = await getImage({ src: foto('brochas-vaso.jpg'), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const og = await getImage({ src: fotoPortada('labial'), width: 1200, height: 630, fit: 'cover', position: 'right', format: 'jpg', quality: 82 });
 const ogUrl = new URL(og.src, Astro.site).href;
 ---
 <!DOCTYPE html>
@@ -33,9 +33,9 @@ const ogUrl = new URL(og.src, Astro.site).href;
   ? <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   : <meta name="robots" content="noindex">}
  {indexar && tienda.googleVerificacion && <meta name="google-site-verification" content={tienda.googleVerificacion}>}
- {/* Color de esmalte que la visitante eligió en la apertura: se aplica antes de pintar para que no parpadee. */}
+ {/* Tono de labial que la visitante eligió en la apertura: se aplica antes de pintar para que no parpadee. */}
  <script is:inline>try{var c=JSON.parse(localStorage.getItem('guluma-laca'));if(c&&/^#[0-9a-f]{6}$/i.test(c.color)&&/^#[0-9a-f]{6}$/i.test(c.tinta)){var s=document.documentElement.style;s.setProperty('--laca',c.color);s.setProperty('--laca-tinta',c.tinta)}}catch(e){}</script>
- <meta name="theme-color" content="#f6f1e8">
+ <meta name="theme-color" content="#8fe3e4">
  <link rel="canonical" href={canonica}>
  <meta property="og:type" content="website">
  <meta property="og:site_name" content={tienda.nombre}>
