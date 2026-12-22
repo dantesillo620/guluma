@@ -96,8 +96,8 @@ export function initMotion() {
     fh?.addEventListener('pointerenter', () => gsap.to(spin, { timeScale: 7, duration: 0.6, ease: 'power2.out' }));
     fh?.addEventListener('pointerleave', () => gsap.to(spin, { timeScale: 1, duration: 1.2, ease: 'power2.out' }));
 
-    // Pie: las letras de la marca suben una por una al llegar al final
-    gsap.from('.pie-gigante span', { yPercent: 70, opacity: 0, rotation: (i: number) => (i % 2 ? 6 : -6), ease: 'none', stagger: 0.08, scrollTrigger: { trigger: '.pie', start: 'top 85%', end: 'bottom bottom', scrub: 0.6 } });
+    // Pie: el logo se «escribe» de izquierda a derecha al llegar al final
+    gsap.fromTo('.pie-gigante .marca', { clipPath: 'inset(-10% 100% -20% -5%)' }, { clipPath: 'inset(-10% -5% -20% -5%)', ease: 'none', scrollTrigger: { trigger: '.pie-gigante', start: 'top 95%', end: 'bottom bottom', scrub: 0.6 } });
     gsap.from('.pie-cols > *, .pie-marca > *', { y: 24, opacity: 0, duration: 0.7, ease: E, stagger: 0.07, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pie', start: 'top 80%', once: true } });
 
     // Aviso del chat

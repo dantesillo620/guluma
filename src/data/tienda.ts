@@ -1,7 +1,9 @@
-// Datos reales de la tienda (Google Maps y la dueña). Cambia aquí y se actualiza toda la página y el chatbot.
+// Datos reales de la tienda (Google Maps, la página de Plaza Fiesta Arboledas y la dueña). Cambia aquí y se actualiza toda la página y el chatbot.
 
 export const tienda = {
-  nombre: 'Guluma',
+  // Nombre comercial (así aparece en la plaza); el letrero del local dice «Guluma».
+  nombre: 'Guluma Cosmetics',
+  marca: 'Guluma',
   giro: 'Venta de cosméticos y accesorios',
   lema: 'Desde hace 15 años brindando belleza y seguridad a todas las mujeres',
   anios: 15,
@@ -16,17 +18,26 @@ export const tienda = {
   },
   geo: { lat: 20.647582, lng: -103.385984 },
   mapa: 'https://maps.app.goo.gl/k6CTt7J1tnt51akh9',
+  // Según la página de la plaza. Google Maps dice otro horario (L-S 11-20, D 12-19): confirmar con la dueña.
   horario: [
-    { dias: 'Lunes a sábado', abre: '11:00', cierra: '20:00', schema: 'Mo-Sa' },
-    { dias: 'Domingo', abre: '12:00', cierra: '19:00', schema: 'Su' },
+    { dias: 'Lunes a domingo', abre: '11:00', cierra: '20:30', schema: 'Mo-Su' },
   ],
-  pago: ['Tarjeta de débito'],
-  // Pendiente: la dueña aún no nos da el número.
+  pago: ['Efectivo', 'Tarjeta de débito', 'Tarjeta de crédito'],
+  pagoNota: 'excepto American Express',
+  telefono: '33 1467 0656',
+  email: 'marisol_0410@hotmail.com',
+  // Pendiente: confirmar si el teléfono tiene WhatsApp.
   whatsapp: null as string | null,
   google: { calificacion: 4.2, resenas: 20 },
   // Cuando la dueña apruebe el sitio, cambia a true para que Google lo indexe.
   publicar: false,
 };
+
+/** «efectivo, tarjeta de débito y tarjeta de crédito (excepto American Express)» */
+export const pagoFrase = `${tienda.pago.map((p) => p.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1')} (${tienda.pagoNota})`;
+
+/** Para enlaces tel: */
+export const telefonoLink = `tel:+52${tienda.telefono.replace(/\D/g, '')}`;
 
 export const direccionCompleta = `${tienda.direccion.calle}, ${tienda.direccion.colonia}, ${tienda.direccion.cp} ${tienda.direccion.ciudad}, ${tienda.direccion.estado}`;
 

@@ -1,5 +1,6 @@
 ---
 import { tienda } from '../data/tienda';
+import Logo from './Logo.astro';
 const enlaces = [
   ['#categorias', 'Productos'],
   ['#tonos', 'Tonos'],
@@ -10,7 +11,7 @@ const enlaces = [
 ---
 <header class="nav">
  <div class="wrap">
-  <a class="logo" href="#inicio">{tienda.nombre}</a>
+  <a class="logo" href="#inicio" aria-label={`${tienda.nombre}, ir al inicio`}><Logo decorativo /></a>
   <ul>
    {enlaces.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}
   </ul>

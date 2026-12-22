@@ -1,0 +1,10 @@
+---
+// Logotipo «Guluma» (con «COSMETICS» si completo). El dibujo vive en el sprite de Icons.astro.
+import { tienda } from '../data/tienda';
+import { logo } from '../data/logo';
+interface Props { completo?: boolean; class?: string; decorativo?: boolean }
+const { completo = false, class: cls, decorativo = false } = Astro.props;
+// El símbolo trae su propio viewBox: aquí solo hace falta el tamaño, con origen en 0 0.
+const [, , w, h] = (completo ? logo.viewBoxCompleto : logo.viewBox).split(' ');
+---
+<svg class:list={['marca', cls]} viewBox={`0 0 ${w} ${h}`} role={decorativo ? undefined : 'img'} aria-label={decorativo ? undefined : tienda.nombre} aria-hidden={decorativo ? 'true' : undefined}><use href={completo ? '#logo-completo' : '#logo'} /></svg>

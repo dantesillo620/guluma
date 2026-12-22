@@ -1,8 +1,8 @@
 ---
-// Datos de la tienda y formulario para preguntar por un producto (aún no envía; irá a WhatsApp).
+// Datos de la tienda y formulario para preguntar por un producto (aún no envía).
 import Trazo from './Trazo.astro';
 import Flecha from './Flecha.astro';
-import { tienda, direccionCompleta } from '../data/tienda';
+import { tienda, direccionCompleta, pagoFrase, telefonoLink } from '../data/tienda';
 ---
 <section class="band visit" id="visitanos">
  <div class="wrap">
@@ -11,11 +11,12 @@ import { tienda, direccionCompleta } from '../data/tienda';
    <dl>
     <div><dt>Dónde estamos</dt><dd>{tienda.plaza}<br><span class="note">{direccionCompleta}</span></dd></div>
     <div><dt>Horario</dt><dd>{tienda.horario.map((h, i) => <>{i > 0 && <br />}{h.dias} {h.abre} a {h.cierra}</>)}</dd></div>
-    <div><dt>Formas de pago</dt><dd>{tienda.pago.join(', ')}</dd></div>
-    <div><dt>WhatsApp</dt><dd>{tienda.whatsapp ?? 'Por confirmar'}</dd></div>
+    <div><dt>Formas de pago</dt><dd>{pagoFrase.charAt(0).toUpperCase() + pagoFrase.slice(1)}</dd></div>
+    <div><dt>Teléfono</dt><dd><a href={telefonoLink}>{tienda.telefono}</a></dd></div>
+    <div><dt>Correo</dt><dd><a href={`mailto:${tienda.email}`}>{tienda.email}</a></dd></div>
    </dl>
-   <div class="ctas"><a class="btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar<Flecha /></a></div>
-   <p class="note">Datos de Google Maps. En días festivos el horario puede cambiar.{!tienda.whatsapp && ' Falta el número de WhatsApp.'}</p>
+   <div class="ctas"><a class="btn" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar<Flecha /></a><a class="btn alt" href={telefonoLink}>Llamar a la tienda</a></div>
+   <p class="note">En días festivos el horario puede cambiar.</p>
   </div>
   <form id="pregunta" novalidate>
    <h3>¿Buscas algo en específico?</h3>
@@ -23,7 +24,7 @@ import { tienda, direccionCompleta } from '../data/tienda';
    <label>Teléfono<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
    <label class="full">Producto o marca que buscas<input id="f-prod" name="producto" required placeholder="Por ejemplo: base de una marca, esmalte rojo, lentes de sol"></label>
    <label class="full">Detalles<textarea id="f-msg" name="msg" placeholder="Tono, color o modelo, si lo sabes"></textarea></label>
-   <p class="note full">Vista previa: este formulario todavía no envía. Se conectará a WhatsApp cuando tengamos el número.</p>
+   <p class="note full">Vista previa: este formulario todavía no envía. Mientras tanto, llámanos al {tienda.telefono}.</p>
    <button class="btn" type="submit">Preguntar disponibilidad<Flecha /></button>
    <p class="ok" id="ok" hidden></p>
   </form>

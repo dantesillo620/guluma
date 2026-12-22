@@ -1,5 +1,6 @@
 ---
-// Sprite de iconos y degradados compartidos. Los colores salen de las variables del tema.
+// Sprite de iconos, logotipo y degradados compartidos. Los colores salen de las variables del tema.
+import { logo } from '../data/logo';
 ---
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
@@ -15,5 +16,8 @@
   <symbol id="i-hair" viewBox="0 0 64 64"><path d="M30 32L8 16q-4 16 0 32z" fill="var(--lip)"/><path d="M34 32l22-16q4 16 0 32z" fill="var(--lip)"/><path d="M30 32L8 48q-2-8-1-16z" fill="var(--handle)" opacity=".2"/><path d="M34 32l22 16q2-8 1-16z" fill="var(--handle)" opacity=".2"/><rect x="27" y="24" width="10" height="16" rx="4" fill="var(--handle)"/></symbol>
   <symbol id="i-bag" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="34" rx="6" fill="var(--powder)"/><path d="M6 24q0-6 6-6h40q6 0 6 6v4L32 40 6 28z" fill="var(--handle)"/><circle cx="32" cy="37" r="4" fill="var(--spark)" stroke="var(--metal)" stroke-width="1.5"/><rect x="10" y="44" width="44" height="3" rx="1.5" fill="#fff" opacity=".35"/></symbol>
   <symbol id="i-chat" viewBox="0 0 32 32"><path d="M6 7h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15.5h.01M16 15.5h.01M21 15.5h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <path id="logo-p" d={logo.marca} fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <symbol id="logo" viewBox={logo.viewBox}><use href="#logo-p"/></symbol>
+  <symbol id="logo-completo" viewBox={logo.viewBoxCompleto}><use href="#logo-p"/><path d={logo.sub} fill="currentColor"/></symbol>
  </defs>
 </svg>

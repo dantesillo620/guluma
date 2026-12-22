@@ -1,7 +1,7 @@
 // Asesora virtual con respuestas predefinidas. Guluma es una tienda: vende cosméticos y accesorios,
 // no ofrece servicios de maquillaje.
 import gsap from 'gsap';
-import { tienda, horarioFrase } from '../data/tienda';
+import { tienda, horarioFrase, pagoFrase } from '../data/tienda';
 import { $, motionOK, irA } from './util';
 
 const MAIN = ['Encontrar mi base', '¿Qué marcas tienen?', 'Ver accesorios', 'Buscar un producto', 'Horario y ubicación'];
@@ -115,7 +115,7 @@ function reply(q: string) {
     return;
   }
   if (/horario|hora|abren|ubicacion|direccion|donde|llegar/.test(s)) {
-    add(`Estamos en ${tienda.plaza} (${tienda.direccionCorta}). Abrimos ${horarioFrase}; en días festivos el horario puede cambiar. Usa el botón Cómo llegar de la página para abrir el mapa.`, 'b');
+    add(`Estamos en ${tienda.plaza} (${tienda.direccionCorta}). Abrimos ${horarioFrase}; en días festivos el horario puede cambiar. Usa el botón Cómo llegar de la página para abrir el mapa, o llámanos al ${tienda.telefono}.`, 'b');
     chips(['Ver accesorios', 'Encontrar mi base']);
     return;
   }
@@ -124,8 +124,13 @@ function reply(q: string) {
     chips(['Horario y ubicación', 'Encontrar mi base']);
     return;
   }
-  if (/pago|tarjeta|efectivo|debito|credito/.test(s)) {
-    add(`Aceptamos ${tienda.pago.join(', ').toLowerCase()}. Si quieres confirmar otras formas de pago, pregúntanos en tienda.`, 'b');
+  if (/telefono|llamar|llamo|numero|contacto|whats|correo|mail/.test(s)) {
+    add(`Puedes llamarnos al ${tienda.telefono} o escribirnos a ${tienda.email}. Abrimos ${horarioFrase}.`, 'b');
+    chips(['Buscar un producto', 'Horario y ubicación']);
+    return;
+  }
+  if (/pago|tarjeta|efectivo|debito|credito|amex|american/.test(s)) {
+    add(`Aceptamos ${pagoFrase}.`, 'b');
     chips(['Horario y ubicación', 'Ver accesorios']);
     return;
   }
@@ -150,7 +155,7 @@ function reply(q: string) {
     return;
   }
   if (/disponib|tienen|hay /.test(s)) {
-    add('Te confirmamos disponibilidad en tienda. En la versión final esta pregunta se envía por WhatsApp con el nombre del producto.', 'b');
+    add(`Te confirmamos disponibilidad: llámanos al ${tienda.telefono} o déjanos tu pregunta en el formulario de la página.`, 'b');
     chips(MAIN);
     return;
   }

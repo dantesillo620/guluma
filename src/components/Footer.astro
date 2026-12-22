@@ -1,6 +1,7 @@
 ---
 // Pie de página: datos de la tienda, enlaces, créditos de las fotos y la marca en grande.
-import { tienda, direccionCompleta } from '../data/tienda';
+import { tienda, direccionCompleta, pagoFrase, telefonoLink } from '../data/tienda';
+import Logo from './Logo.astro';
 import { tonos } from '../data/catalogo';
 import { creditos } from '../data/fotos';
 const anio = new Date().getFullYear();
@@ -19,6 +20,7 @@ const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
  <div class="wrap">
   <div class="pie-top">
    <div class="pie-marca">
+    <Logo completo class="pie-logo" />
     <p class="pie-lema">{tienda.giro}. {tienda.lema}.</p>
     <a class="pie-cta" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar a la tienda<span aria-hidden="true">↗</span></a>
    </div>
@@ -26,11 +28,12 @@ const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
     <div>
      <h2>Visítanos</h2>
      <address>{tienda.plaza}<br />{direccionCompleta}</address>
+     <p class="pie-contacto"><a href={telefonoLink}>{tienda.telefono}</a><br /><a href={`mailto:${tienda.email}`}>{tienda.email.split('@')[0]}<wbr />@{tienda.email.split('@')[1]}</a></p>
     </div>
     <div>
      <h2>Horario</h2>
      <dl>{tienda.horario.map((h) => <div><dt>{h.dias}</dt><dd>{h.abre}–{h.cierra}</dd></div>)}</dl>
-     <p class="pie-pago">Pago con {tienda.pago.join(', ').toLowerCase()}</p>
+     <p class="pie-pago">Pago en {pagoFrase}</p>
     </div>
     <nav aria-label="Explora">
      <h2>Explora</h2>
@@ -54,5 +57,5 @@ const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
    <a class="pie-arriba" href="#inicio">Volver arriba<span aria-hidden="true">↑</span></a>
   </div>
  </div>
- <p class="pie-gigante" aria-hidden="true">{[...tienda.nombre].map((l) => <span>{l}</span>)}</p>
+ <div class="pie-gigante"><Logo decorativo /></div>
 </footer>
