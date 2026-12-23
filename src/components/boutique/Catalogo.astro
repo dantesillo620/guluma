@@ -1,19 +1,25 @@
 ---
 // Catálogo ilustrativo. Filtros en src/scripts/catalogo.ts (#filtros, #prods, #mas); cada producto se ve en grande y se
 // guarda en «Mi lista» (src/scripts/lista.ts, Lista.astro). Los productos recortados van sobre un color (src/data/catalogo.ts).
+// Los que tienen `tinte` cambian de tono con las muestras (src/scripts/tonos.ts).
 import { Image } from 'astro:assets';
-import { productos, grupos } from '../../data/catalogo';
+import { productos, grupos, type Tinte } from '../../data/catalogo';
 import { foto } from '../../data/fotos';
-import { recorte } from '../../data/recortes';
+import { recorte, fotoTono } from '../../data/recortes';
 const VISIBLES = 8;
 const filtros = [{ id: 'todo', nombre: 'Todo', n: productos.length }, ...grupos.map((g) => ({ id: g, nombre: g, n: productos.filter((p) => p.grupo === g).length }))];
 const idDe = (nombre: string) => nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Color de la foto (cada franja cae sobre su producto) y de la muestra (franjas iguales).
+const franjas = (c: string[], fin: number[]) => (c.length === 1 ? c[0] : `linear-gradient(90deg,${c.map((x, i) => `${x} ${i ? fin[i - 1] : 0}% ${fin[i] ?? 100}%`).join(',')})`);
+const pinta = (t: Tinte, c: string[]) => franjas(c, t.cortes ?? []);
+const muestra = (c: string[]) => franjas(c, c.map((_, i) => Math.round(((i + 1) / c.length) * 1000) / 10));
+const frase = (n: string, varios: boolean) => `en ${varios ? 'tonos' : 'tono'} ${n.toLowerCase()}`;
 const tam = '(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 22vw';
 ---
 <section class="bq-sec bq-cat" id="catalogo" aria-labelledby="cat-t">
  <div class="bq-cat-head">
   <h2 id="cat-t" class="bq-h2">Lo que encuentras en tienda</h2>
-  <p>Guarda con el corazón lo que te guste y enséñanos tu lista al llegar. Las fotos son ilustrativas y el surtido cambia seguido.</p>
+  <p>Guarda con el corazón lo que te guste y enséñanos tu lista al llegar. Las fotos y los tonos son ilustrativos y el surtido cambia seguido.</p>
  </div>
  <div class="filtros" id="filtros" role="group" aria-label="Filtrar el catálogo">
   {filtros.map((f, i) => <button type="button" data-g={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.nombre} <small>{f.n}</small></button>)}
@@ -22,17 +28,28 @@ const tam = '(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 22vw';
   {productos.map((p, i) => (
    <article class:list={['prod', { fuera: i >= VISIBLES }]} data-g={p.grupo} data-id={idDe(p.nombre)}>
     <div class="ph-caja">
-     <button type="button" class:list={['ph', p.recorte && 'recorte', p.recorte && `f-${p.fondo}`, p.borde && `b-${p.borde}`]} data-ver aria-label={`Ver ${p.nombre.toLowerCase()} en grande`}>
-      {p.recorte
+     <button type="button" class:list={['ph', p.recorte && 'recorte', p.recorte && `f-${p.fondo}`, p.borde && `b-${p.borde}`, p.tinte && 'tinte']} style={p.tinte && `--m:url(${fotoTono(`${p.tinte.img}-mascara`).src})`} data-ver aria-label={`Ver ${p.nombre.toLowerCase()} en grande`}>
+      {p.tinte
+       ? <Fragment><Image src={fotoTono(p.tinte.img)} alt={p.nombre} widths={[280, 420, 800]} sizes={tam} onload="this.parentNode.classList.add('cargada')" /><span class="pinta" aria-hidden="true"><i style={`background:${pinta(p.tinte, p.tinte.tonos[0].colores)}`} /></span></Fragment>
+       : p.recorte
        ? <Image src={recorte(p.recorte)} alt={p.nombre} widths={[280, 420, 700]} sizes={tam} />
        : <Image src={foto(p.foto)} alt={p.nombre} widths={[280, 420, 640]} sizes={tam} style={p.enfoque ? `object-position:${p.enfoque}` : undefined} />}
      </button>
      <button type="button" class="corazon" data-guardar aria-pressed="false" aria-label={`Guardar ${p.nombre.toLowerCase()} en mi lista`}><svg aria-hidden="true"><use href="#i-corazon" /></svg></button>
     </div>
     <h3>{p.nombre}</h3>
+    {p.tinte && (
+     <div class="tonos" data-tonos role="group" aria-label={`Tonos de ${p.nombre.toLowerCase()}`}>
+      <div class="tonos-b">
+       {p.tinte.tonos.map((t, k) => <button type="button" data-tono={t.id} data-nombre={t.nombre} data-frase={frase(t.nombre, t.colores.length > 1)} data-pinta={pinta(p.tinte!, t.colores)} aria-pressed={k === 0 ? 'true' : 'false'} aria-label={t.nombre}><span style={`background:${muestra(t.colores)}`} /></button>)}
+      </div>
+      <p class="tono-n" data-tono-n>{p.tinte.tonos[0].nombre}</p>
+     </div>
+    )}
     <button type="button" class="preg" data-say={`¿Tienen ${p.nombre.toLowerCase()} en tienda?`} aria-label={`Preguntar si tienen ${p.nombre.toLowerCase()}`}>Preguntar si hay</button>
    </article>
   ))}
  </div>
  <div class="mas" id="mas"><button type="button" class="bq-btn">Ver los {productos.length} productos</button></div>
+<noscript><style>.bq .pinta{opacity:1}</style></noscript>
 </section>

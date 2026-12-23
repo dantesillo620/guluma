@@ -25,11 +25,12 @@
 <dialog class="bq-dlg vista" id="vista-prod" aria-labelledby="vista-t" data-lenis-prevent>
  <div class="dlg-in">
   <button type="button" class="dlg-x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-  <div class="vista-ph"><img alt="" data-img /></div>
+  <div class="vista-ph"><img alt="" data-img /><span class="pinta" aria-hidden="true"></span></div>
   <div class="vista-txt">
    <p class="vista-g" data-grupo></p>
    <h2 id="vista-t" class="dlg-h" data-nombre></h2>
-   <p class="dlg-txt">Precio, tonos y existencias en tienda. La foto es ilustrativa.</p>
+   <p class="dlg-txt" data-nota></p>
+   <div class="tonos" data-tonos-vista role="group" hidden></div>
    <div class="vista-acc">
     <button type="button" class="bq-btn" data-guardar-vista aria-pressed="false"><svg aria-hidden="true"><use href="#i-corazon" /></svg><span data-guardar-t>Guardar en mi lista</span></button>
     <button type="button" class="bq-link" data-preguntar>Preguntar a Gulu si lo tienen</button>

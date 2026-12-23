@@ -17,13 +17,13 @@ const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 initBot();
 initForm();
 initCatalogo();
+initColores(); // antes que la lista: el labial del catálogo empieza en el tono de la portada
 initLista();
 initCabecera();
 initTono();
 initEstado();
 initAsesoria();
 initMarcas();
-initColores();
 initGulu();
 initAsoma();
 initMovimiento();

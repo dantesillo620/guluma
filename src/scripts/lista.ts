@@ -2,10 +2,11 @@
 // se enseña en tienda a pantalla completa o se manda por WhatsApp a quien ella elija.
 import gsap from 'gsap';
 import { app, motionOK } from './util';
+import { aplicarTono, marcarTono, tonosDe, type Tono } from './tonos';
 
 const CLAVE = 'guluma-lista';
 
-interface Prod { id: string; nombre: string; grupo: string; img: HTMLImageElement | null; card: HTMLElement }
+interface Prod { id: string; nombre: string; grupo: string; img: HTMLImageElement | null; card: HTMLElement; tonos: Tono[]; tono: Tono | null }
 
 export function initLista() {
   const lista = document.getElementById('mi-lista') as HTMLDialogElement | null;
@@ -20,9 +21,19 @@ export function initLista() {
     grupo: card.dataset.g ?? '',
     img: card.querySelector('img'),
     card,
+    tonos: tonosDe(card),
+    tono: tonosDe(card)[0] ?? null,
   }]));
+  // En la lista, un producto con tonos se guarda como «producto:tono»: así caben dos tonos del mismo labial.
+  const clave = (p: Prod) => (p.tono ? `${p.id}:${p.tono.id}` : p.id);
+  const leer = (k: string) => {
+    const [id, tono] = k.split(':');
+    const p = prods.get(id);
+    if (!p) return null;
+    return { p, tono: p.tonos.find((t) => t.id === tono) ?? p.tonos[0] ?? null };
+  };
   let ids: string[] = [];
-  try { ids = (JSON.parse(localStorage.getItem(CLAVE) ?? '[]') as string[]).filter((id) => prods.has(id)); } catch { /* sin almacenamiento */ }
+  try { ids = (JSON.parse(localStorage.getItem(CLAVE) ?? '[]') as string[]).flatMap((k) => { const x = leer(k); return x ? [x.tono ? `${x.p.id}:${x.tono.id}` : x.p.id] : []; }); ids = [...new Set(ids)]; } catch { /* sin almacenamiento */ }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
 
   const q = <T extends Element = HTMLElement>(d: Element, sel: string) => d.querySelector<T & HTMLElement>(sel)!;
@@ -34,7 +45,15 @@ export function initLista() {
   let actual: Prod | null = null; // producto abierto en la vista rápida
 
   /** Clases de la ficha que la miniatura y la vista rápida repiten: recorte, color de fondo y borde. */
-  const aspecto = (p: Prod) => [...(p.card.querySelector('.ph')?.classList ?? [])].filter((c) => c !== 'ph').join(' ');
+  const aspecto = (p: Prod) => [...(p.card.querySelector('.ph')?.classList ?? [])].filter((c) => c !== 'ph' && c !== 'cargada').join(' ');
+  const mascara = (p: Prod) => p.card.querySelector<HTMLElement>('.ph')?.style.getPropertyValue('--m') ?? '';
+  /** El color espera a su foto: si no, se vería una mancha sola. */
+  const alCargar = (caja: Element, img: HTMLImageElement) => {
+    caja.classList.remove('cargada');
+    if (img.complete && img.naturalWidth) caja.classList.add('cargada');
+    else img.addEventListener('load', () => caja.classList.add('cargada'), { once: true });
+  };
+  const pregunta = (p: Prod) => `¿Tienen ${p.nombre.toLowerCase()}${p.tono ? ` ${p.tono.frase}` : ''} en tienda?`;
   const fuente = (p: Prod) => p.img?.currentSrc || p.img?.src || '';
 
   function pintar() {
@@ -42,33 +61,44 @@ export function initLista() {
     cuenta.textContent = String(n);
     cuenta.hidden = n === 0;
     abrir!.setAttribute('aria-label', `Mi lista, ${n} ${n === 1 ? 'producto' : 'productos'}`);
-    prods.forEach((p) => p.card.querySelector('[data-guardar]')?.setAttribute('aria-pressed', String(ids.includes(p.id))));
+    prods.forEach((p) => p.card.querySelector('[data-guardar]')?.setAttribute('aria-pressed', String(ids.includes(clave(p)))));
     vacia.hidden = n > 0;
     acciones.hidden = n === 0 || lista!.classList.contains('en-tienda');
     items.replaceChildren(...ids.map((id) => {
-      const p = prods.get(id)!;
+      const { p, tono } = leer(id)!;
       const li = document.createElement('li');
       const img = document.createElement('img');
-      img.src = fuente(p); img.alt = ''; img.loading = 'lazy'; img.className = aspecto(p);
+      img.src = fuente(p); img.alt = '';
+      const mini = document.createElement('div');
+      mini.className = `mini ${aspecto(p)}`;
+      mini.append(img);
+      if (tono) {
+        const capa = document.createElement('span');
+        capa.className = 'pinta';
+        mini.append(capa);
+        mini.style.setProperty('--m', mascara(p));
+        aplicarTono(mini, tono, false);
+        alCargar(mini, img);
+      }
       const txt = document.createElement('div');
       const h = document.createElement('p'); h.className = 'li-n'; h.textContent = p.nombre;
-      const g = document.createElement('p'); g.className = 'li-g'; g.textContent = p.grupo;
+      const g = document.createElement('p'); g.className = 'li-g'; g.textContent = tono ? `${p.grupo}, ${tono.frase.replace('en ', '')}` : p.grupo;
       txt.append(h, g);
       const quitar = document.createElement('button');
       quitar.type = 'button'; quitar.className = 'li-x'; quitar.dataset.quitar = id;
       quitar.textContent = 'Quitar';
-      quitar.setAttribute('aria-label', `Quitar ${p.nombre.toLowerCase()} de mi lista`);
-      li.append(img, txt, quitar);
+      quitar.setAttribute('aria-label', `Quitar ${p.nombre.toLowerCase()}${tono ? ` ${tono.frase}` : ''} de mi lista`);
+      li.append(mini, txt, quitar);
       return li;
     }));
-    const texto = `Hola, esta es mi lista de Guluma Cosmetics (Plaza Fiesta Arboledas, local D 6A):\n${ids.map((id) => `• ${prods.get(id)!.nombre}`).join('\n')}`;
+    const texto = `Hola, esta es mi lista de Guluma Cosmetics (Plaza Fiesta Arboledas, local D 6A):\n${ids.map((id) => { const { p, tono } = leer(id)!; return `• ${p.nombre}${tono ? ` ${tono.frase}` : ''}`; }).join('\n')}`;
     wa.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
     if (actual) estadoVista();
   }
 
   function estadoVista() {
     const b = q(vista!, '[data-guardar-vista]');
-    const dentro = !!actual && ids.includes(actual.id);
+    const dentro = !!actual && ids.includes(clave(actual));
     b.setAttribute('aria-pressed', String(dentro));
     q(vista!, '[data-guardar-t]').textContent = dentro ? 'En tu lista' : 'Guardar en mi lista';
   }
@@ -105,6 +135,36 @@ export function initLista() {
     }
     guardar();
     pintar();
+  }
+
+  // Elegir un tono cambia la foto, el corazón y la pregunta a Gulu, en la ficha y en la vista rápida.
+  const muestras = q(vista, '[data-tonos-vista]');
+  function elegirTono(p: Prod, id?: string) {
+    const t = p.tonos.find((x) => x.id === id);
+    if (!t || t === p.tono) return;
+    p.tono = t;
+    aplicarTono(p.card.querySelector('.ph')!, t);
+    marcarTono(p.card.querySelector('[data-tonos]')!, t);
+    p.card.querySelector<HTMLElement>('.preg')!.dataset.say = pregunta(p);
+    if (actual === p) {
+      aplicarTono(q(vista!, '.vista-ph'), t);
+      marcarTono(muestras, t);
+      q(vista!, '[data-preguntar]').dataset.say = pregunta(p);
+    }
+    pintar();
+  }
+  muestras.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-tono]');
+    if (b && actual) elegirTono(actual, b.dataset.tono);
+  });
+  // El labial del catálogo empieza en el tono elegido en la portada, hasta que se toca uno en su ficha.
+  const barra = prods.get('labial-en-barra');
+  const portada = document.querySelector('.op-tonos');
+  let sigue = true;
+  if (barra) {
+    elegirTono(barra, portada?.querySelector<HTMLElement>('[aria-pressed=true]')?.dataset.id);
+    portada?.addEventListener('click', (e) => { if (sigue) elegirTono(barra, (e.target as Element).closest<HTMLElement>('[data-id]')?.dataset.id); });
+    [barra.card, muestras].forEach((x) => x.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-tono]')) sigue = false; }));
   }
 
   // Abrir y cerrar diálogos: Lenis se detiene mientras están abiertos.
@@ -151,16 +211,27 @@ export function initLista() {
   // Vista rápida: la foto crece desde su tarjeta.
   function ver(p: Prod) {
     actual = p;
-    q(vista!, '.vista-ph').className = `vista-ph ${aspecto(p)}`;
+    const caja = q(vista!, '.vista-ph');
+    caja.className = `vista-ph ${aspecto(p)}`;
     const img = q<HTMLImageElement>(vista!, '[data-img]');
     img.removeAttribute('srcset');
     img.src = fuente(p);
     if (p.img?.srcset) { img.srcset = p.img.srcset; img.sizes = '(max-width: 700px) 90vw, 440px'; }
     img.alt = p.nombre;
     img.style.objectPosition = p.img?.style.objectPosition ?? '';
+    q(caja, '.pinta').replaceChildren();
+    muestras.hidden = !p.tono;
+    muestras.innerHTML = p.card.querySelector('[data-tonos]')?.innerHTML ?? '';
+    muestras.setAttribute('aria-label', `Tonos de ${p.nombre.toLowerCase()}`);
+    if (p.tono) {
+      caja.style.setProperty('--m', mascara(p));
+      aplicarTono(caja, p.tono, false);
+      alCargar(caja, img);
+    }
     q(vista!, '[data-grupo]').textContent = `${p.grupo} · Precio en tienda`;
     q(vista!, '[data-nombre]').textContent = p.nombre;
-    q(vista!, '[data-preguntar]').dataset.say = `¿Tienen ${p.nombre.toLowerCase()} en tienda?`;
+    q(vista!, '[data-nota]').textContent = p.tono ? 'Precio y existencias en tienda. La foto y los tonos son de ejemplo.' : 'Precio, tonos y existencias en tienda. La foto es ilustrativa.';
+    q(vista!, '[data-preguntar]').dataset.say = pregunta(p);
     estadoVista();
     vista!.showModal();
     app.lenis?.stop();
@@ -172,7 +243,7 @@ export function initLista() {
       { x: 0, y: 0, scale: 1, duration: 0.6, ease: 'power3.inOut', clearProps: 'transform' });
     gsap.from(vista!.querySelectorAll('.vista-txt > *, .dlg-x'), { y: 16, opacity: 0, duration: 0.5, stagger: 0.05, delay: 0.25, ease: 'power3.out' });
   }
-  q(vista, '[data-guardar-vista]').addEventListener('click', (e) => { if (actual) alternar(actual.id, e.currentTarget as Element); });
+  q(vista, '[data-guardar-vista]').addEventListener('click', (e) => { if (actual) alternar(clave(actual), e.currentTarget as Element); });
   // Preguntar a Gulu: se cierra la vista y el chat (bot.ts escucha data-say en el documento) abre con la pregunta.
   q(vista, '[data-preguntar]').addEventListener('click', () => vista.close());
 
@@ -182,7 +253,9 @@ export function initLista() {
     if (!card) return;
     const p = prods.get(card.dataset.id!)!;
     const corazon = t.closest('[data-guardar]');
-    if (corazon) alternar(p.id, corazon);
+    const tono = t.closest<HTMLElement>('[data-tono]');
+    if (tono) elegirTono(p, tono.dataset.tono);
+    else if (corazon) alternar(clave(p), corazon);
     else if (t.closest('[data-ver]')) ver(p);
   });
 

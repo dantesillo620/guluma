@@ -178,13 +178,30 @@
 .recorte.b-esquina img{padding:12% 0 0 12%;object-position:100% 100%}
 .recorte.b-derecha img{padding:12% 0 12% 12%;object-position:100% 50%}
 .recorte.b-izquierda img{padding:12% 10% 12% 0;object-position:0 50%}
+/* Fichas con tonos: la foto va en grises y .pinta le da el color con la máscara --m (src/scripts/tonos.ts). */
+.tinte{--pos:50% 8%;isolation:isolate}
+.tinte.recorte{--pos:50% 50%}
+.tinte img{object-position:var(--pos)}
+.pinta{display:none;position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:multiply;-webkit-mask:var(--m) var(--pos)/cover no-repeat content-box;mask:var(--m) var(--pos)/cover no-repeat content-box;transition:scale 700ms var(--ease)}
+.tinte .pinta{display:grid}
+.cargada .pinta{opacity:1}
+.pinta i{grid-area:1/1}
+.recorte .pinta{padding:10%;-webkit-mask-size:contain;mask-size:contain}
+.tonos{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:4px 0 2px}
+.tonos[hidden]{display:none}
+.tonos-b{display:flex;flex:0 1 200px;min-width:0;margin-left:-7px}
+.tonos button{flex:1 1 0;min-width:0;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+.tonos button span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(6 48 45/.16);outline:2px solid transparent;outline-offset:2px;transition:outline-color 200ms ease,transform 200ms var(--ease)}
+.tonos button[aria-pressed=true] span{outline-color:var(--ink)}
+.tonos button:active span{transform:scale(.86)}
+.bq .tono-n{font-size:15px;color:var(--muted)}
 .corazon{position:absolute;top:10px;right:10px;width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:transform 160ms var(--ease),color 200ms ease}
 .corazon svg{width:23px;height:23px}
 .corazon[aria-pressed=true]{color:var(--laca);--relleno:var(--laca)}
 .corazon:active{transform:scale(.88)}
 .prod h3{font-size:clamp(20px,1.7vw,26px);line-height:1.15}
 .preg{justify-self:start;font-size:15px}
-@media(hover:hover) and (pointer:fine){.prod .ph:hover img{scale:1.05}}
+@media(hover:hover) and (pointer:fine){.prod .ph:hover :is(img,.pinta){scale:1.05}.tonos button:hover span{transform:scale(1.12)}}
 .mas{display:flex;justify-content:center;margin-top:clamp(40px,4vw,64px)}
 .mas[hidden]{display:none}
 
@@ -398,9 +415,10 @@
 .lista-vacia[hidden]{display:none}
 .lista-items{list-style:none;margin:20px 0 0;padding:0;display:grid}
 .lista-items li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.lista-items img{width:56px;height:56px;border-radius:10px;object-fit:cover}
-.lista-items img.recorte{object-fit:contain;padding:6px}
-.lista-items img:not(.recorte){background:var(--cielo)}
+.mini{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden}
+.mini:not(.recorte){background:var(--cielo)}
+.mini img{display:block;width:100%;height:100%;object-fit:cover;filter:none}
+.mini.recorte img{object-fit:contain;filter:none}
 .bq .li-n{font:400 19px/1.2 var(--serif)}
 .bq .li-g{font-size:13px;color:var(--muted)}
 .li-x{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:500 14px var(--sans);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
@@ -411,7 +429,7 @@
 .en-tienda .dlg-in{min-height:100%;padding:clamp(28px,6vw,72px) var(--pad)}
 .en-tienda .dlg-h{font-size:clamp(40px,7vw,72px)}
 .en-tienda .lista-items li{grid-template-columns:clamp(72px,12vw,120px) minmax(0,1fr);gap:20px;padding:16px 0}
-.en-tienda .lista-items img{width:100%;height:auto;aspect-ratio:1}
+.en-tienda .mini{width:100%;height:auto;aspect-ratio:1}
 .en-tienda .li-n{font-size:clamp(26px,4.4vw,44px)}
 .en-tienda .li-g{font-size:16px}
 .en-tienda .li-x{display:none}
@@ -419,7 +437,7 @@
 .vista .dlg-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
 .bq-dlg.vista{width:min(880px,calc(100vw - 24px))}
 .vista .dlg-x{position:absolute;top:14px;right:14px;z-index:1}
-.vista-ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden}
+.vista-ph{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden}
 .vista-ph:not(.recorte){background:var(--cielo)}
 .vista-ph img{width:100%;height:100%;object-fit:cover}
 .vista-ph.recorte img{object-fit:contain}

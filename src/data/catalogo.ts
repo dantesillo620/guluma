@@ -1,3 +1,5 @@
+import { lacas } from './lacas';
+
 // Lo que vende Guluma. Los iconos son símbolos de src/components/Icons.astro.
 
 export type Icono = 'i-pal' | 'i-pol' | 'i-sun' | 'i-jew' | 'i-hair' | 'i-bag' | 'i-lip' | 'i-brush';
@@ -29,19 +31,48 @@ export interface Producto {
   fondo?: Fondo;
   /** El recorte llega hasta el borde de la ficha: abajo, esquina inferior derecha, derecha o izquierda. */
   borde?: 'abajo' | 'esquina' | 'derecha' | 'izquierda';
+  /** Tonos para elegir en la ficha (de ejemplo, sin marca). */
+  tinte?: Tinte;
+}
+
+/** Un producto que cambia de tono: `img` es la foto en grises de src/assets/tonos, con su `-mascara`. */
+export interface Tinte {
+  img: string;
+  /** Con varios productos en la foto: dónde termina cada uno, en % del ancho. Cada tono lleva un color por producto. */
+  cortes?: number[];
+  tonos: { id: string; nombre: string; colores: string[] }[];
 }
 
 export const productos: Producto[] = [
-  { nombre: 'Labiales', grupo: 'Maquillaje', foto: 'labiales.webp', recorte: 'labiales', fondo: 'rosa' },
-  { nombre: 'Esmaltes de colores', grupo: 'Uñas', foto: 'esmaltes-colores.webp', recorte: 'esmaltes-trio', fondo: 'cielo' },
+  { nombre: 'Labial en barra', grupo: 'Maquillaje', foto: 'lentes-labial-esmalte.webp', enfoque: '74% 50%', tinte: { img: 'labial', tonos: lacas.map((l) => ({ id: l.id, nombre: l.nombre, colores: [l.color] })) } },
   { nombre: 'Donas para el cabello', grupo: 'Accesorios', foto: 'donas.webp', recorte: 'dona', fondo: 'amarillo' },
-  { nombre: 'Brochas para rostro', grupo: 'Maquillaje', foto: 'brochas-madera.webp', recorte: 'brochas', fondo: 'turquesa', borde: 'abajo' },
+  { nombre: 'Esmalte brillante', grupo: 'Uñas', foto: 'esmalte-coral.webp', recorte: 'esmalte-coral', fondo: 'cielo', tinte: { img: 'esmalte', tonos: [
+    { id: 'coral', nombre: 'Coral', colores: ['#f2482c'] },
+    { id: 'rojo', nombre: 'Rojo', colores: ['#b20d24'] },
+    { id: 'rosa', nombre: 'Rosa', colores: ['#ee8fb4'] },
+    { id: 'lila', nombre: 'Lila', colores: ['#a58ad8'] },
+    { id: 'azul', nombre: 'Azul', colores: ['#1c55b8'] },
+  ] } },
   { nombre: 'Lentes de sol de colores', grupo: 'Accesorios', foto: 'vit-lentes.jpg', recorte: 'lentes', fondo: 'coral' },
+  { nombre: 'Labiales', grupo: 'Maquillaje', foto: 'labiales.webp', recorte: 'labiales', fondo: 'rosa', tinte: { img: 'labiales', cortes: [27.5, 42.9, 57.9, 71.5, 85.7], tonos: [
+    { id: 'surtidos', nombre: 'Surtidos', colores: ['#e2452f', '#b32a86', '#ee6f77', '#b01f1f', '#c02468', '#f0705c'] },
+    { id: 'rojos', nombre: 'Rojos', colores: ['#c8102e', '#e03a2f', '#a50f2e', '#d4213d', '#8f1020', '#ea4a3a'] },
+    { id: 'rosas', nombre: 'Rosas', colores: ['#e8638c', '#d63a78', '#f08fa8', '#c2286a', '#ee7a9c', '#b83a74'] },
+    { id: 'nude', nombre: 'Nude', colores: ['#c58a76', '#b5725f', '#d49c86', '#a4634f', '#ca8470', '#dba892'] },
+    { id: 'vino', nombre: 'Vino', colores: ['#6a1a24', '#4f1420', '#7d2436', '#5c1a30', '#8a2a3a', '#421018'] },
+  ] } },
+  { nombre: 'Brochas para rostro', grupo: 'Maquillaje', foto: 'brochas-madera.webp', recorte: 'brochas', fondo: 'turquesa', borde: 'abajo' },
   { nombre: 'Base en barra', grupo: 'Maquillaje', foto: 'base-barra.webp', recorte: 'base-barra', fondo: 'noche', borde: 'esquina' },
+  { nombre: 'Esmaltes de colores', grupo: 'Uñas', foto: 'esmaltes-colores.webp', recorte: 'esmaltes-trio', fondo: 'cielo', tinte: { img: 'esmaltes', cortes: [35, 68], tonos: [
+    { id: 'vivos', nombre: 'Vivos', colores: ['#35b8d0', '#dc3f5e', '#f3a021'] },
+    { id: 'pastel', nombre: 'Pastel', colores: ['#f3b6c6', '#b9a7e0', '#a9dcc6'] },
+    { id: 'nude', nombre: 'Nude', colores: ['#e3b9a2', '#c98f7a', '#a96a58'] },
+    { id: 'tierra', nombre: 'Tierra', colores: ['#a8452f', '#7a3b2c', '#c98a3d'] },
+    { id: 'noche', nombre: 'Noche', colores: ['#1f2a5a', '#4b1d4d', '#17403c'] },
+  ] } },
   { nombre: 'Aretes colgantes', grupo: 'Accesorios', foto: 'vit-bisuteria.jpg', recorte: 'aretes-azules', fondo: 'rosa' },
   { nombre: 'Esmaltes con glitter', grupo: 'Uñas', foto: 'esmaltes-glitter.webp', recorte: 'esmaltes-glitter', fondo: 'amarillo' },
   { nombre: 'Paleta de sombras nude', grupo: 'Maquillaje', foto: 'sombras-nude.webp' },
-  { nombre: 'Esmalte coral', grupo: 'Uñas', foto: 'esmalte-coral.webp', recorte: 'esmalte-coral', fondo: 'turquesa' },
   { nombre: 'Bolsa de mano', grupo: 'Accesorios', foto: 'bolsa.jpg', recorte: 'bolsa', fondo: 'cielo' },
   { nombre: 'Polvo suelto', grupo: 'Maquillaje', foto: 'polvo-suelto.webp', recorte: 'polvo-suelto', fondo: 'rosa' },
   { nombre: 'Rubor compacto', grupo: 'Maquillaje', foto: 'rubor.jpg', enfoque: '60% 60%' },
@@ -50,7 +81,6 @@ export const productos: Producto[] = [
   { nombre: 'Cosmetiqueras', grupo: 'Accesorios', foto: 'cosmetiquera.webp', recorte: 'cosmetiquera', fondo: 'amarillo', borde: 'izquierda' },
   { nombre: 'Paleta de rubores', grupo: 'Maquillaje', foto: 'rubores-paleta.webp' },
   { nombre: 'Aretes de piedra', grupo: 'Accesorios', foto: 'aretes-perla.jpg', recorte: 'aretes-negros', fondo: 'coral' },
-  { nombre: 'Paleta de sombras cálidas', grupo: 'Maquillaje', foto: 'sombras-calidas.webp' },
   { nombre: 'Esmaltes en tonos clásicos', grupo: 'Uñas', foto: 'esmaltes-tonos.webp', recorte: 'esmaltes-clasicos', fondo: 'rosa' },
   { nombre: 'Brocha para polvo', grupo: 'Maquillaje', foto: 'brocha-ovalada.jpg', enfoque: '70% 50%', recorte: 'brocha', fondo: 'coral', borde: 'derecha' },
   { nombre: 'Polvo compacto', grupo: 'Maquillaje', foto: 'polvo-compacto.jpg' },

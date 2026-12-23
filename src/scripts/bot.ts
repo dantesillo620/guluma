@@ -112,6 +112,12 @@ function reply(q: string) {
   const p = q.match(/^¿?tienen (.+?) en tienda\??$/i);
   if (p) {
     producto = p[1];
+    // Con un tono elegido en la ficha: «esmalte brillante en tono lila».
+    if (/ en tonos? /.test(producto)) {
+      add(`Los tonos cambian según la marca y lo que haya llegado. Pregúntanos por ${producto} en el formulario y te confirmamos si lo tenemos hoy.`, 'b');
+      chips(['Buscar un producto', 'Horario y ubicación']);
+      return;
+    }
     add(`Sí manejamos ${producto}, de distintas marcas, y el surtido cambia seguido. Dinos qué marca, color o tono buscas y te confirmamos si lo tenemos.`, 'b');
     chips(['Buscar un producto', 'Horario y ubicación']);
     return;
