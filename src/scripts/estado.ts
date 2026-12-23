@@ -10,17 +10,23 @@ function aplica(schema: string, d: number) {
   return dd >= a && dd <= bb;
 }
 const minutos = (h: string) => { const [x, y] = h.split(':').map(Number); return x * 60 + y; };
-const turno = (d: number) => tienda.horario.find((h) => aplica(h.schema, d));
+/** Horario del día (0 = domingo). */
+export const turnoDe = (d: number) => tienda.horario.find((h) => aplica(h.schema, d));
 
-export function estadoTienda(ahora = new Date()) {
+/** Día de la semana y minuto del día en Guadalajara. */
+export function diaTienda(ahora = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(ahora).map((x) => [x.type, x.value]));
   const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
-  const m = Number(p.hour) * 60 + Number(p.minute);
-  const hoy = turno(d);
-  if (hoy && m >= minutos(hoy.abre) && m < minutos(hoy.cierra)) return { abierto: true, texto: `Abierto ahora · cierra a las ${hoy.cierra}` };
-  if (hoy && m < minutos(hoy.abre)) return { abierto: false, texto: `Cerrado · abre hoy a las ${hoy.abre}` };
-  const manana = turno((d + 1) % 7);
-  return { abierto: false, texto: manana ? `Cerrado · abre mañana a las ${manana.abre}` : 'Cerrado' };
+  return { d, m: Number(p.hour) * 60 + Number(p.minute) };
+}
+
+export function estadoTienda(ahora = new Date()) {
+  const { d, m } = diaTienda(ahora);
+  const hoy = turnoDe(d);
+  if (hoy && m >= minutos(hoy.abre) && m < minutos(hoy.cierra)) return { abierto: true, hora: hoy.cierra, cuando: 'hoy', texto: `Abierto ahora · cierra a las ${hoy.cierra}` };
+  if (hoy && m < minutos(hoy.abre)) return { abierto: false, hora: hoy.abre, cuando: 'hoy', texto: `Cerrado · abre hoy a las ${hoy.abre}` };
+  const manana = turnoDe((d + 1) % 7);
+  return { abierto: false, hora: manana?.abre ?? '', cuando: 'mañana', texto: manana ? `Cerrado · abre mañana a las ${manana.abre}` : 'Cerrado' };
 }
 
 export function initEstado() {

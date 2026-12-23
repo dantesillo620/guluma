@@ -15,6 +15,7 @@ npm run dev      # servidor local en http://localhost:4321
 npm run build    # genera dist/
 npm run preview  # sirve dist/ en local
 npm run check    # revisa tipos
+npm run prueba:gulu  # pruebas del chatbot (con «-- -v» muestra cada respuesta)
 ```
 
 Cada push a `main` se publica solo en Vercel (https://guluma.vercel.app).
@@ -31,7 +32,7 @@ Cada push a `main` se publica solo en Vercel (https://guluma.vercel.app).
 - `src/assets/catalogo/` — fotos ilustrativas del catálogo y la vitrina, de bancos con licencia libre. Sus autores y licencias están en `src/data/fotos.ts` y se muestran en el pie de página («Imágenes ilustrativas · créditos»).
 - Logotipo: recreado del letrero del local, en trazos vectoriales (`src/data/logo.ts`, componente `Logo.astro`, `public/logo.svg` y `public/favicon.svg`). La «G» es de Great Vibes y «uluma» de Marcellus (licencia OFL). Si la tienda tiene el archivo original del logo, conviene usarlo.
 - `src/styles/` — CSS por sección; `temas.css` tiene los colores y tipografías de cada propuesta.
-- `src/scripts/` — comportamiento: chatbot (`bot.ts`), pigmento del hero (`pigment.ts`), brillo (`shimmer.ts`), animaciones (`motion.ts`), vitrina, navegación, formulario y selector.
+- `src/scripts/` — comportamiento: ventana del chatbot (`bot.ts`), lo que Gulu entiende y contesta (`gulu-cerebro.ts`), pigmento del hero (`pigment.ts`), brillo (`shimmer.ts`), animaciones (`motion.ts`), vitrina, navegación, formulario y selector.
 
 ## Pendiente de la tienda
 
