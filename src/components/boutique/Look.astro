@@ -1,0 +1,64 @@
+---
+// «Arma tu look» (src/data/looks.ts): la ocasión decide qué productos salen en la escena; el tono de labial cambia también el
+// esmalte, los aretes y la dona. «Guardar todo» los manda a «Mi lista» (src/scripts/look.ts).
+import { Image } from 'astro:assets';
+import { looks, piezas, combinaciones, type Pieza } from '../../data/looks';
+import { lacas } from '../../data/lacas';
+import { recorte, fotoTono, fotoPortada } from '../../data/recortes';
+const inicial = looks[0];
+const L = lacas.find((l) => l.id === inicial.tono)!;
+const C = combinaciones[L.id];
+const tonoDe = (id: Pieza, laca = L.id) => {
+  const p = piezas.find((x) => x.id === id)!;
+  return p.tonos.find((t) => t.id === (id === 'labial' ? laca : combinaciones[laca][id])) ?? null;
+};
+// Cada pieza recuerda su último lugar: las que no salen en una ocasión usan el de la primera en que aparecen.
+const lugar = ([x, y, w, r]: readonly number[]) => `--x:${x};--y:${y};--w:${w};--r:${r}deg`;
+const css = piezas.map((p) => {
+  const con = looks.filter((l) => l.piezas[p.id]);
+  return `.pz-${p.id}{${lugar(con[0].piezas[p.id]!)}}` + con.slice(1).map((l) => `.look-esc[data-ocasion=${l.id}] .pz-${p.id}{${lugar(l.piezas[p.id]!)}}`).join('');
+}).join('');
+const datos = {
+  looks: looks.map((l) => ({ id: l.id, nombre: l.nombre, titulo: l.titulo, tono: l.tono, piezas: piezas.filter((p) => l.piezas[p.id]).map((p) => p.id), completa: l.completa })),
+  piezas: Object.fromEntries(piezas.map((p) => [p.id, { nombre: p.producto, clave: p.clave, tonos: Object.fromEntries(p.tonos.map((t) => [t.id, { nombre: t.nombre, color: t.colores[0] }])) }])),
+  combinaciones,
+};
+---
+<div class="look" data-look>
+ <div class="bq-opciones" role="group" aria-label="Ocasión" data-ocasiones>
+  {looks.map((l, i) => <button type="button" data-id={l.id} aria-pressed={i === 0 ? 'true' : 'false'}><strong>{l.nombre}</strong><small>{l.pista}</small></button>)}
+ </div>
+ <div class="look-caja">
+  <style is:inline set:html={css}></style>
+  <div class={`look-esc f-${C.fondo}`} data-ocasion={inicial.id} aria-hidden="true"><div class="look-marco">
+   {piezas.map((p) => {
+    const t = tonoDe(p.id);
+    return (
+     <div class:list={['pz', `pz-${p.id}`, { fuera: !inicial.piezas[p.id] }]} data-pieza={p.id}>
+      <div class:list={['pz-in', p.tono && 'tinte']} style={p.tono && `--m:url(${fotoTono(`${p.tono}-mascara`).src})`}>
+       <Image src={p.tono ? fotoTono(p.tono) : recorte(p.recorte!)} alt="" widths={[260, 500]} sizes="(max-width: 860px) 36vw, 20vw" onload="this.parentNode.classList.add('cargada')" />
+       {p.tono && <span class="pinta"><i style={`background:${t?.colores[0]}`} /></span>}
+      </div>
+     </div>
+    );
+   })}
+  </div></div>
+  <div class="look-txt">
+   <h3 class="res-tit" data-titulo>{inicial.titulo}</h3>
+   <p class="look-tono" id="look-tono-t">Cambia el tono: <strong data-tono-n>{L.nombre}</strong></p>
+   <ul class="look-tonos" role="group" aria-labelledby="look-tono-t">
+    {lacas.map((l) => <li><button type="button" data-id={l.id} data-nombre={l.nombre} aria-pressed={l.id === L.id ? 'true' : 'false'} aria-label={`Labial ${l.nombre.toLowerCase()}`}><Image src={fotoPortada(`tono-${l.id}`)} alt="" width={160} /></button></li>)}
+   </ul>
+   <ul class="look-lista" data-piezas aria-live="polite">
+    {piezas.filter((p) => inicial.piezas[p.id]).reverse().map((p) => <li><span>{p.producto}</span><small>{tonoDe(p.id)?.nombre}</small></li>)}
+   </ul>
+   <p class="look-completa">Para completarlo: <span data-completa>{inicial.completa}</span>.</p>
+   <div class="bq-actions">
+    <button type="button" class="bq-btn" data-guardar-look><svg aria-hidden="true"><use href="#i-corazon" /></svg><span data-t>Guardar todo en mi lista</span></button>
+    <button type="button" class="bq-link" data-say={`Quiero armar un kit ${inicial.nombre.toLowerCase()}`} data-gulu>Preguntarle a Gulu</button>
+   </div>
+   <p class="bq-quiet">Productos y tonos de ejemplo. En tienda te enseñamos los que hay.</p>
+  </div>
+ </div>
+ <script type="application/json" data-datos set:html={JSON.stringify(datos)} />
+</div>

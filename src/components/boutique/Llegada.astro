@@ -1,5 +1,6 @@
 ---
-// Cómo encontrar el local: la fachada, con el letrero plateado y la vitrina llena de producto.
+// Cómo encontrar el local: la fachada, con el letrero plateado y la vitrina llena de producto. La vitrina se enciende y se
+// apaga con el horario de la tienda, y el cartel dice a qué hora abre o cierra (src/scripts/fachada.ts).
 import { Image } from 'astro:assets';
 import Logo from '../Logo.astro';
 import { tienda } from '../../data/tienda';
@@ -11,10 +12,11 @@ const estante = [
 ];
 ---
 <section class="bq-llegada" aria-labelledby="llegada-t">
- <div class="fachada" aria-hidden="true">
-  <div class="muro"><Logo decorativo class="letrero" /><span class="num">D 6A</span></div>
+ <div class="fachada">
+  <div class="muro" aria-hidden="true"><Logo decorativo class="letrero" /><span class="num">D 6A</span></div>
   <div class="vitrina">
-   <div class="luces"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <p class="cartel" data-cartel hidden><strong></strong><span></span></p>
    <div class="estante">{estante.map((e) => <Image src={recorte(e.img)} alt="" widths={[240, 420, 640]} sizes="(max-width: 860px) 34vw, 20vw" style={`height:${e.h}%`} />)}</div>
   </div>
  </div>

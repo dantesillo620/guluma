@@ -90,6 +90,8 @@ const PLATICAS = [
   [['Busco un regalo para mi mamá', 'kit-regalo', /paleta de sombras/]],
   [['tengo una boda, qué me recomiendas?', 'kit-fiesta', /pestañas postizas/]],
   [['Armar un kit', 'kit'], ['oficina', 'kit-oficina', /delineador café/]],
+  [['quiero armar un look', 'kit'], ['para una fiesta', 'kit-fiesta', /labial rojo/]],
+  [['arma mi look', 'kit']],
   [['que color de uñas me recomiendas', 'esmalte-consejo', /nude/]],
   [['cómo hago para que me dure el esmalte', 'truco', /capas delgadas/]],
   [['como me pongo las pestañas postizas', 'truco', /pegamento/]],

@@ -1,11 +1,12 @@
 ---
-// Asesoría rápida: cuatro herramientas para llegar a la tienda sabiendo qué buscar (src/scripts/boutique.ts).
+// Asesoría rápida: arma tu look y tres herramientas para llegar a la tienda sabiendo qué buscar (src/scripts/boutique.ts).
+import Look from './Look.astro';
 import { tonos } from '../../data/catalogo';
-import { pieles, rostros, kits } from '../../data/asesoria';
+import { pieles, rostros } from '../../data/asesoria';
 const grupos = ['Frío', 'Neutro', 'Cálido'] as const;
 const pista: Record<(typeof grupos)[number], string> = { Frío: 'Venas azules o moradas', Neutro: 'Venas de los dos colores', Cálido: 'Venas verdes' };
 const inicial = 'Cálido';
-const pestanas = [['base', 'Tono de base'], ['piel', 'Acabado para tu piel'], ['rubor', 'Rubor según tu rostro'], ['kit', 'Arma tu kit']] as const;
+const pestanas = [['look', 'Arma tu look'], ['base', 'Tono de base'], ['piel', 'Acabado para tu piel'], ['rubor', 'Rubor según tu rostro']] as const;
 const r0 = rostros[0];
 // Texto claro sobre los tonos oscuros y oscuro sobre los claros.
 const luz = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b; };
@@ -13,7 +14,7 @@ const luz = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h
 <section class="bq-sec bq-tono" id="tono" aria-labelledby="tono-t">
  <div class="bq-cat-head">
   <h2 id="tono-t" class="bq-h2">Asesoría rápida antes de venir</h2>
-  <p>Cuatro preguntas cortas para llegar sabiendo qué buscar. En tienda te ayudamos a probar y elegir.</p>
+  <p>Arma un look completo o encuentra tu tono, y llega sabiendo qué buscar. En tienda te ayudamos a probar y elegir.</p>
  </div>
 
  <div class="bq-tabs" role="tablist" aria-label="Herramientas de asesoría">
@@ -21,7 +22,12 @@ const luz = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h
   <span class="bq-tabs-marca" aria-hidden="true"></span>
  </div>
 
- <div class="bq-panel" role="tabpanel" id="panel-base" aria-labelledby="tab-base">
+ <div class="bq-panel" role="tabpanel" id="panel-look" aria-labelledby="tab-look">
+  <p class="bq-panel-intro">Elige la ocasión y cambia el tono: lo demás se combina solo.</p>
+  <Look />
+ </div>
+
+ <div class="bq-panel" role="tabpanel" id="panel-base" aria-labelledby="tab-base" hidden>
   <p class="bq-panel-intro">Mira las venas de tu muñeca con luz natural y elige tu subtono.</p>
   <div class="bq-tono-pick" role="group" aria-label="Elige tu subtono">
    {grupos.map((g) => (
@@ -81,22 +87,6 @@ const luz = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h
     <p class="res-tit" id="rubor-nom">{r0.nombre}</p>
     <p class="res-txt" id="rubor-txt">{r0.texto}</p>
     <button type="button" class="bq-link" data-say="¿Qué rubores tienen?">Preguntar por rubores</button>
-   </div>
-  </div>
- </div>
-
- <div class="bq-panel" role="tabpanel" id="panel-kit" aria-labelledby="tab-kit" hidden>
-  <p class="bq-panel-intro">¿Para qué ocasión es?</p>
-  <div class="bq-opciones" role="group" aria-label="Ocasión" data-herramienta="kit">
-   {kits.map((k, i) => <button type="button" data-id={k.id} data-nombre={k.nombre} data-cosas={k.cosas.join('|')} aria-pressed={i === 0 ? 'true' : 'false'}><strong>{k.nombre}</strong><small>{k.pista}</small></button>)}
-  </div>
-  <div class="bq-resultado kit-res">
-   <ol class="kit-lista" id="kit-lista">{kits[0].cosas.map((c) => <li><span class="kit-check" aria-hidden="true"></span>{c}</li>)}</ol>
-   <div>
-    <p class="res-et">Tu kit</p>
-    <p class="res-tit" id="kit-nom">{kits[0].nombre}</p>
-    <p class="res-txt">Una lista para no olvidar nada. Te ayudamos a elegir cada cosa según tu tono y tu presupuesto.</p>
-    <button type="button" class="bq-btn" id="kit-preg" data-say={`Quiero armar un kit ${kits[0].nombre.toLowerCase()}`}>Preguntarle a Gulu por este kit</button>
    </div>
   </div>
  </div>

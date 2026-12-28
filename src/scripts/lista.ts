@@ -8,7 +8,10 @@ const CLAVE = 'guluma-lista';
 
 interface Prod { id: string; nombre: string; grupo: string; img: HTMLImageElement | null; card: HTMLElement; tonos: Tono[]; tono: Tono | null }
 
-export function initLista() {
+/** Lo que otras partes de la página pueden hacer con la lista. Cada clave es «producto» o «producto:tono». */
+export interface Lista { tiene(clave: string): boolean; agregar(claves: string[], origenes: Element[]): void; abrir(): void; alCambiar(fn: () => void): void }
+
+export function initLista(): Lista | undefined {
   const lista = document.getElementById('mi-lista') as HTMLDialogElement | null;
   const vista = document.getElementById('vista-prod') as HTMLDialogElement | null;
   const abrir = document.querySelector<HTMLButtonElement>('[data-abrir-lista]');
@@ -43,6 +46,7 @@ export function initLista() {
   const acciones = q(lista, '[data-acciones]');
   const wa = q<HTMLAnchorElement>(lista, '[data-wa]');
   let actual: Prod | null = null; // producto abierto en la vista rápida
+  const avisos: (() => void)[] = [];
 
   /** Clases de la ficha que la miniatura y la vista rápida repiten: recorte, color de fondo y borde. */
   const aspecto = (p: Prod) => [...(p.card.querySelector('.ph')?.classList ?? [])].filter((c) => c !== 'ph' && c !== 'cargada').join(' ');
@@ -94,6 +98,7 @@ export function initLista() {
     const texto = `Hola, esta es mi lista de Guluma Cosmetics (Plaza Fiesta Arboledas, local D 6A):\n${ids.map((id) => { const { p, tono } = leer(id)!; return `• ${p.nombre}${tono ? ` ${tono.frase}` : ''}`; }).join('\n')}`;
     wa.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
     if (actual) estadoVista();
+    avisos.forEach((fn) => fn());
   }
 
   function estadoVista() {
@@ -104,7 +109,7 @@ export function initLista() {
   }
 
   // Un corazoncito vuela desde el producto hasta «Mi lista».
-  function vuela(desde: Element) {
+  function vuela(desde: Element, espera = 0) {
     if (!motionOK()) return;
     document.getElementById('cabecera')?.classList.remove('hide');
     const a = desde.getBoundingClientRect(), b = abrir!.getBoundingClientRect();
@@ -115,7 +120,7 @@ export function initLista() {
     const x0 = a.left + a.width / 2 - 14, y0 = a.top + a.height / 2 - 14;
     const x1 = b.left + 10, y1 = b.top + b.height / 2 - 14;
     gsap.set(c, { x: x0, y: y0 });
-    gsap.timeline({ onComplete: () => c.remove() })
+    gsap.timeline({ delay: espera, onComplete: () => c.remove() })
       .to(c, { x: x1, duration: 0.7, ease: 'power1.inOut' }, 0)
       .to(c, { y: Math.min(y0, y1) - 80, duration: 0.3, ease: 'power2.out' }, 0)
       .to(c, { y: y1, duration: 0.4, ease: 'power2.in' }, 0.3)
@@ -260,4 +265,17 @@ export function initLista() {
   });
 
   pintar();
+
+  return {
+    tiene: (k) => ids.includes(k),
+    agregar(claves, origenes) {
+      const nuevas = claves.filter((k) => !ids.includes(k) && leer(k));
+      nuevas.forEach((k) => vuela(origenes[claves.indexOf(k)], nuevas.indexOf(k) * 0.09));
+      ids.push(...nuevas);
+      guardar();
+      pintar();
+    },
+    abrir: () => mostrar(lista),
+    alCambiar: (fn) => { avisos.push(fn); },
+  };
 }

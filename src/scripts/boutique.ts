@@ -7,6 +7,8 @@ import { initEstado } from './estado';
 import { initForm } from './form';
 import { initCatalogo } from './catalogo';
 import { initLista } from './lista';
+import { initLook } from './look';
+import { initVitrina } from './fachada';
 import { app } from './util';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,10 +20,11 @@ initBot();
 initForm();
 initCatalogo();
 initColores(); // antes que la lista: el labial del catálogo empieza en el tono de la portada
-initLista();
+initLook(initLista());
 initCabecera();
 initTono();
 initEstado();
+initVitrina();
 initAsesoria();
 initMarcas();
 initGulu();
@@ -43,7 +46,7 @@ function ocultarAviso() {
   setTimeout(ocultar, 9000);
 }
 
-/** Asesoría rápida: pestañas (con flechas del teclado) y sus cuatro herramientas. */
+/** Asesoría rápida: pestañas (con flechas del teclado) y sus herramientas; «Arma tu look» vive en look.ts. */
 function initAsesoria() {
   const lista = document.querySelector<HTMLElement>('.bq-tabs');
   if (!lista) return;
@@ -113,22 +116,6 @@ function initAsesoria() {
     document.getElementById('rubor-txt')!.textContent = b.dataset.texto!;
     aparece(document.getElementById('rubor-nom'));
     if (!quieto()) gsap.fromTo('.rostro .rubor', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' });
-  });
-
-  grupo('kit', (b) => {
-    const ol = document.getElementById('kit-lista')!;
-    ol.replaceChildren(...b.dataset.cosas!.split('|').map((x) => {
-      const li = document.createElement('li');
-      li.innerHTML = '<span class="kit-check" aria-hidden="true"></span>';
-      li.append(x);
-      return li;
-    }));
-    document.getElementById('kit-nom')!.textContent = b.dataset.nombre!;
-    document.getElementById('kit-preg')!.dataset.say = `Quiero armar un kit ${b.dataset.nombre!.toLowerCase()}`;
-    if (!quieto()) {
-      gsap.from(ol.children, { opacity: 0, x: -14, stagger: 0.08, duration: 0.45, ease: 'power3.out' });
-      gsap.from(ol.querySelectorAll('.kit-check'), { scale: 0.4, stagger: 0.08, duration: 0.5, ease: 'back.out(3)' });
-    }
   });
 }
 
@@ -334,9 +321,8 @@ function initMovimiento() {
     }
     gsap.fromTo('.hist-foto img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.bq-hist', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-    // Vitrina: los productos se acomodan en el estante y se encienden las luces.
+    // Vitrina: los productos se acomodan en el estante. Las luces y el letrero siguen el horario (fachada.ts).
     gsap.from('.estante img', { yPercent: 30, opacity: 0, duration: 0.9, stagger: 0.09, ease: E, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.vitrina', start: 'top 80%', once: true } });
-    gsap.from('.luces i', { opacity: 0.1, duration: 0.5, stagger: 0.1, clearProps: 'opacity', scrollTrigger: { trigger: '.vitrina', start: 'top 80%', once: true } });
 
     // Gulu entra con un brinco y saluda.
     gsap.from('.gulu-grande', { y: 120, rotate: -10, opacity: 0, duration: 1.1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.bq-gulu', start: 'top 70%', once: true }, onComplete: () => gulu('saluda', '.gulu-grande .gulu') });

@@ -9,7 +9,7 @@ import { tienda, horarioFrase, pagoFrase, telefonoLink } from '../data/tienda';
 import { kits, pieles, rostros } from '../data/asesoria';
 import { marcas, marcasDeEjemplo } from '../data/marcas';
 import { productos } from '../data/catalogo';
-import { estadoTienda, turnoDe, diaTienda } from './estado';
+import { estadoTienda, turnoDe, diaTienda, festivo } from './estado';
 
 export type Opcion = string | { texto: string; href: string };
 export interface Respuesta {
@@ -228,8 +228,6 @@ const VENAS = ['Verdes', 'Azules o moradas', 'De los dos colores', 'No sé'];
 // ——— Horario ———
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const FESTIVOS: Record<string, string> = { '12-24': 'Nochebuena', '12-25': 'Navidad', '12-31': 'fin de año', '1-1': 'Año Nuevo' };
-const festivo = (f: Date) => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', month: 'numeric', day: 'numeric' }).format(f).split('/'); return FESTIVOS[`${p[0]}-${p[1]}`]; };
 const deA = (d: number) => { const t = turnoDe(d); return t ? `de ${t.abre} a ${t.cierra}` : ''; };
 
 const e0 = (ahora: Date) => (estadoTienda(ahora).abierto ? 'Ahora está abierto.' : 'Ahora está cerrado.');
@@ -552,7 +550,7 @@ function desconocido(q: string, m: Memoria, di: Di) {
 function suelta(s: string, q: string, m: Memoria, ahora: Date, di: Di): Respuesta | null {
   const antes = { ...m };
   const r = una(s, q, m, ahora, di);
-  if ((r && !['no-se', 'kit', 'desconocido'].includes(r.temas[0])) || !antes.producto || s.split(' ').length > 6 || productosEn(s).length || /\b(kit|tienen|venden|hay)\b/.test(s)) return r;
+  if ((r && !['no-se', 'kit', 'desconocido'].includes(r.temas[0])) || !antes.producto || s.split(' ').length > 6 || productosEn(s).length || /\b(kit|look|tienen|venden|hay)\b/.test(s)) return r;
   const luego = { ...m };
   Object.assign(m, antes);
   const n = PRODUCTOS.find((x) => x.id === antes.producto!.id)?.nombre ?? antes.producto.nombre;
@@ -673,7 +671,7 @@ function una(s: string, q: string, m: Memoria, ahora: Date, di: Di): Respuesta |
     if (p && recomienda && SABER[p.id]?.elige && !ocasionEn(s)) { m.producto = p; m.detalle = ''; return di(...sobreProducto(`cual ${s}`, [p])); }
     // Kits y ocasiones
     const k = p?.id === 'bolsas-regalo' ? undefined : ocasionEn(s);
-    if (/\bkits?\b/.test(s) || (k && (!p || p.id === 'maquillaje')) || (k && k.id === 'regalo') || (k && recomienda)) {
+    if (/\b(kits?|looks?)\b/.test(s) || (k && (!p || p.id === 'maquillaje')) || (k && k.id === 'regalo') || (k && recomienda)) {
       if (k) return kit(k, di);
       m.paso = 'ocasion';
       return di('kit', '¿Para qué ocasión es?', PREGUNTA.ocasion.opciones);

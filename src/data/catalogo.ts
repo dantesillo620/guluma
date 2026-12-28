@@ -43,9 +43,18 @@ export interface Tinte {
   tonos: { id: string; nombre: string; colores: string[] }[];
 }
 
+/** Identificador de un producto en la página y en «Mi lista»: el nombre sin acentos ni espacios. */
+export const idDe = (nombre: string) => nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const productos: Producto[] = [
   { nombre: 'Labial en barra', grupo: 'Maquillaje', foto: 'lentes-labial-esmalte.webp', enfoque: '74% 50%', tinte: { img: 'labial', tonos: lacas.map((l) => ({ id: l.id, nombre: l.nombre, colores: [l.color] })) } },
-  { nombre: 'Donas para el cabello', grupo: 'Accesorios', foto: 'donas.webp', recorte: 'dona', fondo: 'amarillo' },
+  { nombre: 'Donas para el cabello', grupo: 'Accesorios', foto: 'donas.webp', recorte: 'dona', fondo: 'amarillo', tinte: { img: 'dona', tonos: [
+    { id: 'vino', nombre: 'Vino', colores: ['#8a1c40'] },
+    { id: 'rosa', nombre: 'Rosa', colores: ['#fbb2c6'] },
+    { id: 'mostaza', nombre: 'Mostaza', colores: ['#dc962a'] },
+    { id: 'lila', nombre: 'Lila', colores: ['#a08ad0'] },
+    { id: 'verde', nombre: 'Verde', colores: ['#2f7d62'] },
+  ] } },
   { nombre: 'Esmalte brillante', grupo: 'Uñas', foto: 'esmalte-coral.webp', recorte: 'esmalte-coral', fondo: 'cielo', tinte: { img: 'esmalte', tonos: [
     { id: 'coral', nombre: 'Coral', colores: ['#f2482c'] },
     { id: 'rojo', nombre: 'Rojo', colores: ['#b20d24'] },
@@ -70,7 +79,13 @@ export const productos: Producto[] = [
     { id: 'tierra', nombre: 'Tierra', colores: ['#a8452f', '#7a3b2c', '#c98a3d'] },
     { id: 'noche', nombre: 'Noche', colores: ['#1f2a5a', '#4b1d4d', '#17403c'] },
   ] } },
-  { nombre: 'Aretes colgantes', grupo: 'Accesorios', foto: 'vit-bisuteria.jpg', recorte: 'aretes-azules', fondo: 'rosa' },
+  { nombre: 'Aretes colgantes', grupo: 'Accesorios', foto: 'vit-bisuteria.jpg', recorte: 'aretes-azules', fondo: 'rosa', tinte: { img: 'aretes', tonos: [
+    { id: 'azul', nombre: 'Azul', colores: ['#2c6c94'] },
+    { id: 'granate', nombre: 'Granate', colores: ['#a3182c'] },
+    { id: 'turquesa', nombre: 'Turquesa', colores: ['#2fb3ad'] },
+    { id: 'rosa', nombre: 'Rosa', colores: ['#eba3b0'] },
+    { id: 'morado', nombre: 'Morado', colores: ['#8a5cb0'] },
+  ] } },
   { nombre: 'Esmaltes con glitter', grupo: 'Uñas', foto: 'esmaltes-glitter.webp', recorte: 'esmaltes-glitter', fondo: 'amarillo' },
   { nombre: 'Paleta de sombras nude', grupo: 'Maquillaje', foto: 'sombras-nude.webp' },
   { nombre: 'Bolsa de mano', grupo: 'Accesorios', foto: 'bolsa.jpg', recorte: 'bolsa', fondo: 'cielo' },
