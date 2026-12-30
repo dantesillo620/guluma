@@ -25,7 +25,7 @@ const porWhatsApp = !!tienda.whatsapp;
   <p class="full">Dinos qué producto, marca o tono buscas y te confirmamos si lo tenemos.</p>
   <label>Nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
   <label>Teléfono<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
-  <label class="full">Producto o marca<input id="f-prod" name="producto" required placeholder="Por ejemplo: esmalte rojo, base en barra, diademas"></label>
+  <label class="full">Producto o marca<input id="f-prod" name="producto" required placeholder="Ej.: esmalte rojo, diademas"></label>
   <label class="full">Detalles (opcional)<textarea id="f-msg" name="msg" rows="3" placeholder="Tono, color o modelo, si lo sabes"></textarea></label>
   <button class="bq-btn full" type="submit">{porWhatsApp ? 'Preguntar por WhatsApp' : 'Preguntar por correo'}</button>
   <p class="bq-quiet full">Se abre tu {porWhatsApp ? 'WhatsApp' : 'correo'} con el mensaje escrito; solo falta que lo envíes.</p>

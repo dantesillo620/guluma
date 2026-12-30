@@ -4,7 +4,8 @@ import { Flip } from 'gsap/Flip';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motionOK, irA } from './util';
 
-const VISIBLES = 8;
+/** Antes de «Ver todo»: dos renglones de cuatro o, en tres columnas, tres renglones llenos. */
+const visibles = (grid: HTMLElement) => (getComputedStyle(grid).gridTemplateColumns.split(' ').length === 3 ? 9 : 8);
 
 export function initCatalogo() {
   const grid = document.getElementById('prods');
@@ -15,6 +16,16 @@ export function initCatalogo() {
   const cards = [...grid.querySelectorAll<HTMLElement>('.prod')];
   let grupo = 'todo';
   let todo = false;
+  let tope = 0;
+  const ajustarTope = () => {
+    if (grupo !== 'todo' || todo || tope === visibles(grid)) return false;
+    tope = visibles(grid);
+    cards.forEach((c, i) => c.classList.toggle('fuera', i >= tope));
+    return true;
+  };
+  ajustarTope();
+  // Al girar la tableta cambian las columnas.
+  addEventListener('resize', () => { if (ajustarTope()) ScrollTrigger.refresh(); });
 
   // Entrada al bajar: las tarjetas suben en cascada (solo la primera vez).
   let entrada: ScrollTrigger[] = [];
@@ -41,9 +52,10 @@ export function initCatalogo() {
     const estado = anima ? Flip.getState(cards) : null;
     flip?.progress(1);
     let n = 0;
+    tope = visibles(grid);
     cards.forEach((c) => {
       const entra = grupo === 'todo' || c.dataset.g === grupo;
-      const cabe = grupo !== 'todo' || todo || n < VISIBLES;
+      const cabe = grupo !== 'todo' || todo || n < tope;
       if (entra) n++;
       c.classList.toggle('fuera', !(entra && cabe));
     });
@@ -81,7 +93,7 @@ export function initCatalogo() {
 
   mas.querySelector('button')?.addEventListener('click', () => {
     todo = true;
-    const primera = cards.find((c, i) => i >= VISIBLES && c.classList.contains('fuera'));
+    const primera = cards.find((c) => c.classList.contains('fuera'));
     aplicar();
     primera?.querySelector('button')?.focus({ preventScroll: true });
   });

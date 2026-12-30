@@ -165,16 +165,16 @@
 .portada-oscura .bq-head:not(.solid,.abierto){--ink:#fff}
 .portada-oscura .bq-head:not(.solid,.abierto) > .bq-btn{background:#fff;color:#07423d;border-color:#fff}
 /* Celular y tableta de pie: el índice arriba, la escena en medio y una hoja blanca con los tonos y el texto. */
-@media(max-width:860px),(max-aspect-ratio:1/1){
-  .mundos{--sobre:var(--ink);min-height:max(100svh,640px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(250px,1fr) auto auto;align-items:stretch;gap:0;padding:0}
+@media(max-width:599px),(max-width:860px) and (min-height:481px),(max-aspect-ratio:1/1){
+  .mundos{--sobre:var(--ink);--cab:66px;min-height:max(100svh,640px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(250px,1fr) auto auto;align-items:stretch;gap:0;padding:0}
   .mundos.oscuro{--sobre:var(--ink)}
   .mu-esc{position:relative;inset:auto;grid-area:1/1/3/2;margin-bottom:-30px}
-  .capa{--u:min(calc(100cqw/660),calc((100cqh - 178px)/580));--cy:calc(50% + 72px)}
-  .mu-palabra{top:114px;font-size:min(calc(97cqw/var(--em)),34cqh);line-height:.9}
+  .capa{--u:min(calc(100cqw/660),calc((100cqh - 178px)/580),1.25px);--cy:calc(50% + 72px)}
+  .mu-palabra{top:calc(var(--cab) + 48px);font-size:min(calc(97cqw/var(--em)),34cqh);line-height:.9}
   .mu-prod{width:calc(var(--w)*var(--talla,1)*var(--u))}
   .mu-prod.de-abajo{--hunde:120}
-  .mu-prod.de-arriba{--talla:.8;top:140px}
-  .mu-indice{grid-area:1/1;align-self:start;justify-self:stretch;gap:4px;margin-top:66px;padding:0 calc(var(--pad) - 10px);overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+  .mu-prod.de-arriba{--talla:.8;top:calc(var(--cab) + 74px)}
+  .mu-indice{grid-area:1/1;align-self:start;justify-self:stretch;gap:4px;margin-top:var(--cab);padding:0 calc(var(--pad) - 10px);overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
   .mu-indice button{flex:none;min-height:44px;font-size:20px}
   .oscuro .mu-indice button{color:#fff}
   .mu-panel{grid-area:3/1;position:relative;width:auto;margin:0;padding:18px var(--pad) 0;border-radius:30px 30px 0 0;background:#fff}
@@ -188,7 +188,7 @@
   .mu-botones{position:absolute;right:var(--pad);bottom:calc(100% + 14px);margin:0}
   .mu-botones button{width:44px;height:44px;border:0;background:#fff;color:var(--ink);box-shadow:0 6px 14px -6px rgb(6 48 45/.45)}
   .mu-botones [data-paso]{display:none}
-  .mu-txt{grid-area:4/1;max-width:none;padding:12px var(--pad) 22px;background:#fff}
+  .mu-txt{grid-area:4/1;max-width:none;padding:12px var(--pad) calc(var(--hoja) + 4px);background:#fff}
   .bq-title{font-size:clamp(29px,8.2vw,48px);max-width:9.6em}
   .bq .bq-lead{margin-top:8px;font-size:16px;max-width:none}
   .mu-txt .bq-actions{margin-top:14px}
@@ -202,8 +202,44 @@
 }
 
 /* Celular acostado: a la derecha está el botón de Gulu. */
-@media(max-width:860px) and (max-height:700px){.mundos{grid-template-rows:auto minmax(226px,1fr) auto auto}.mu-txt .bq-lead{display:none}}
-@media(max-width:860px) and (max-height:480px){.mu-botones{right:auto;left:var(--pad)}}
+@media(max-width:599px) and (max-height:700px),(max-width:860px) and (min-height:481px) and (max-height:700px){.mundos{grid-template-rows:auto minmax(226px,1fr) auto auto}.mu-txt .bq-lead{display:none}}
+/* Desde 701px el encabezado es más alto: el índice baja para no pegarse al logo. */
+@media(min-width:701px) and (max-width:860px) and (min-height:481px),(min-width:701px) and (max-aspect-ratio:1/1){.mundos{--cab:84px}}
+/* Celular muy angosto: los tonos y los dos botones caben en un renglón sin quedar bajo el botón de Gulu. */
+@media(max-width:345px){
+  .mu-tonos{min-height:48px}
+  .mu-tonos p span{display:none}
+  .mu-txt .bq-actions{gap:6px}
+  .mu-txt .bq-actions .bq-btn{padding:0 10px}
+  .bq .look-txt .bq-btn{padding:0 14px;font-size:15px}
+}
+/* Celular acostado: la portada de escritorio, a escala; la palabra va a la derecha del texto. */
+@media(min-width:600px) and (max-height:480px){
+  .mundos{min-height:max(100svh,340px);padding-top:62px;padding-bottom:calc(var(--hoja) + 12px)}
+  .mu-palabra{left:35%;font-size:min(calc(61cqw/var(--em)),calc((52.6cqh - 108px)/.72))}
+  .capa{--cy:calc(50% + 24px)}
+  .capa[data-capa=cerca]{display:none}
+  .capa[data-capa=lejos]{--cy:calc(50% + 64px);clip-path:inset(0 0 0 50%)} /* nada borroso detrás del título */
+  .mu-prod{width:calc(var(--w)*.78*var(--u))}
+  .mu-prod.de-arriba{top:104px}
+  .mu-tonos p span{display:none}
+  .mu-indice button{min-height:44px;font-size:18px}
+  .bq-title{font-size:clamp(24px,7.4svh,32px)}
+  .mu-txt .bq-lead{display:none}
+  .mu-txt .bq-actions{margin-top:10px;gap:8px}
+  .mu-txt .bq-actions .bq-btn{min-height:44px;padding:0 14px;font-size:15px}
+  .mu-txt .bq-estado{margin-top:8px;font-size:15px}
+  .mu-panel{width:11.5rem;margin-right:64px}
+  .mu-muestras button{flex-basis:36px;height:44px}
+  .mu-botones{margin-top:6px}
+  .mu-botones button{width:44px;height:44px}
+  .mu-botones [data-paso]{display:none}
+}
+@media(min-width:600px) and (max-width:740px) and (max-height:480px){
+  .capa[data-capa=producto]{left:9%}
+  .mu-tonos{display:none}
+  .mu-panel{width:auto}
+}
 
 /* Hojas: cada bloque de color sube y cubre la orilla del anterior. */
 /* Al llegar por un enlace, la hoja queda arriba del todo: su propio aire ya salva el encabezado (90px de scroll-padding). */
@@ -366,7 +402,7 @@
 @media(max-width:560px){
   .look-esc{aspect-ratio:1}
   .look .bq-opciones{display:grid;grid-template-columns:1fr 1fr;margin-bottom:20px}
-  .look .bq-opciones button{padding:12px 16px}
+  .look .bq-opciones button{padding:12px 16px;align-content:start}
   .bq .look-txt .bq-btn{padding:0 22px}
 }
 
@@ -472,8 +508,9 @@
 .bq-pie a{color:#fff}
 .bq-pie-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start;padding-bottom:clamp(40px,5vw,72px)}
 .bq-pie-logo{width:min(100%,380px);height:auto;color:#d9dcdc}
-.bq-pie-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;font-size:16px;line-height:1.75}
+.bq-pie-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(max-content,1fr) minmax(max-content,1fr);gap:32px;font-size:16px;line-height:1.75}
 .bq-pie-cols a{text-decoration:none}
+.bq-pie-cols .h{white-space:nowrap}
 .bq-pie-bot{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px 32px;font-size:15px}
 .bq-pie-bot > *{padding-block:10px}
 .bq-pie details{flex:0 1 560px;padding-block:0}
@@ -488,7 +525,7 @@
 @media(max-width:860px){
   .bq-cat-head,.bq-hist,.bq-gulu,.llegada-txt,.bq-visita,.bq-pie-top{grid-template-columns:minmax(0,1fr)}
   .bq-cat-head{gap:14px}
-  .hist-foto{min-height:0;height:88vw}
+  .hist-foto{min-height:0;height:max(280px,min(88vw,58svh))}
   .hist-tonos{bottom:16px}
   .hist-txt{padding-inline:var(--pad)}
   .llegada-txt{gap:20px}
@@ -519,6 +556,14 @@
 .bq .panel input{border-color:#7fa9a6}
 .bq .panel input:focus-visible{outline:2px solid var(--teal);outline-offset:0;border-radius:12px}
 .bq .bot-btn{box-shadow:0 10px 26px -8px rgb(5 47 44/.55)}
+@media(max-width:400px){.bq .bot-btn.gulu-btn{width:60px;height:60px}.bq .bot-btn.gulu-btn .gulu{width:46px;margin-top:-15px}}
+@media(max-width:345px){.bq .bot-btn.gulu-btn{width:56px;height:56px;right:8px}}
+/* Con el dedo: los enlaces sueltos miden al menos 44px de alto. */
+@media(pointer:coarse){
+  .bq-pie-cols a,.bq-pie-bot > a{display:inline-flex;align-items:center;min-height:44px}
+  .bq-pie-bot > a{padding-block:0}
+  :is(.hist-pie,.bq-visita dl) a{padding-block:12px}
+}
 .bq .teaser{display:none}
 
 /* ——— Mi lista y vista rápida ——— */
@@ -569,7 +614,8 @@
 .vista-acc .bq-btn{display:inline-flex;align-items:center;gap:10px}
 .vista-acc .bq-btn svg{width:20px;height:20px}
 .vista-acc .bq-btn[aria-pressed=true]{--relleno:currentColor}
-@media(max-width:700px){
+@media(min-width:600px) and (max-height:480px){.vista-ph{aspect-ratio:auto;height:calc(100dvh - 92px)}}
+@media(max-width:599px),(max-width:700px) and (min-height:481px){
   .vista .dlg-in{grid-template-columns:minmax(0,1fr)}
   .vista-ph{aspect-ratio:4/3.4}
   }
