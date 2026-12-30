@@ -181,9 +181,9 @@
   .mu-tonos{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .mu-tonos p{flex:1 1 0;font-size:14px;line-height:1.3}
   .mu-tonos p strong{font-size:17px}
-  .mu-muestras{flex:none;margin:0 -8px 0 0}
-  .mu-muestras button{flex-basis:42px}
-  .mu-muestras.trazos button{flex:0 0 44px}
+  /* Columnas de medida fija: con flex, Safari toma el ancho original de las fotos y la fila se encima en el texto. */
+  .mu-muestras{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:42px;margin:0 -8px 0 0}
+  .mu-muestras.trazos{grid-auto-columns:44px}
   .oscuro .mu-muestras button > span{box-shadow:0 0 0 1px rgb(6 48 45/.2)}
   .mu-botones{position:absolute;right:var(--pad);bottom:calc(100% + 14px);margin:0}
   .mu-botones button{width:44px;height:44px;border:0;background:#fff;color:var(--ink);box-shadow:0 6px 14px -6px rgb(6 48 45/.45)}
@@ -305,7 +305,7 @@
 .hist-foto .pinta i{background:var(--laca)}
 .hist-tonos{position:absolute;left:clamp(16px,2.4vw,36px);bottom:calc(var(--hoja) + clamp(16px,2.4vw,36px));padding:12px 18px 10px;border-radius:20px;background:#fff;color:var(--ink)}
 .hist-tonos p{font-size:16px}
-.hist-tonos .mu-muestras.trazos button{flex:0 0 clamp(50px,4.6vw,66px)}
+.hist-tonos .mu-muestras.trazos{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(50px,4.6vw,66px)}
 .hist-txt{display:grid;align-content:center;gap:clamp(32px,4vw,60px);padding:clamp(56px,6vw,104px) var(--pad) calc(clamp(56px,6vw,104px) + var(--hoja)) clamp(28px,5vw,88px)}
 .hist-num{display:block;font-size:clamp(92px,13.4vw,250px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:-.03em}
 .bq-big{display:block;margin-top:.5em;font-size:clamp(32px,3.7vw,68px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
