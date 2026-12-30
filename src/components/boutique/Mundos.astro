@@ -1,0 +1,78 @@
+---
+// Portada: siete mundos de color (src/data/mundos.ts), uno por lo que vende la tienda. Al cambiar de mundo, el color nuevo
+// barre la pantalla y sus piezas llegan a distinta velocidad; los tonos pintan el producto (src/scripts/mundos.ts).
+// Sin JavaScript se queda el primero. Los demás empiezan ocultos y cargan sus fotos cuando la página ya terminó.
+import { Image } from 'astro:assets';
+import { tienda } from '../../data/tienda';
+import { lacas } from '../../data/lacas';
+import { mundos, productoDe, type Pieza } from '../../data/mundos';
+import { recorte, pieza, fotoPortada, fotoTono } from '../../data/recortes';
+const buscar = { recortes: recorte, piezas: pieza, portada: fotoPortada };
+const foto = (p: Pieza) => buscar[p.de](p.img);
+const lugar = ([x, y, w, r]: readonly number[]) => `--x:${x};--y:${y};--w:${w};--r:${r}deg`;
+const lista = mundos.map((m) => ({ ...m, prod: productoDe(m) }));
+const M = lista[0];
+---
+<section class:list={['mundos', { oscuro: M.oscuro }]} id="inicio" data-mundos>
+ <div class="mu-esc" aria-hidden="true"><div class="mu-marco">
+  {lista.map((m, i) => (
+   <div class:list={['mundo', { activo: i === 0 }]} data-mundo={m.id} data-oscuro={m.oscuro} hidden={i > 0} style={`--fondo:${m.fondo};--letra:${m.letra};--em:${m.em}`}>
+    <div class="capa" data-capa="palabra"><span class="mu-palabra">{m.palabra}</span></div>
+    <div class="capa" data-capa="producto">
+     <div class:list={['mu-prod', m.borde && `de-${m.borde}`]} style={lugar(m.en)}>
+      <div class="tinte" style={`--m:url(${fotoTono(`${m.foto}-mascara`).src})`}>
+       <Image src={fotoTono(m.foto)} alt="" widths={[320, 504, 760, 1000]} sizes="(max-width: 860px) 76vw, 38vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} onload="this.parentNode.classList.add('cargada')" />
+       <span class="pinta"><i style={`background:${i ? m.prod.tonos[0].colores[0] : 'var(--laca)'}`} /></span>
+      </div>
+     </div>
+    </div>
+    {(['cerca', 'lejos'] as const).map((capa) => (
+     <div class="capa" data-capa={capa}>
+      {m.piezas.filter((p) => !!p.lejos === (capa === 'lejos')).map((p, k) => (
+       <div class="mu-pz" style={`${lugar(p.en)};--t:${3.4 + ((k * 7 + i * 3) % 5) * 0.42}s;--d:-${((k * 5 + i) % 7) * 0.6}s`}>
+        <Image src={foto(p)} alt="" widths={[200, 360]} sizes={capa === 'lejos' ? '(max-width: 860px) 40vw, 20vw' : '(max-width: 860px) 30vw, 13vw'} loading={i ? 'lazy' : 'eager'} />
+       </div>
+      ))}
+     </div>
+    ))}
+   </div>
+  ))}
+ </div></div>
+
+ <div class="mu-txt">
+  <h1 class="bq-title">Todas tus marcas de maquillaje, en un solo lugar</h1>
+  <p class="bq-lead">Cosméticos y accesorios en Plaza Fiesta Arboledas, Guadalajara.</p>
+  <div class="bq-actions">
+   <a class="bq-btn" href="#catalogo" data-filtro="todo">Ver el catálogo</a>
+   <a class="bq-btn borde" href={tienda.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <p class="bq-estado" data-estado></p>
+ </div>
+
+ <div class="mu-lado">
+  <div class="mu-indice" role="group" aria-label="Qué quieres ver" data-indice>
+   {lista.map((m, i) => <button type="button" data-ir={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.palabra}</button>)}
+  </div>
+  <div class="mu-panel">
+   {lista.map((m, i) => (
+    <div class="mu-tonos" data-de={m.id} data-producto={m.prod.id} data-lacas={i === 0 ? '' : undefined} hidden={i > 0}>
+     <p><span>{m.pie}</span> <strong data-tono-n>{m.prod.tonos[0].nombre}</strong></p>
+     <div class:list={['mu-muestras', { trazos: i === 0 }]} role="group" aria-label={`Tonos de ${m.prod.nombre.toLowerCase()}`}>
+      {m.prod.tonos.map((t, k) => (
+       <button type="button" data-tono={t.id} data-nombre={t.nombre} data-frase="" data-pinta={t.colores[0]} aria-pressed={k === 0 ? 'true' : 'false'} aria-label={t.nombre}>
+        {i === 0 ? <Image src={fotoPortada(`tono-${lacas[k].id}`)} alt="" width={160} loading="eager" /> : <span style={`background:${t.colores[0]}`} />}
+       </button>
+      ))}
+     </div>
+    </div>
+   ))}
+   <div class="mu-botones">
+    <button type="button" data-guardar-mundo aria-pressed="false" aria-label="Guardar este tono en mi lista"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-corazon" /></svg></button>
+    <button type="button" data-paso="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg></button>
+    <button type="button" data-paso="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></button>
+    <button type="button" data-pausa aria-label="Detener el cambio automático" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 5v14M15 5v14" /><path class="s" d="M8 5l11 7-11 7z" /></svg></button>
+   </div>
+  </div>
+ </div>
+ <noscript><style>.bq .pinta{opacity:1!important}.mu-lado{display:none!important}</style></noscript>
+</section>

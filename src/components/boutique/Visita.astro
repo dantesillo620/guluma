@@ -4,7 +4,7 @@
 import { tienda, direccionCompleta, pagoFrase, telefonoLink } from '../../data/tienda';
 const porWhatsApp = !!tienda.whatsapp;
 ---
-<section class="bq-sec bq-visita" id="visita" aria-labelledby="visita-t">
+<section class="bq-sec bq-visita hoja" id="visita" aria-labelledby="visita-t">
  <div class="bq-visita-info">
   <h2 id="visita-t" class="bq-h2">Te esperamos todos los días</h2>
   <ul class="horas">{tienda.horario.map((h) => <li><span>{h.dias}</span><strong>{h.abre} a {h.cierra}</strong></li>)}</ul>

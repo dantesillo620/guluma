@@ -2,9 +2,8 @@
 // Página principal de Guluma Cosmetics: diseño «Boutique». Las propuestas anteriores siguen en /propuestas.
 import Boutique from '../layouts/Boutique.astro';
 import Encabezado from '../components/boutique/Encabezado.astro';
-import Apertura from '../components/boutique/Apertura.astro';
+import Mundos from '../components/boutique/Mundos.astro';
 import Catalogo from '../components/boutique/Catalogo.astro';
-import Categorias from '../components/boutique/Categorias.astro';
 import Tono from '../components/boutique/Tono.astro';
 import Historia from '../components/boutique/Historia.astro';
 import Llegada from '../components/boutique/Llegada.astro';
@@ -71,8 +70,7 @@ const faq = {
  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />
  <Encabezado />
  <main id="contenido">
-  <Apertura />
-  <Categorias />
+  <Mundos />
   <Catalogo />
   <Historia />
   <Tono />

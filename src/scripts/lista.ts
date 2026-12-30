@@ -3,6 +3,7 @@
 import gsap from 'gsap';
 import { app, motionOK } from './util';
 import { aplicarTono, marcarTono, tonosDe, type Tono } from './tonos';
+import { LABIAL } from './laca';
 
 const CLAVE = 'guluma-lista';
 
@@ -162,15 +163,16 @@ export function initLista(): Lista | undefined {
     const b = (e.target as Element).closest<HTMLElement>('[data-tono]');
     if (b && actual) elegirTono(actual, b.dataset.tono);
   });
-  // El labial del catálogo empieza en el tono elegido en la portada, hasta que se toca uno en su ficha.
-  const barra = prods.get('labial-en-barra');
-  const portada = document.querySelector('.op-tonos');
-  let sigue = true;
-  if (barra) {
-    elegirTono(barra, portada?.querySelector<HTMLElement>('[aria-pressed=true]')?.dataset.id);
-    portada?.addEventListener('click', (e) => { if (sigue) elegirTono(barra, (e.target as Element).closest<HTMLElement>('[data-id]')?.dataset.id); });
-    [barra.card, muestras].forEach((x) => x.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-tono]')) sigue = false; }));
-  }
+  // Los tonos elegidos en la portada pasan a su ficha, hasta que se toca uno en la ficha misma. El labial empieza en el recordado.
+  const propios = new Set<Prod>();
+  const labial = prods.get(LABIAL);
+  if (labial) elegirTono(labial, document.documentElement.dataset.laca);
+  document.addEventListener('guluma:tono', (e) => {
+    const { producto, tono } = (e as CustomEvent<{ producto: string; tono: string }>).detail;
+    const p = prods.get(producto);
+    if (p && !propios.has(p)) elegirTono(p, tono);
+  });
+  muestras.addEventListener('click', () => { if (actual) propios.add(actual); });
 
   // Abrir y cerrar diálogos: Lenis se detiene mientras están abiertos.
   const mostrar = (d: HTMLDialogElement) => {
@@ -259,7 +261,7 @@ export function initLista(): Lista | undefined {
     const p = prods.get(card.dataset.id!)!;
     const corazon = t.closest('[data-guardar]');
     const tono = t.closest<HTMLElement>('[data-tono]');
-    if (tono) elegirTono(p, tono.dataset.tono);
+    if (tono) { propios.add(p); elegirTono(p, tono.dataset.tono); }
     else if (corazon) alternar(clave(p), corazon);
     else if (t.closest('[data-ver]')) ver(p);
   });

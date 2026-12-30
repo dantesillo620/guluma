@@ -1,26 +1,35 @@
 ---
-// Marcas por categoría (src/data/marcas.ts). Por ahora son marcas de ejemplo, inventadas.
+// Muro de marcas (src/data/marcas.ts): todos los nombres juntos, en grande. Al elegir una categoría se encienden las que la tienen
+// (src/scripts/muro.ts) y tocar un nombre le pregunta a Gulu por él. Por ahora son marcas de ejemplo, inventadas.
 import { marcas, marcasDeEjemplo } from '../../data/marcas';
+// Una marca puede estar en varias categorías: aparece una sola vez.
+const muro = new Map<string, { nombre: string; logo: string; cats: string[] }>();
+marcas.forEach((c, i) => c.marcas.forEach((m) => {
+  const ya = muro.get(m.nombre);
+  if (ya) ya.cats.push(String(i));
+  else muro.set(m.nombre, { nombre: m.nombre, logo: m.logo, cats: [String(i)] });
+}));
+// Revueltas, para que no queden juntas las de una misma categoría: se toma una de cada `salto`.
+const n = muro.size;
+const mcd = (a: number, b: number): number => (b ? mcd(b, a % b) : a);
+const salto = [7, 5, 11, 13, 1].find((k) => mcd(k, n) === 1)!;
+const nombres = [...muro.values()].map((_, i, v) => v[(i * salto) % n]);
 ---
-<section class="bq-sec bq-marcas" id="marcas" aria-labelledby="marcas-t">
+<section class="bq-sec bq-marcas hoja" id="marcas" aria-labelledby="marcas-t">
  <div class="bq-cat-head">
   <h2 id="marcas-t" class="bq-h2">Las marcas que encuentras</h2>
-  <p>Somos una tienda multimarca. Elige una categoría y, si buscas otra marca, pregúntanos.</p>
+  <p>Somos una tienda multimarca. Elige una categoría para ver cuáles la tienen, o toca una marca para preguntar por ella.</p>
  </div>
- <div class="filtros bq-marcas-cats" role="tablist" aria-label="Categorías">
-  {marcas.map((c, i) => <button type="button" role="tab" id={`mc-${i}`} aria-controls={`mp-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.categoria}</button>)}
+ <div class="filtros" role="group" aria-label="Categorías" data-muro-filtros>
+  <button type="button" data-cat="" aria-pressed="true">Todas</button>
+  {marcas.map((c, i) => <button type="button" data-cat={String(i)} aria-pressed="false">{c.categoria}</button>)}
  </div>
- {marcas.map((c, i) => (
-  <div class="bq-marcas-panel" role="tabpanel" id={`mp-${i}`} aria-labelledby={`mc-${i}`} hidden={i !== 0}>
-   <ul class="logos">
-    {c.marcas.map((m) => (
-     <li>
-      <span class={`logo-marca l-${m.logo}`}>{m.nombre}</span>
-      <button type="button" class="preg" data-say={`¿Tienen productos de ${m.nombre}?`} aria-label={`Preguntar por ${m.nombre}`}>Preguntar</button>
-     </li>
-    ))}
-   </ul>
-  </div>
- ))}
- {marcasDeEjemplo && <p class="bq-quiet bq-marcas-nota">Marcas y logotipos de ejemplo: aquí irán las marcas reales de la tienda.</p>}
+ <ul class="muro-marcas">
+  {nombres.map((m) => (
+   <li data-cats={m.cats.join('|')} data-nombre={m.nombre}>
+    <button type="button" data-say={`¿Tienen productos de ${m.nombre}?`} aria-label={`Preguntar por ${m.nombre}`}><span class={`logo-marca l-${m.logo}`}>{m.nombre}</span></button>
+   </li>
+  ))}
+ </ul>
+ <p class="muro-dice" data-muro-dice aria-live="polite">{marcasDeEjemplo ? 'Marcas y logotipos de ejemplo: aquí irán las marcas reales de la tienda.' : '¿Buscas otra marca? Pregúntanos.'}</p>
 </section>

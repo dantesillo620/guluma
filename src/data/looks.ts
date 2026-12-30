@@ -1,5 +1,5 @@
 // «Arma tu look»: por ocasión, qué productos del catálogo salen en la escena y dónde van. Al cambiar el tono de labial,
-// el esmalte, los aretes y la dona cambian a un tono que combina. Productos y tonos son de ejemplo, como en el catálogo.
+// el esmalte, los aretes, la dona y la bolsa cambian a un tono que combina. Productos y tonos son de ejemplo, como en el catálogo.
 import { kits } from './asesoria';
 import { idDe, productos, type Fondo } from './catalogo';
 
@@ -8,7 +8,7 @@ export type Pieza = 'labial' | 'esmalte' | 'aretes' | 'dona' | 'bolsa' | 'glitte
 /** Producto del catálogo de cada pieza. `tono`: foto en grises de src/assets/tonos; `recorte`: foto con su color. */
 const fuentes: Record<Pieza, { producto: string; tono?: string; recorte?: string }> = {
   cosmetiquera: { producto: 'Cosmetiqueras', recorte: 'cosmetiquera' },
-  bolsa: { producto: 'Bolsa de mano', recorte: 'bolsa' },
+  bolsa: { producto: 'Bolsa de mano', tono: 'bolsa' },
   dona: { producto: 'Donas para el cabello', tono: 'dona' },
   aretes: { producto: 'Aretes colgantes', tono: 'aretes' },
   glitter: { producto: 'Esmaltes con glitter', recorte: 'esmaltes-glitter' },
@@ -41,9 +41,9 @@ export const looks = escenas.map((e) => {
 
 /** Con cada labial (src/data/lacas.ts), los tonos del catálogo que le combinan y el color de la escena. */
 export const combinaciones: Record<string, { fondo: Fondo } & Partial<Record<Pieza, string>>> = {
-  cereza: { fondo: 'turquesa', esmalte: 'rojo', dona: 'vino', aretes: 'granate' },
-  naranja: { fondo: 'noche', esmalte: 'coral', dona: 'mostaza', aretes: 'turquesa' },
-  coral: { fondo: 'amarillo', esmalte: 'coral', dona: 'rosa', aretes: 'turquesa' },
-  palo: { fondo: 'cielo', esmalte: 'rosa', dona: 'rosa', aretes: 'rosa' },
-  vino: { fondo: 'coral', esmalte: 'lila', dona: 'vino', aretes: 'morado' },
+  cereza: { fondo: 'turquesa', esmalte: 'rojo', dona: 'vino', aretes: 'granate', bolsa: 'negro' },
+  naranja: { fondo: 'noche', esmalte: 'coral', dona: 'mostaza', aretes: 'turquesa', bolsa: 'camel' },
+  coral: { fondo: 'amarillo', esmalte: 'coral', dona: 'rosa', aretes: 'turquesa', bolsa: 'camel' },
+  palo: { fondo: 'cielo', esmalte: 'rosa', dona: 'rosa', aretes: 'rosa', bolsa: 'rosa' },
+  vino: { fondo: 'coral', esmalte: 'lila', dona: 'vino', aretes: 'morado', bolsa: 'vino' },
 };

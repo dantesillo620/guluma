@@ -1,13 +1,23 @@
 ---
-// 15 años y lo que dicen las clientas (reseñas reales de Google), junto a una foto a sangre.
+// 15 años y lo que dicen las clientas (reseñas reales de Google), junto a unos labios que llevan el tono elegido en la portada.
+// Se puede cambiar aquí mismo (src/scripts/laca.ts).
 import { Image } from 'astro:assets';
 import { tienda, resenas } from '../../data/tienda';
-import { fotoPortada } from '../../data/recortes';
+import { lacas } from '../../data/lacas';
+import { fotoPortada, fotoTono } from '../../data/recortes';
 ---
-<section class="bq-hist" aria-labelledby="hist-t">
- <div class="hist-foto" aria-hidden="true"><Image src={fotoPortada('labios')} alt="" widths={[700, 1100, 1500]} sizes="(max-width: 860px) 100vw, 50vw" /></div>
+<section class="bq-hist hoja" aria-labelledby="hist-t">
+ <div class="hist-foto">
+  <div class="tinte" style={`--m:url(${fotoTono('labios-mascara').src})`} aria-hidden="true"><Image src={fotoTono('labios')} alt="" widths={[700, 1100, 1500]} sizes="(max-width: 860px) 100vw, 50vw" onload="this.parentNode.classList.add('cargada')" /><span class="pinta"><i /></span></div>
+  <div class="hist-tonos" data-lacas>
+   <p id="hist-tonos-t">Pruébalo en <strong data-tono-n>{lacas[0].nombre}</strong></p>
+   <div class="mu-muestras trazos" role="group" aria-labelledby="hist-tonos-t">
+    {lacas.map((l, i) => <button type="button" data-tono={l.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={l.nombre}><Image src={fotoPortada(`tono-${l.id}`)} alt="" width={160} /></button>)}
+   </div>
+  </div>
+ </div>
  <div class="hist-txt">
-  <h2 id="hist-t" class="bq-big"><span data-cuenta={tienda.anios}>{tienda.anios}</span> años brindando belleza y seguridad a todas las mujeres</h2>
+  <h2 id="hist-t"><span class="hist-num"><span data-cuenta={tienda.anios}>{tienda.anios}</span> años</span> <span class="bq-big" data-enciende>brindando belleza y seguridad a todas las mujeres</span></h2>
   <div class="hist-citas">
    {resenas.map((r) => (
     <figure class="bq-quote">
