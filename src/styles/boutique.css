@@ -121,7 +121,9 @@
 .bq-title{font-size:clamp(32px,min(2.9vw,4.7svh),58px);line-height:1.02;letter-spacing:-.02em;max-width:9.6em}
 .bq .bq-lead{margin-top:14px;max-width:28ch;font-size:clamp(17px,1.25vw,20px);line-height:1.4;font-weight:500}
 .mu-txt .bq-actions{margin-top:clamp(16px,2.6svh,26px)}
-.mu-txt .bq-estado{margin-top:16px}
+/* Guarda su renglón desde antes de saber la hora: si no, la portada brinca cuando aparece. */
+.mu-txt .bq-estado{margin-top:16px;min-height:1.55em}
+.mu-txt .bq-estado:empty{display:flex;visibility:hidden}
 .oscuro .mu-txt .bq-btn{background:#fff;color:var(--teal);border-color:#fff}
 .oscuro .mu-txt .bq-btn.borde{background:transparent;color:#fff}
 .oscuro .bq-estado::before{background:#ff9684}
@@ -293,6 +295,17 @@
 .corazon:active{transform:scale(.88)}
 .prod h3{font-size:clamp(20px,1.7vw,26px);line-height:1.15}
 .preg{justify-self:start;font-size:15px}
+/* Un nombre largo escrito en el panel se parte en vez de salirse. */
+.prod h3,.li-n,.vista h2{overflow-wrap:break-word}
+/* Lo que se pone desde el panel (panel-catalogo.ts): precio, etiqueta y la nota de la demostración. */
+.bq .precio{margin-top:4px;font-size:19px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+.etiqueta{position:absolute;left:10px;top:17px;padding:6px 12px;border-radius:999px;background:var(--amarillo);color:var(--ink);font:600 14px/1.3 var(--sans);pointer-events:none}
+[data-agotado] .etiqueta{background:#fff}
+[data-agotado] .ph :is(img,.pinta){opacity:.42}
+/* Una foto propia con fondo blanco se perdería en la página blanca. */
+[data-propia] .ph::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(6 48 45/.14);pointer-events:none}
+.bq .del-panel{margin:-8px 0 24px;padding:12px 18px;border-radius:14px;background:#fff1cc;font-size:15px;line-height:1.45}
+.del-panel a{font-weight:600;white-space:nowrap}
 @media(hover:hover) and (pointer:fine){.prod .ph:hover :is(img,.pinta){scale:1.05}.tonos button:hover span{transform:scale(1.12)}}
 .mas{display:flex;justify-content:center;margin-top:clamp(40px,4vw,64px)}
 .mas[hidden]{display:none}
@@ -557,11 +570,12 @@
 .bq .panel input:focus-visible{outline:2px solid var(--teal);outline-offset:0;border-radius:12px}
 .bq .bot-btn{box-shadow:0 10px 26px -8px rgb(5 47 44/.55)}
 @media(max-width:400px){.bq .bot-btn.gulu-btn{width:60px;height:60px}.bq .bot-btn.gulu-btn .gulu{width:46px;margin-top:-15px}}
-@media(max-width:345px){.bq .bot-btn.gulu-btn{width:56px;height:56px;right:8px}}
+@media(max-width:345px){.bq .bot-btn.gulu-btn{width:56px;height:56px;right:8px}.etiqueta{left:8px;padding:6px 9px;font-size:13px}}
 /* Con el dedo: los enlaces sueltos miden al menos 44px de alto. */
 @media(pointer:coarse){
   .bq-pie-cols a,.bq-pie-bot > a{display:inline-flex;align-items:center;min-height:44px}
   .bq-pie-bot > a{padding-block:0}
+  .bq-pie-bot{justify-content:flex-start} /* a la derecha quedarían debajo del botón de Gulu */
   :is(.hist-pie,.bq-visita dl) a{padding-block:12px}
 }
 .bq .teaser{display:none}

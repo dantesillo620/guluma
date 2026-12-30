@@ -1,0 +1,87 @@
+---
+// Panel de demostración: se toma la foto de un producto, se le pone nombre y precio, y aparece en el catálogo
+// (src/scripts/panel.ts). Todo se guarda en el navegador donde se usa: no hay servidor ni contraseña, y nadie más lo ve.
+// No sale en Google ni se enlaza desde la página. Los textos no tutean: quien lo usa es la dueña de la tienda.
+import Boutique from '../layouts/Boutique.astro';
+import Logo from '../components/Logo.astro';
+import Mascota from '../components/Mascota.astro';
+import Ficha from '../components/boutique/Ficha.astro';
+import { productos, grupos } from '../data/catalogo';
+import { tienda } from '../data/tienda';
+import '../styles/panel.css';
+---
+<Boutique title={`Panel de demostración | ${tienda.nombre}`} description="Demostración del panel para manejar los productos de la página." indexar={false} sencilla>
+ <p class="pn-aviso"><strong>Demostración.</strong> Los cambios se guardan solo en este dispositivo y nadie más los ve.</p>
+ <header class="pn-cab">
+  <div class="pn-barra">
+   <a class="bq-logo" href="/" aria-label={`${tienda.nombre}, ir a la página`}><Logo decorativo /></a>
+   <a class="bq-btn chico borde" href="/#filtros">Ver la página</a>
+  </div>
+  <div class="pn-hola">
+   <div>
+    <h1>¿Qué llegó hoy?</h1>
+    <p>Una foto, el nombre y el precio. Con eso ya aparece en la página.</p>
+    <button type="button" class="bq-btn" data-agregar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Agregar producto</button>
+   </div>
+   <Mascota class="pn-gulu" />
+  </div>
+ </header>
+
+ <main id="contenido" class="pn-hoja hoja">
+  <div class="pn-tit">
+   <h2>Productos en la página</h2>
+   <input type="search" placeholder="Buscar un producto" aria-label="Buscar un producto" autocomplete="off" enterkeyhint="search" data-busca />
+  </div>
+  <div class="filtros" role="group" aria-label="Qué productos enseñar" data-filtros>
+   <button type="button" data-f="todos" aria-pressed="true">Todos <small>{productos.length}</small></button>
+   <button type="button" data-f="nuevos" aria-pressed="false">Nuevos <small>0</small></button>
+   <button type="button" data-f="agotados" aria-pressed="false">Agotados <small>0</small></button>
+  </div>
+  <ul class="pn-lista" data-lista></ul>
+  <div class="pn-nada" data-nada hidden><p></p><button type="button" class="bq-btn chico" data-agregar-buscado>Agregarlo</button></div>
+  <div class="pn-fin">
+   <p>En el panel real se entra con usuario y contraseña, se agregan los tonos de cada producto y los cambios los ven todas las clientas.</p>
+   <button type="button" class="bq-link" data-reiniciar hidden>Reiniciar la demostración</button>
+  </div>
+  <noscript><p class="pn-nada">El panel necesita JavaScript para funcionar.</p></noscript>
+ </main>
+
+ <dialog class="bq-dlg pn-dlg" id="editar" aria-labelledby="ed-t">
+  <form class="dlg-in" novalidate data-forma>
+   <div class="dlg-cab">
+    <h2 id="ed-t" class="dlg-h" tabindex="-1" autofocus>Producto nuevo</h2>
+    <button type="button" class="dlg-x" data-cerrar aria-label="Cerrar sin guardar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+   </div>
+   <div class="pn-foto">
+    <div class="pn-previa" data-previa><div data-ficha inert></div><span class="pn-sin-foto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z" /><circle cx="12" cy="13.2" r="3.4" /></svg></span></div>
+    <div class="pn-foto-txt">
+     <p class="bq-quiet">Así se verá en la página.</p>
+     <label class="bq-btn chico" data-camara><span>Tomar foto</span><input type="file" accept="image/*" capture="environment" data-archivo aria-describedby="mal-foto" /></label>
+     <label class="bq-btn chico borde" data-elegir><span>Elegir foto</span><input type="file" accept="image/*" data-archivo aria-describedby="mal-foto" /></label>
+     <p class="pn-mal" id="mal-foto" role="alert" hidden></p>
+    </div>
+   </div>
+   <div class="pn-campos">
+    <label class="pn-campo">Nombre<input name="nombre" maxlength="60" autocomplete="off" autocapitalize="sentences" placeholder="Ej.: Labial mate rosa" aria-describedby="mal-nombre" /></label>
+    <p class="pn-mal" id="mal-nombre" role="alert" hidden></p>
+    <label class="pn-campo">Precio<span class="pn-peso"><input name="precio" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="129" aria-describedby="pista-precio mal-precio" /></span></label>
+    <p class="bq-quiet" id="pista-precio">Si queda vacío, la página dice «Precio en tienda».</p>
+    <p class="pn-mal" id="mal-precio" role="alert" hidden></p>
+    <fieldset class="pn-seg"><legend>Categoría</legend><div>{grupos.map((g) => <label><input type="radio" name="grupo" value={g} />{g}</label>)}</div></fieldset>
+    <fieldset class="pn-seg"><legend>En la tienda</legend><div><label><input type="radio" name="hay" value="si" />Sí hay</label><label><input type="radio" name="hay" value="no" />Agotado</label></div></fieldset>
+    <label class="pn-nuevo"><input type="checkbox" name="nuevo" role="switch" /><i aria-hidden="true"></i><span><strong>Es nuevo</strong><small>Sale primero y con la etiqueta «Nuevo».</small></span></label>
+   </div>
+   <div class="pn-pie">
+    <p class="pn-mal" id="mal-guardar" role="alert" hidden></p>
+    <button type="submit" class="bq-btn" data-enviar>Poner en la página</button>
+    <button type="button" class="bq-link" data-quitar hidden>Quitar de la página</button>
+   </div>
+  </form>
+ </dialog>
+
+ <div role="status"><div class="pn-listo" data-listo hidden><span></span><a class="bq-btn chico claro" href="/#filtros">Verlo</a><button type="button" class="bq-btn chico claro" data-deshacer>Deshacer</button></div></div>
+
+ {/* Las mismas fichas del catálogo: de aquí salen los renglones y la vista previa. */}
+ <template id="fichas">{productos.map((p) => <Ficha p={p} />)}</template>
+ <script>import '../scripts/panel';</script>
+</Boutique>

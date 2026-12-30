@@ -23,6 +23,7 @@ const libres = creditos.filter((c) => !c.licencia.startsWith('CC BY'));
    <ul>{conAutor.map((c) => <li><a href={c.pagina} target="_blank" rel="noopener">{c.que}</a>: {c.autor}, {c.fuente}, <a href={c.licenciaUrl} target="_blank" rel="noopener license">{c.licencia}</a></li>)}</ul>
    <p>Además, {libres.length} fotos de dominio público (CC0) de {[...new Set(libres.map((c) => c.fuente))].join(', ')}.</p>
   </details>
+  <a href="/privacidad">Aviso de privacidad</a>
   <a href="#inicio">Volver arriba</a>
  </div>
 </footer>

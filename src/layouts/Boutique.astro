@@ -12,11 +12,15 @@ import '../styles/chatbot.css';
 import Icons from '../components/Icons.astro';
 import { tienda } from '../data/tienda';
 
+// Las dos letras de la portada se piden desde el principio: si llegan tarde, los títulos cambian de tamaño y la página brinca.
+import letraTitulos from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import letraTextos from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import { fotoPortada } from '../data/recortes';
 
-interface Props { title: string; description: string; indexar?: boolean }
-const { title, description, indexar = tienda.publicar } = Astro.props;
+/** `sencilla`: páginas sin portada, chat ni movimiento (el panel y el aviso de privacidad). */
+interface Props { title: string; description: string; indexar?: boolean; sencilla?: boolean }
+const { title, description, indexar = tienda.publicar, sencilla = false } = Astro.props;
 const canonica = new URL(Astro.url.pathname.replace(/index(\.html)?$/, ''), Astro.site).href;
 // Imagen para compartir en WhatsApp, Facebook, etc. (1200 × 630).
 const og = await getImage({ src: fotoPortada('labial'), width: 1200, height: 630, fit: 'cover', position: 'right', format: 'jpg', quality: 82 });
@@ -28,6 +32,7 @@ const ogUrl = new URL(og.src, Astro.site).href;
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
  <title>{title}</title>
+ {[letraTitulos, letraTextos].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin>)}
  <meta name="description" content={description}>
  {indexar
   ? <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -65,8 +70,6 @@ const ogUrl = new URL(og.src, Astro.site).href;
  <a class="skip" href="#contenido">Saltar al contenido</a>
  <Icons />
  <slot />
- <script>
-  import '../scripts/boutique';
- </script>
+ {!sencilla && <script>import '../scripts/boutique';</script>}
 </body>
 </html>

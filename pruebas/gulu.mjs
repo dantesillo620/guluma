@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const cargar = async (f) => (await runnerImport(raiz + f, { root: raiz, configFile: false, logLevel: 'error' })).module;
-const [{ pensar, memoriaNueva, INICIO }, { productos }, { tienda }, { marcas }, { kits }] = await Promise.all(
+const [{ pensar, memoriaNueva, conocerPanel, INICIO }, { productos }, { tienda }, { marcas }, { kits }] = await Promise.all(
   ['src/scripts/gulu-cerebro.ts', 'src/data/catalogo.ts', 'src/data/tienda.ts', 'src/data/marcas.ts', 'src/data/asesoria.ts'].map(cargar));
 
 const MIERCOLES = new Date('2026-11-18T17:00:00-06:00'); // abierto
@@ -199,6 +199,32 @@ const revisa = (m, q, temas, si, no, ahora = MIERCOLES) => {
   return r;
 };
 for (const platica of PLATICAS) { const m = memoriaNueva(); for (const [q, ...resto] of platica) revisa(m, q, ...resto); }
+
+// Con productos puestos en el panel, Gulu sabe su precio y si hay; lo demás sigue igual.
+const CON_PANEL = [
+  [['¿Tienen labial mate rosa en tienda?', 'panel', /acaba de llegar.*disponible.*\$129/], ['¿y cuánto cuesta?', 'panel', /cuesta \$129 y está disponible/, /acaba de llegar/], ['¿A qué hora cierran?', 'horario']],
+  [['cuanto cuesta la base en barra', 'panel', /no lo tengo aquí; te lo dicen en el 33 1467 0656/]],
+  [['cuanto cuesta el labial mate', 'panel', /\$129/]],
+  [['a como esta el labial mate rosa', 'panel', /\$129/]],
+  [['cuanto cuestan los labiales', 'precio', /Labial mate rosa \(\$129\)/]],
+  [['tienen labiales?', 'disponible', /varias marcas/]],
+  [['¿Tienen rímel volumen en tienda?', 'panel', /\$89\.50/]],
+  [['¿Tienen base en barra en tienda?', 'panel', /El precio te lo dicen/]],
+  [['¿Cuándo vuelven a tener lentes de sol de colores?', 'panel-agotado', /agotado.*33 1467 0656/], ['Dejar mi pregunta', 'formulario']],
+  [['¿qué llegó?', 'novedades', /Labial mate rosa \(\$129\)/]],
+  [['cuanto cuestan las cosmetiqueras', 'precio', /no lo tengo aquí/]],
+  [['¿cómo me pongo el labial mate rosa?', null, null, /disponible en la tienda/]],
+  [['¿Tienen esmalte rojo?', 'disponible', null, /labial/i]],
+];
+conocerPanel([
+  { id: 'mio-1', nombre: 'Labial mate rosa', grupo: 'Maquillaje', precio: 129, nuevo: true },
+  { id: 'mio-2', nombre: 'Rímel Volumen', grupo: 'Maquillaje', precio: 89.5 },
+  { id: 'base-en-barra', nombre: 'Base en barra', grupo: 'Maquillaje', nuevo: true },
+  { id: 'lentes-de-sol-de-colores', nombre: 'Lentes de sol de colores', grupo: 'Accesorios', agotado: true },
+  { id: 'cosmetiqueras', nombre: 'Cosmetiqueras', grupo: 'Accesorios', precio: 99, quitada: true },
+]);
+for (const platica of CON_PANEL) { const m = memoriaNueva(); let r; for (const [q, ...resto] of platica) r = revisa(m, q, ...resto); if (r.formulario && r.formulario.producto !== 'Lentes de sol de colores') { fallas++; console.log(`✗ el formulario debía llevar el producto del panel y llevó «${r.formulario.producto}»`); } }
+conocerPanel([]);
 
 // Todo lo que la página manda al chat con un botón debe tener respuesta propia.
 for (const p of productos) {

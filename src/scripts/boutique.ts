@@ -12,12 +12,22 @@ import { initLaca } from './laca';
 import { initMundos } from './mundos';
 import { initMuro } from './muro';
 import { initVitrina } from './fachada';
+import { conocerPanel } from './gulu-cerebro';
+import { aplicarPanel } from './panel-catalogo';
+import { CLAVE_PANEL, leerPanel } from './panel-datos';
 import { app } from './util';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const fino = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Panel de demostración (/panel): si en este navegador hay cambios, el catálogo y Gulu los conocen antes de arrancar.
+const delPanel = leerPanel();
+if (delPanel.length) { aplicarPanel(delPanel); conocerPanel(delPanel); }
+// Si el panel cambia en otra pestaña, o se vuelve de él con «atrás», la página se carga otra vez.
+addEventListener('storage', (e) => { if (e.key === CLAVE_PANEL) location.reload(); });
+addEventListener('pageshow', (e) => { if (e.persisted && JSON.stringify(leerPanel()) !== JSON.stringify(delPanel)) location.reload(); });
 
 initBot();
 initForm();

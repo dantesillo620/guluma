@@ -1,0 +1,73 @@
+---
+// Aviso de privacidad (artículos 14 a 16 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares).
+// El corto va junto al formulario (Visita.astro). Falta que la dueña lo revise y dé el nombre del responsable (tienda.ts).
+// Si la página empieza a medir visitas, a guardar mensajes o a usar los datos para otra cosa, hay que cambiarlo aquí.
+import Boutique from '../layouts/Boutique.astro';
+import Logo from '../components/Logo.astro';
+import { tienda, direccionCompleta, telefonoLink } from '../data/tienda';
+const fecha = '30 de diciembre de 2026';
+const medio = tienda.whatsapp ? 'el número desde el que nos escribes' : 'el correo desde el que nos escribes';
+---
+<Boutique title={`Aviso de privacidad | ${tienda.nombre}`} description={`Qué datos usa ${tienda.nombre} cuando nos escribes, para qué y cómo pedir que los borremos.`} indexar={false} sencilla>
+ <header class="av-cab">
+  <div class="av-barra">
+   <a class="bq-logo" href="/" aria-label={`${tienda.nombre}, ir al inicio`}><Logo decorativo /></a>
+   <a class="bq-btn chico borde" href="/#visita">Volver a la página</a>
+  </div>
+  <h1>Aviso de privacidad</h1>
+  <p>Usamos tus datos solo para contestarte. Aquí está el detalle.</p>
+ </header>
+ <main id="contenido" class="av hoja">
+  <section>
+   <h2>Quién es responsable</h2>
+   <p>{tienda.responsable ? `${tienda.responsable}, con nombre comercial ${tienda.nombre},` : tienda.nombre}{tienda.responsable ? ' y' : ', con'} domicilio en {direccionCompleta}, es responsable de los datos personales que nos compartes.</p>
+  </section>
+  <section>
+   <h2>Qué datos usamos</h2>
+   <p>Tu nombre, tu teléfono, {medio} y lo que nos cuentas del producto que buscas. No pedimos datos sensibles, como información de salud; por favor no los incluyas en tu mensaje.</p>
+  </section>
+  <section>
+   <h2>Para qué los usamos</h2>
+   <p>Para contestar tu pregunta y decirte si tenemos el producto. Es lo necesario para atenderte. No los usamos para mandarte publicidad ni para nada que requiera otro permiso, y no se los pasamos a nadie más.</p>
+  </section>
+  <section>
+   <h2>Cómo pedir que dejemos de usarlos</h2>
+   <p>En cualquier momento puedes retirar tu permiso o pedirnos que ya no te contactemos. Escribe a <a href={`mailto:${tienda.email}`}>{tienda.email}</a> o llama al <a class="tel" href={telefonoLink}>{tienda.telefono}</a>.</p>
+  </section>
+  <section>
+   <h2>Tus derechos</h2>
+   <div>
+    <p>Puedes pedir ver los datos tuyos que tenemos, corregirlos, que los borremos o que dejemos de usarlos. Son los derechos de acceso, rectificación, cancelación y oposición (ARCO), y ejercerlos es gratis. Manda un correo a <a href={`mailto:${tienda.email}`}>{tienda.email}</a> con:</p>
+    <ul>
+     <li>tu nombre y un medio para contestarte;</li>
+     <li>una copia de tu identificación, y la de quien te represente si alguien más lo pide por ti;</li>
+     <li>qué datos son y qué quieres que hagamos con ellos.</li>
+    </ul>
+    <p>Te contestamos en un máximo de 20 días hábiles. Si procede, lo hacemos en los 15 días hábiles siguientes. Si no quedas conforme, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>
+   </div>
+  </section>
+  <section>
+   <h2>Lo que guarda esta página</h2>
+   <p>«Mi lista» y el tono de labial que eliges se quedan en tu celular o computadora; nosotros no los vemos. Lo que le escribes a Gulu tampoco se nos manda. La página no usa cookies ni mide tus visitas. El servicio que la aloja, Vercel, registra datos técnicos, como la dirección IP, para que funcione y sea segura.</p>
+  </section>
+  <section>
+   <h2>Si este aviso cambia</h2>
+   <p>Publicaremos la versión nueva en esta misma página, con su fecha. Última actualización: {fecha}.</p>
+  </section>
+ </main>
+</Boutique>
+<style>
+ .av-cab{padding:14px var(--pad) calc(var(--hoja) + clamp(36px,5vw,72px));background:var(--turquesa)}
+ .av-barra{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(36px,6vw,84px)}
+ .av-cab h1{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.02em}
+ .av-cab p{margin-top:14px;font-size:clamp(18px,1.5vw,21px);max-width:34ch}
+ .av{padding:clamp(20px,3vw,48px) var(--pad) clamp(64px,8vw,120px);background:#fff}
+ .av section{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px var(--gap);padding-block:clamp(26px,3vw,44px)}
+ .av h2{font-size:clamp(25px,2.3vw,34px);line-height:1.15}
+ .av :is(p,ul){max-width:62ch;font-size:18px;line-height:1.6}
+ .av ul{margin:12px 0;padding-left:20px}
+ .av li{margin-block:4px}
+ .av a{overflow-wrap:anywhere}
+ .av .tel{white-space:nowrap}
+ @media(max-width:760px){.av section{grid-template-columns:minmax(0,1fr)}.av :is(p,ul){font-size:17px}}
+</style>

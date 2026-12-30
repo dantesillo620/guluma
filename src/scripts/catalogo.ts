@@ -21,6 +21,7 @@ export function initCatalogo() {
     if (grupo !== 'todo' || todo || tope === visibles(grid)) return false;
     tope = visibles(grid);
     cards.forEach((c, i) => c.classList.toggle('fuera', i >= tope));
+    mas.hidden = cards.length <= tope;
     return true;
   };
   ajustarTope();
@@ -59,7 +60,7 @@ export function initCatalogo() {
       if (entra) n++;
       c.classList.toggle('fuera', !(entra && cabe));
     });
-    mas.hidden = grupo !== 'todo' || todo;
+    mas.hidden = grupo !== 'todo' || todo || cards.length <= tope;
     if (estado) {
       // Las tarjetas se mueven en posición absoluta: la cuadrícula guarda su altura final para que la página no salte.
       grid.style.minHeight = `${grid.offsetHeight}px`;

@@ -29,6 +29,8 @@ export const tienda = {
   email: 'marisol_0410@hotmail.com',
   // Pendiente: confirmar si el teléfono tiene WhatsApp.
   whatsapp: null as string | null,
+  // Pendiente: nombre completo de la persona o empresa dueña. La ley pide que el aviso de privacidad lo diga.
+  responsable: null as string | null,
   google: { calificacion: 4.2, resenas: 20 },
   // true: Google puede indexar la página principal (/propuestas nunca se indexa).
   publicar: true,

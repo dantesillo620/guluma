@@ -30,5 +30,6 @@ const porWhatsApp = !!tienda.whatsapp;
   <button class="bq-btn full" type="submit">{porWhatsApp ? 'Preguntar por WhatsApp' : 'Preguntar por correo'}</button>
   <p class="bq-quiet full">Se abre tu {porWhatsApp ? 'WhatsApp' : 'correo'} con el mensaje escrito; solo falta que lo envíes.</p>
   <p class="ok full" id="ok" role="status" hidden></p>
+  <p class="bq-quiet full">{tienda.nombre}, en {direccionCompleta}, usa tu nombre y teléfono solo para contestarte. Para que deje de usarlos, escribe a {tienda.email}. <a href="/privacidad">Aviso de privacidad completo</a></p>
  </form>
 </section>

@@ -10,6 +10,7 @@ import { kits, pieles, rostros } from '../data/asesoria';
 import { marcas, marcasDeEjemplo } from '../data/marcas';
 import { productos } from '../data/catalogo';
 import { estadoTienda, turnoDe, diaTienda, festivo } from './estado';
+import { pesos, type Ficha } from './panel-datos';
 
 export type Opcion = string | { texto: string; href: string };
 export interface Respuesta {
@@ -37,6 +38,8 @@ export interface Memoria {
   ultima: string;
   /** Su última respuesta, para «no entendí» o «repite». */
   dicho?: Respuesta;
+  /** El último producto del panel del que hablaron. */
+  puesto?: string;
   /** Cuántas veces ya avisó que el surtido cambia, para no repetirlo igual. */
   avisos: number;
 }
@@ -166,6 +169,23 @@ const productosEn = (s: string) => {
   if (concretos.length) return concretos;
   return v.length > 1 ? v.filter((p) => p.id !== 'accesorios') : v;
 };
+
+// ——— Productos del panel ———
+
+// Lo que se puso en el panel de demostración: ahí sí hay precio y existencias. En la página de siempre está vacío.
+let panel: Ficha[] = [];
+export const conocerPanel = (v: Ficha[]) => { panel = v.filter((x) => !x.quitada); };
+const conPrecio = (f: Ficha) => `${f.nombre}${f.precio ? ` (${pesos(f.precio)})` : ''}`;
+const igual = (a: string, b: string) => a === b || [a, b].some((x, i) => [`${x}s`, `${x}es`].includes(i ? a : b));
+/** El producto del panel que nombran: basta con casi todo su nombre («labial mate» para «Labial mate rosa»). */
+function puestoEn(s: string) {
+  const dichas = s.split(' ');
+  return panel.map((f) => {
+    const suyas = entender(f.nombre).split(' ').filter((w) => !/^(de|del|para|con|en|la|las|el|los|y|a|al)$/.test(w));
+    const n = suyas.filter((w) => dichas.some((x) => igual(x, w))).length;
+    return { f, n, va: n > 0 && (n === suyas.length || (n >= 2 && n / suyas.length >= 0.6)) };
+  }).filter((x) => x.va).sort((a, b) => b.n - a.n)[0]?.f;
+}
 
 const COLORES = /\b(roj[oa]s?|rosas?|rosad[oa]s?|vinos?|nudes?|corales|coral|naranjas?|durazno|moka|cafes?|marron(es)?|negr[oa]s?|blanc[oa]s?|azul(es)?|verdes?|morad[oa]s?|lilas?|fiushas?|fucsias?|amarill[oa]s?|dorad[oa]s?|platead[oa]s?|gris(es)?|beige|pastel|neon|transparentes?|cereza|terracota|bronce)\b/g;
 const ACABADOS = /\b(mates?|matte|brillantes?|brillosos?|con brillo|glitter|con glitter|metalic[oa]s?|satinad[oa]s?|cremos[oa]s?|liquid[oa]s?|en barra|en crema|en polvo|en gel|de larga duracion|larga duracion|a prueba de agua|contra agua|waterproof|indelebles?|veganos?|hipoalergenic[oa]s?|sin crueldad|cruelty free|para piel (grasa|seca|mixta|sensible)|grandes?|chic[oa]s?|para niñ[oa]s?|para hombres?|para bebes?|para mujer(es)?|para adult[oa]s?|polarizados?|en plumon|coreanos?|coreanas?|que no se (quiten?|corran?|transfieran?|borren?)|que duren?( mucho)?)\b/g;
@@ -392,7 +412,7 @@ const TEMAS: Tema[] = [
   { id: 'envoltura', re: /\b(envoltura|envuelven|envolver|papel de regalo|caja de regalo)\b/, di: () => sinDato('si envuelven para regalo'), botones: [LLAMAR, 'Para regalar'] },
   { id: 'tarjeta-regalo', re: /\b(tarjetas? de regalo|gift ?card|certificados? de regalo)\b/, tapa: ['pago'], di: () => sinDato('si hay tarjetas de regalo'), botones: [LLAMAR, 'Para regalar'] },
   { id: 'probar', re: /\b(probador(es)?|probar(me|lo|los|la|las)?|tester(s)?|muestras?|me lo pruebo)\b/, tapa: ['disponible'], di: () => 'Pregunta en la tienda si hay probador de ese producto; no lo tengo confirmado. Si vas a elegir una base, ven sin maquillaje y mira el tono con luz natural.', botones: ['Horario y ubicación', 'Encontrar mi base'] },
-  { id: 'novedades', re: /\b(cosas nuevas|lo nuevo|nuevos productos|novedades|lo mas nuevo|recien llegad\w*|que ha llegado|que (les )?llego|nueva coleccion|temporada)\b/, di: () => `El surtido cambia seguido y lo más nuevo se ve en la tienda; aquí todavía no tengo la lista. Pregunta qué acaba de llegar en el ${tienda.telefono}.`, botones: [LLAMAR, '¿Qué venden?', 'Horario y ubicación'] },
+  { id: 'novedades', re: /\b(cosas nuevas|lo nuevo|nuevos productos|novedades|lo mas nuevo|recien llegad\w*|que ha llegado|que (les )?llego|nueva coleccion|temporada)\b/, di: () => { const v = panel.filter((f) => f.nuevo && !f.agotado).slice(0, 4); return v.length ? `Acaba de llegar: ${lista(v.map(conPrecio))}. Lo ves en el catálogo de esta página.` : `El surtido cambia seguido y lo más nuevo se ve en la tienda; aquí todavía no tengo la lista. Pregunta qué acaba de llegar en el ${tienda.telefono}.`; }, botones: [LLAMAR, '¿Qué venden?', 'Horario y ubicación'] },
   { id: 'atencion', re: /\b(me (atienda|atienden|ayudan|asesoran|orientan)|la señora|quien (me )?atiende)\b/, no: /\brecomiend/, tapa: ['persona', 'historia', 'horario'], di: () => `En la tienda te atiende el equipo de ${tienda.marca} y te ayuda a elegir. Si buscas a alguien en especial, llama antes al ${tienda.telefono}.`, botones: [LLAMAR, 'Horario y ubicación'] },
   { id: 'original', re: /\b(originales?|piratas?|clones?|imitacion(es)?|replicas?|caducidad|caducan|caducados?|registro sanitario|cofepris|calidad|vegan[oa]s?|cruelty free|sin crueldad|hipoalergenic[oa]s?|ingredientes)\b/, di: (s) => /calidad/.test(s) ? 'Depende de la marca, y manejamos varias. En la tienda te explican la diferencia entre una y otra.' : /vegan|cruel|hipoal|ingred/.test(s) ? 'Eso depende de cada marca y viene en el empaque. Dinos en la tienda que lo buscas así y te enseñan qué opciones hay.' : 'Puedes revisar el empaque, la caducidad y el lote de cada producto en la tienda antes de comprar. Si te interesa una marca en especial, pregunta por ella.', botones: ['¿Qué marcas tienen?', LLAMAR] },
   { id: 'niños', re: /\b(ir|llevar|entrar|pasar) (con|a) (mis? |los )?(niñ[oa]s?|bebes?|hij[oa]s?|carriola)\b/, di: () => 'Claro, estamos dentro de una plaza comercial.', botones: [MAPA, 'Horario y ubicación'] },
@@ -573,6 +593,17 @@ function una(s: string, q: string, m: Memoria, ahora: Date, di: Di): Respuesta |
     r.formulario = { producto, detalle: m.producto ? '' : m.detalle };
     return r;
   }
+  // Un producto del panel, o «¿y cuánto cuesta?» después de hablar de él.
+  const sigueConEse = !p && /^(y )?(cuanto|que precio|precio|a como|hay|lo tienen|la tienen|esta disponible|cuando)\b/.test(s) && palabras <= 5;
+  const puesto = puestoEn(s) ?? (sigueConEse ? panel.find((f) => f.nombre === m.puesto) : undefined);
+  if (puesto && !/(?<!\ba )\bcomo\b|\b(para que|cual|diferencia|combina\w*|recomiend\w*|dura)\b/.test(s)) {
+    m.puesto = puesto.nombre; m.detalle = '';
+    m.producto = { ...(p ?? P('panel', 'los', '', /^$/)), nombre: puesto.nombre.toLowerCase() };
+    m.frase = { id: m.producto.id, texto: puesto.nombre };
+    if (puesto.agotado) return di('panel-agotado', `«${puesto.nombre}» está agotado por ahora, y no tengo la fecha en que vuelve. Pregunta en el ${tienda.telefono} o déjalo en el formulario.`, [LLAMAR, FORMULARIO]);
+    if (/\b(cuanto|cuesta\w*|precio|a como|vale)\b/.test(s)) return di('panel', puesto.precio ? `«${puesto.nombre}» cuesta ${pesos(puesto.precio)} y está disponible en la tienda.` : `El precio de «${puesto.nombre}» no lo tengo aquí; te lo dicen en el ${tienda.telefono}. Sí está disponible en la tienda.`, ['¿Aceptan tarjeta?', 'Horario y ubicación', LLAMAR]);
+    return di('panel', `${puesto.nuevo ? 'Sí, y acaba de llegar' : 'Sí'}: «${puesto.nombre}» está disponible en la tienda${puesto.precio ? ` y cuesta ${pesos(puesto.precio)}` : `. El precio te lo dicen en el ${tienda.telefono}`}.`, ['Horario y ubicación', '¿Aceptan tarjeta?', LLAMAR]);
+  }
   const boton = q.trim().match(/^¿?tienen (.+?) en tienda\??$/i);
   if (boton) {
     const [nombre, tono] = boton[1].split(/ en tonos? /i);
@@ -711,7 +742,9 @@ function una(s: string, q: string, m: Memoria, ahora: Date, di: Di): Respuesta |
   const sobre = p ?? (hablaDeEse ? m.producto : undefined);
   if (precio && !temas.some((t) => t.id === 'pago' && !p)) {
     if (sobre) { m.detalle = sobre === m.producto && !detalle ? m.detalle : detalle; m.producto = sobre; }
-    partes.push({ id: 'precio', t: `${sobre ? `El precio de ${sobre.art} ${sobre.nombre} depende ${sobre.marca ? 'de la marca' : 'del modelo'}` : 'El precio depende del producto y la marca'}, así que no lo tengo aquí. ${/\b(barat|economic|presupuesto|pesos|varos|con \d)/.test(s) ? 'En la tienda te enseñan opciones para tu presupuesto; también puedes preguntar' : sobre ? 'Te lo dicen' : 'Dime qué buscas, o pregúntalo'} en el ${tienda.telefono}.`, b: [LLAMAR, FORMULARIO] });
+    const puestos = sobre ? panel.filter((f) => f.precio && !f.agotado && sobre.re.test(entender(f.nombre))).slice(0, 4) : [];
+    if (puestos.length) partes.push({ id: 'precio', t: `En el catálogo ya tienen precio: ${lista(puestos.map(conPrecio))}. El de los demás te lo dicen en el ${tienda.telefono}.`, b: [LLAMAR, FORMULARIO] });
+    else partes.push({ id: 'precio', t: `${sobre ? `El precio de ${sobre.art} ${sobre.nombre} depende ${sobre.marca ? 'de la marca' : 'del modelo'}` : 'El precio depende del producto y la marca'}, así que no lo tengo aquí. ${/\b(barat|economic|presupuesto|pesos|varos|con \d)/.test(s) ? 'En la tienda te enseñan opciones para tu presupuesto; también puedes preguntar' : sobre ? 'Te lo dicen' : 'Dime qué buscas, o pregúntalo'} en el ${tienda.telefono}.`, b: [LLAMAR, FORMULARIO] });
   } else if (sobre && !soloTienda && !partes.some((x) => x.id.startsWith('marca'))) {
     const sigue = !p;
     const f = p && hallados.length === 1 ? fraseDe(q, p) : null;

@@ -7,7 +7,7 @@ import { LABIAL } from './laca';
 
 const CLAVE = 'guluma-lista';
 
-interface Prod { id: string; nombre: string; grupo: string; img: HTMLImageElement | null; card: HTMLElement; tonos: Tono[]; tono: Tono | null }
+interface Prod { id: string; nombre: string; grupo: string; img: HTMLImageElement | null; card: HTMLElement; tonos: Tono[]; tono: Tono | null; /** Solo si vienen del panel (panel-catalogo.ts). */ precio: string; agotado: boolean; propia: boolean }
 
 /** Lo que otras partes de la página pueden hacer con la lista. Cada clave es «producto» o «producto:tono». */
 export interface Lista { tiene(clave: string): boolean; agregar(claves: string[], origenes: Element[]): void; abrir(): void; alCambiar(fn: () => void): void }
@@ -27,6 +27,9 @@ export function initLista(): Lista | undefined {
     card,
     tonos: tonosDe(card),
     tono: tonosDe(card)[0] ?? null,
+    precio: card.dataset.precio ?? '',
+    agotado: 'agotado' in card.dataset,
+    propia: 'propia' in card.dataset,
   }]));
   // En la lista, un producto con tonos se guarda como «producto:tono»: así caben dos tonos del mismo labial.
   const clave = (p: Prod) => (p.tono ? `${p.id}:${p.tono.id}` : p.id);
@@ -58,7 +61,7 @@ export function initLista(): Lista | undefined {
     if (img.complete && img.naturalWidth) caja.classList.add('cargada');
     else img.addEventListener('load', () => caja.classList.add('cargada'), { once: true });
   };
-  const pregunta = (p: Prod) => `¿Tienen ${p.nombre.toLowerCase()}${p.tono ? ` ${p.tono.frase}` : ''} en tienda?`;
+  const pregunta = (p: Prod) => (p.agotado ? `¿Cuándo vuelven a tener ${p.nombre.toLowerCase()}?` : `¿Tienen ${p.nombre.toLowerCase()}${p.tono ? ` ${p.tono.frase}` : ''} en tienda?`);
   const fuente = (p: Prod) => p.img?.currentSrc || p.img?.src || '';
 
   function pintar() {
@@ -87,7 +90,7 @@ export function initLista(): Lista | undefined {
       }
       const txt = document.createElement('div');
       const h = document.createElement('p'); h.className = 'li-n'; h.textContent = p.nombre;
-      const g = document.createElement('p'); g.className = 'li-g'; g.textContent = tono ? `${p.grupo}, ${tono.frase.replace('en ', '')}` : p.grupo;
+      const g = document.createElement('p'); g.className = 'li-g'; g.textContent = [tono ? `${p.grupo}, ${tono.frase.replace('en ', '')}` : p.grupo, p.precio, p.agotado && 'Agotado'].filter(Boolean).join(' · ');
       txt.append(h, g);
       const quitar = document.createElement('button');
       quitar.type = 'button'; quitar.className = 'li-x'; quitar.dataset.quitar = id;
@@ -96,7 +99,7 @@ export function initLista(): Lista | undefined {
       li.append(mini, txt, quitar);
       return li;
     }));
-    const texto = `Hola, esta es mi lista de Guluma Cosmetics (Plaza Fiesta Arboledas, local D 6A):\n${ids.map((id) => { const { p, tono } = leer(id)!; return `• ${p.nombre}${tono ? ` ${tono.frase}` : ''}`; }).join('\n')}`;
+    const texto = `Hola, esta es mi lista de Guluma Cosmetics (Plaza Fiesta Arboledas, local D 6A):\n${ids.map((id) => { const { p, tono } = leer(id)!; return `• ${p.nombre}${tono ? ` ${tono.frase}` : ''}${p.precio && ` (${p.precio})`}`; }).join('\n')}`;
     wa.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
     if (actual) estadoVista();
     avisos.forEach((fn) => fn());
@@ -235,9 +238,13 @@ export function initLista(): Lista | undefined {
       aplicarTono(caja, p.tono, false);
       alCargar(caja, img);
     }
-    q(vista!, '[data-grupo]').textContent = `${p.grupo} · Precio en tienda`;
+    q(vista!, '[data-grupo]').textContent = `${p.grupo} · ${p.precio || 'Precio en tienda'}`;
     q(vista!, '[data-nombre]').textContent = p.nombre;
-    q(vista!, '[data-nota]').textContent = p.tono ? 'Precio y existencias en tienda. La foto y los tonos son de ejemplo.' : 'Precio, tonos y existencias en tienda. La foto es ilustrativa.';
+    q(vista!, '[data-nota]').textContent = [
+      p.agotado ? 'Agotado por ahora.' : p.precio || p.propia ? 'Disponible en tienda.' : p.tono ? 'Precio y existencias en tienda.' : 'Precio, tonos y existencias en tienda.',
+      p.propia ? '' : p.tono ? 'La foto y los tonos son de ejemplo.' : 'La foto es ilustrativa.',
+    ].filter(Boolean).join(' ');
+    q(vista!, '[data-preguntar]').textContent = p.agotado ? 'Preguntar a Gulu cuándo llega' : 'Preguntar a Gulu si lo tienen';
     q(vista!, '[data-preguntar]').dataset.say = pregunta(p);
     estadoVista();
     vista!.showModal();
@@ -269,7 +276,7 @@ export function initLista(): Lista | undefined {
   pintar();
 
   return {
-    tiene: (k) => ids.includes(k),
+    tiene: (k) => ids.includes(k) || !leer(k), // lo que se quitó en el panel no cuenta como pendiente
     agregar(claves, origenes) {
       const nuevas = claves.filter((k) => !ids.includes(k) && leer(k));
       nuevas.forEach((k) => vuela(origenes[claves.indexOf(k)], nuevas.indexOf(k) * 0.09));
